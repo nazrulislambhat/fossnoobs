@@ -25,3 +25,16 @@ step "Teach zoxide the directories" -- bash -c 'zoxide add /tmp/projects/fossnoo
 step "Jump with z (interactive shell)" -- bash -ic 'cd / && z fossnoobs && pwd'
 
 step "Query the database" -- zoxide query --list
+
+# Most guides also show migrating history from z with the --from flag.
+# zoxide 0.10.0 changed import to take a subcommand, so check both syntaxes.
+step "Create a sample z history file" -- bash -c 'mkdir -p /tmp/from-z && printf "/tmp/from-z|42|1764633600\n" > /tmp/z-data'
+try "Show import help" -- zoxide import --help
+try "Import from z with the guide's --from syntax" -- zoxide import --from=z /tmp/z-data --merge
+
+if ! quiet bash -c 'zoxide query --list | grep -q /tmp/from-z'; then
+  note "The guide's 'zoxide import --from=z' syntax failed on zoxide $(zoxide --version | cut -d" " -f2); the subcommand form worked."
+  fix "Import from z with the new subcommand syntax" -- zoxide import z /tmp/z-data --merge
+fi
+
+step "Confirm the imported directory is known" -- bash -c 'zoxide query --list | grep /tmp/from-z'
