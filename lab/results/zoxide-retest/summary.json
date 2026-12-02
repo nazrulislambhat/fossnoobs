@@ -1,0 +1,39 @@
+{
+  "test": "zoxide-retest",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46831648351",
+  "date": "2026-12-02T07:19:57Z",
+  "distros": [
+    {
+      "distro": "arch",
+      "version": "20261129.0.632636",
+      "pretty": "Arch Linux",
+      "verdict": "works",
+      "steps": 8,
+      "failed": 0
+    },
+    {
+      "distro": "debian",
+      "version": "13",
+      "pretty": "Debian GNU/Linux 13 (trixie)",
+      "verdict": "works",
+      "steps": 8,
+      "failed": 0
+    },
+    {
+      "distro": "fedora",
+      "version": "45",
+      "pretty": "Fedora Linux 45 (Container Image)",
+      "verdict": "works",
+      "steps": 8,
+      "failed": 0
+    },
+    {
+      "distro": "ubuntu",
+      "version": "26.04",
+      "pretty": "Ubuntu 26.04.1 LTS",
+      "verdict": "works",
+      "steps": 8,
+      "failed": 0
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Metadata cache created.
+→ exit 0 in 23535ms
+
+### [02] Install zoxide from the distro repos (try)
+$ pkg_install zoxide
+Updating and loading repositories:
+Repositories loaded.
+Package Arch   Version         Repository      Size
+Installing:
+ zoxide x86_64 0:0.9.9-1.fc45  updates      1.1 MiB
+Installing weak dependencies:
+ fzf    x86_64 0:0.75.0-2.fc45 updates      5.7 MiB
+
+Transaction Summary:
+ Installing:         2 packages
+
+Total size of inbound packages is 2 MiB. Need to download 2 MiB.
+After this operation, 7 MiB extra will be used (install 7 MiB, remove 0 B).
+[1/2] zoxide-0:0.9.9-1.fc45.x86_64      100% |   1.8 MiB/s | 466.0 KiB |  00m00s
+[2/2] fzf-0:0.75.0-2.fc45.x86_64        100% |   5.8 MiB/s |   2.0 MiB |  00m00s
+--------------------------------------------------------------------------------
+[2/2] Total                             100% |   3.5 MiB/s |   2.5 MiB |  00m01s
+Running transaction
+[1/4] Verify package files              100% | 200.0   B/s |   2.0   B |  00m00s
+[2/4] Prepare transaction               100% | 166.0   B/s |   2.0   B |  00m00s
+[3/4] Installing fzf-0:0.75.0-2.fc45.x8 100% | 124.8 MiB/s |   5.7 MiB |  00m00s
+[4/4] Installing zoxide-0:0.9.9-1.fc45. 100% |   1.6 MiB/s |   1.1 MiB |  00m01s
+Complete!
+→ exit 0 in 3867ms
+
+### [03] Check the installed version (step)
+$ zoxide --version
+zoxide 0.9.9
+→ exit 0 in 3ms
+
+### [04] Add the bash hook (step)
+$ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc
+
+→ exit 0 in 2ms
+
+### [05] Create two directories to visit (step)
+$ mkdir -p /tmp/projects/fossnoobs /tmp/notes
+
+→ exit 0 in 2ms
+
+### [06] Teach zoxide the directories (step)
+$ bash -c zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes
+
+→ exit 0 in 6ms
+
+### [07] Jump with z (interactive shell) (step)
+$ bash -ic cd / && z fossnoobs && pwd
+bash: cannot set terminal process group (36): Inappropriate ioctl for device
+bash: no job control in this shell
+/tmp/projects/fossnoobs
+→ exit 0 in 7ms
+
+### [08] Query the database (step)
+$ zoxide query --list
+/tmp/notes
+/tmp/projects/fossnoobs
+→ exit 0 in 3ms

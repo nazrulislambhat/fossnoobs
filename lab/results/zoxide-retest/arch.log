@@ -1,0 +1,67 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+:: Synchronizing package databases...
+ core downloading...
+ extra downloading...
+→ exit 0 in 295ms
+
+### [02] Install zoxide from the distro repos (try)
+$ pkg_install zoxide
+resolving dependencies...
+looking for conflicting packages...
+
+Package (1)   New Version  Net Change  Download Size
+
+extra/zoxide  0.10.0-1       1.12 MiB       0.44 MiB
+
+Total Download Size:   0.44 MiB
+Total Installed Size:  1.12 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ zoxide-0.10.0-1-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing zoxide...
+Optional dependencies for zoxide
+    fzf: for interactive selection
+:: Running post-transaction hooks...
+(1/1) Arming ConditionNeedsUpdate...
+→ exit 0 in 362ms
+
+### [03] Check the installed version (step)
+$ zoxide --version
+zoxide 0.10.0
+→ exit 0 in 3ms
+
+### [04] Add the bash hook (step)
+$ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc
+
+→ exit 0 in 5ms
+
+### [05] Create two directories to visit (step)
+$ mkdir -p /tmp/projects/fossnoobs /tmp/notes
+
+→ exit 0 in 4ms
+
+### [06] Teach zoxide the directories (step)
+$ bash -c zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes
+
+→ exit 0 in 7ms
+
+### [07] Jump with z (interactive shell) (step)
+$ bash -ic cd / && z fossnoobs && pwd
+bash: cannot set terminal process group (34): Inappropriate ioctl for device
+bash: no job control in this shell
+/tmp/projects/fossnoobs
+→ exit 0 in 9ms
+
+### [08] Query the database (step)
+$ zoxide query --list
+/tmp/notes
+/tmp/projects/fossnoobs
+→ exit 0 in 4ms
