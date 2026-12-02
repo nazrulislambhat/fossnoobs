@@ -1,0 +1,128 @@
+name: Test lab
+
+# Runs lab/tests/<slug>/test.sh in clean Fedora, Ubuntu, Debian and Arch containers,
+# then commits the results to lab/results/<slug>/.
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Test slug (folder name under lab/tests)"
+        required: true
+  push:
+    branches: [main]
+    paths: ["lab/tests/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lab-${{ github.event.inputs.test || github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tests: ${{ steps.pick.outputs.tests }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - id: pick
+        env:
+          INPUT_TEST: ${{ github.event.inputs.test }}
+        run: |
+          if [ -n "$INPUT_TEST" ]; then
+            tests="$INPUT_TEST"
+          else
+            tests=$(git diff --name-only HEAD~1 HEAD -- lab/tests | cut -d/ -f3 | grep -v '^_' | sort -u | tr '\n' ' ')
+          fi
+          json=$(printf '%s\n' $tests | jq -R . | jq -sc 'map(select(length > 0))')
+          echo "tests=$json" >> "$GITHUB_OUTPUT"
+          echo "Tests to run: $json"
+
+  run:
+    needs: plan
+    if: needs.plan.outputs.tests != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        test: ${{ fromJSON(needs.plan.outputs.tests) }}
+        distro: [fedora, ubuntu, debian, arch]
+        include:
+          - distro: fedora
+            image: fedora:latest
+          - distro: ubuntu
+            image: ubuntu:latest
+          - distro: debian
+            image: debian:stable
+          - distro: arch
+            image: archlinux:latest
+    container:
+      image: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run test
+        run: bash lab/run.sh "${{ matrix.test }}" "out/${{ matrix.distro }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-${{ matrix.test }}-${{ matrix.distro }}
+          path: out/${{ matrix.distro }}
+          if-no-files-found: error
+
+  summarize:
+    needs: [plan, run]
+    if: always() && needs.plan.outputs.tests != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      max-parallel: 1
+      matrix:
+        test: ${{ fromJSON(needs.plan.outputs.tests) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: lab-${{ matrix.test }}-*
+          path: artifacts
+      - name: Write results
+        env:
+          TEST: ${{ matrix.test }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          dest="lab/results/$TEST"
+          mkdir -p "$dest"
+          for dir in artifacts/lab-$TEST-*; do
+            key="${dir##*-}"
+            [ -f "$dir/result.json" ] && cp "$dir/result.json" "$dest/$key.json"
+            [ -f "$dir/log.txt" ] && cp "$dir/log.txt" "$dest/$key.log"
+          done
+          jq -s --arg test "$TEST" --arg run "$RUN_URL" '
+            {test: $test, run: $run, date: (map(.date) | max),
+             distros: map({distro, version, pretty, verdict, steps: (.steps | length),
+                           failed: ([.steps[] | select(.exit != 0)] | length)})}' \
+            $(ls "$dest"/*.json | grep -v '/summary.json$') > "$dest/summary.json.tmp"
+          mv "$dest/summary.json.tmp" "$dest/summary.json"
+          {
+            echo "## $TEST"
+            echo
+            echo "| Distro | Verdict | Steps | Failed |"
+            echo "| --- | --- | --- | --- |"
+            jq -r '.distros[] | "| \(.pretty) | \(.verdict) | \(.steps) | \(.failed) |"' "$dest/summary.json"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit results
+        env:
+          TEST: ${{ matrix.test }}
+        run: |
+          git config user.name "fossnoobs-lab"
+          git config user.email "lab@fossnoobs.com"
+          git add "lab/results/$TEST"
+          git diff --cached --quiet && exit 0
+          git commit -m "lab: results for $TEST"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

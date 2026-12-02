@@ -1,0 +1,27 @@
+# Retest: the classic zoxide setup (install from the distro repos, hook into bash, jump to a directory).
+# Runs as root inside a clean container. $FN_DISTRO is fedora | ubuntu | debian | arch.
+
+step "Refresh package lists" -- pkg_refresh
+
+# The classic guide says: install zoxide from your distro's repos.
+try "Install zoxide from the distro repos" -- pkg_install zoxide
+
+if ! quiet command -v zoxide; then
+  note "zoxide was not installable from the default repos on $FN_PRETTY; used the upstream install script instead."
+  fix "Install curl" -- pkg_install curl ca-certificates
+  fix "Install zoxide with the upstream script" -- bash -c 'curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh'
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+
+step "Check the installed version" -- zoxide --version
+
+# The guide's shell hook.
+step "Add the bash hook" -- bash -c 'echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc'
+
+step "Create two directories to visit" -- mkdir -p /tmp/projects/fossnoobs /tmp/notes
+
+step "Teach zoxide the directories" -- bash -c 'zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes'
+
+step "Jump with z (interactive shell)" -- bash -ic 'cd / && z fossnoobs && pwd'
+
+step "Query the database" -- zoxide query --list
