@@ -51,7 +51,7 @@ export default async function Home() {
           {categories.map((c) => (
             <li key={c.slug} className="card flex flex-col p-6" data-reveal>
               <h3 className="font-serif text-h2 font-light">
-                <Link href={`/category/${c.slug}/`} className="after:absolute after:inset-0 hover:text-orange-deep">{c.label}</Link>
+                <Link href={`/category/${c.slug}/`} className="title-link after:absolute after:inset-0">{c.label}</Link>
               </h3>
               <p className="mt-3 flex-1 text-ink-muted">{c.blurb}</p>
               <div className="mt-5 flex items-center justify-between">

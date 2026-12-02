@@ -14,7 +14,7 @@ function Meta({ post }: { post: PostMeta }) {
 function Title({ post, className }: { post: PostMeta; className: string }) {
   return (
     <h3 className={`font-serif font-normal ${className}`}>
-      <Link href={`/posts/${post.slug}/`} className="after:absolute after:inset-0 hover:text-orange-deep">
+      <Link href={`/posts/${post.slug}/`} className="title-link after:absolute after:inset-0">
         {post.title}
       </Link>
     </h3>
@@ -69,8 +69,8 @@ export function FeaturedCard({ post }: { post: PostMeta }) {
 /** Side card: image left, title right. */
 export function SideCard({ post }: { post: PostMeta }) {
   return (
-    <article className="card grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" data-reveal>
-      <div className="aspect-[16/10] h-full overflow-hidden border-r border-line">
+    <article className="card grid sm:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" data-reveal>
+      <div className="aspect-[16/10] overflow-hidden border-b border-line sm:border-b-0 sm:border-r">
         <Thumb post={post} size="small" />
       </div>
       <div className="flex flex-col gap-3 p-5">
