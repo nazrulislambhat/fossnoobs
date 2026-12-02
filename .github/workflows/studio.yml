@@ -22,10 +22,9 @@ jobs:
           cache: npm
           cache-dependency-path: studio/package-lock.json
       - run: npm ci
-      - name: Deploy schema and Studio
+      - name: Deploy Studio (also deploys the schema)
         env:
           SANITY_AUTH_TOKEN: ${{ secrets.SANITY_AUTH_TOKEN }}
         run: |
           if [ -z "$SANITY_AUTH_TOKEN" ]; then echo "::error::Add the SANITY_AUTH_TOKEN repository secret first"; exit 1; fi
-          npx sanity schema deploy
           npx sanity deploy --yes
