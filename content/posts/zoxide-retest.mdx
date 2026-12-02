@@ -11,6 +11,8 @@ testedOn:
   - { distro: Debian, version: "13", verdict: works }
   - { distro: Arch, version: "rolling", verdict: works-with-fix }
 ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833885866
+image: /images/zoxide-retest/cover.jpg
+imageAlt: "FossNoobs lab cover: zoxide works on Fedora 45, Ubuntu 26.04 and Debian 13, and works with a fix on Arch. A terminal shows the --from import failing on Arch and the new import command working."
 draft: false
 ---
 
@@ -28,6 +30,8 @@ Every distro installed zoxide from its default repos with no extra repositories,
 | Fedora 45 | `dnf install zoxide` | 0.9.9 |
 | Ubuntu 26.04 | `apt install zoxide` | 0.9.8 |
 | Debian 13 | `apt install zoxide` | 0.9.7 |
+
+<Shot src="/images/zoxide-retest/versions.png" alt="Four terminals running zoxide --version: Arch prints zoxide 0.10.0, Fedora 45 prints 0.9.9, Ubuntu 26.04 prints 0.9.8, Debian 13 prints 0.9.7." caption="zoxide --version on each distro, from the test run" />
 
 That spread matters more than usual, because 0.10.0 changed how `zoxide import` works.
 
@@ -71,7 +75,7 @@ Usage: zoxide import [OPTIONS] <COMMAND>
 ✕ exit code 2
 ```
 
-zoxide 0.10.0 replaced the flag with a subcommand per tool (`atuin`, `autojump`, `fasd`, `z`, `z.lua`, `zsh-z`). Swapping in the subcommand is not enough either, because the new form no longer takes a file path:
+zoxide 0.10.0 replaced the flag with a subcommand per tool (`atuin`, `autojump`, `fasd`, `z`, `z.lua`, `zsh-z`). Swapping in the subcommand is not enough either, because the new form no longer takes a file path ([log of that run](https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833550727)):
 
 ```bash
 $ zoxide import --merge z /tmp/z-data
@@ -88,7 +92,9 @@ On zoxide 0.10.0, zoxide finds the other tool's data file in its default locatio
 $ zoxide import --merge z
 ```
 
-This worked on Arch, and the imported directory showed up in `zoxide query --list`.
+This worked on Arch, and the imported directory showed up in `zoxide query --list`:
+
+<Shot src="/images/zoxide-retest/arch-import.png" alt="Arch terminal: zoxide import --from=z fails with error: unexpected argument '--from' found, exit 2. Then cp /tmp/z-data ~/.z && zoxide import --merge z exits 0, and zoxide query --list shows /tmp/from-z." caption="Arch Linux: the guide's command fails, the new one works" />
 </Fix>
 
 The same pattern applies to the other tools: `zoxide import --merge autojump`, `zoxide import --merge fasd`, and so on. Version 0.10.0 also added import from atuin.

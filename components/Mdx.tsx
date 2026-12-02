@@ -19,4 +19,15 @@ function Fix({ children }: { children: React.ReactNode }) {
   );
 }
 
-export const mdxComponents: MDXComponents = { pre: Pre, Fix };
+/** <Shot src alt caption />: a real terminal screenshot from the lab, rendered by scripts/render-images.mjs. */
+function Shot({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+  return (
+    <figure className="my-8 border border-line bg-white">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} loading="lazy" className="block h-auto w-full" />
+      {caption && <figcaption className="label border-t border-line px-5 py-3 text-label-sm text-ink-muted">{caption}</figcaption>}
+    </figure>
+  );
+}
+
+export const mdxComponents: MDXComponents = { pre: Pre, Fix, Shot };

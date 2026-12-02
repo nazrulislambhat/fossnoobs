@@ -17,6 +17,20 @@ Posts are MDX files in `content/posts/`. Copy `content/posts/_template.mdx`, set
 Front matter carries the format, topics, overall verdict, the distros it was tested on, and the CI log link.
 `content/fixtures/` holds layout-preview posts that only load with `SHOW_DRAFTS=1`; they never ship.
 
+## Images
+
+Every post gets images made from its real test results, never stock or AI art:
+
+```bash
+npm run images -- <test-slug>     # needs Chrome; set CHROME_PATH if it isn't /usr/bin/google-chrome
+```
+
+It reads `lab/results/<slug>/` and `lab/tests/<slug>/images.json` (which steps to show) and writes:
+
+- `public/images/<slug>/cover.jpg`: 1920x1080 thumbnail, lead image and social preview (set `image:` in the post)
+- `media/<slug>/cover-4k.png`: 3840x2160 master for social posts and video
+- `public/images/<slug>/<shot>.png`: terminal screenshots for inside the article, placed with `<Shot src alt caption />`
+
 ## Design
 
 Tokens live in `app/globals.css` (`@theme`) and follow the FossNoobs design system:

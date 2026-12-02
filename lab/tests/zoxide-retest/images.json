@@ -1,0 +1,25 @@
+{
+  "cover": {
+    "label": "Retest",
+    "title": "Does the standard zoxide setup still work? <em>Mostly.</em>",
+    "terminal": { "distro": "arch", "steps": [11, 13, 14], "maxLines": 2 }
+  },
+  "shots": [
+    {
+      "name": "versions",
+      "columns": 2,
+      "width": 1200,
+      "terminals": [
+        { "distro": "arch", "steps": [3] },
+        { "distro": "fedora", "steps": [3] },
+        { "distro": "ubuntu", "steps": [3] },
+        { "distro": "debian", "steps": [3] }
+      ]
+    },
+    {
+      "name": "arch-import",
+      "width": 1200,
+      "terminals": [{ "distro": "arch", "steps": [11, 13, 14], "maxLines": 5 }]
+    }
+  ]
+}
