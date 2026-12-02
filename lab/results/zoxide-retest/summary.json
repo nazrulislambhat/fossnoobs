@@ -1,15 +1,15 @@
 {
   "test": "zoxide-retest",
-  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833550727",
-  "date": "2026-12-02T07:34:17Z",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833885866",
+  "date": "2026-12-02T07:35:52Z",
   "distros": [
     {
       "distro": "arch",
       "version": "rolling",
       "pretty": "Arch Linux",
-      "verdict": "broken",
-      "steps": 13,
-      "failed": 2
+      "verdict": "works-with-fix",
+      "steps": 14,
+      "failed": 1
     },
     {
       "distro": "debian",
