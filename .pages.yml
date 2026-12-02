@@ -1,0 +1,121 @@
+# Pages CMS config: edit FossNoobs posts and pages at https://app.pagescms.org
+# Every save is a commit to this repo, and Cloudflare redeploys the site.
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: content/posts
+    format: yaml-frontmatter
+    filename: '{primary}.mdx'
+    exclude: [_template.mdx]
+    view:
+      fields: [title, section, date, draft]
+      default: { sort: date, order: desc }
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: deck
+        label: Deck
+        type: text
+        description: One or two sentences under the title. Also used as the search and social description.
+        required: true
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: section
+        label: Section
+        type: select
+        required: true
+        options:
+          values:
+            - { value: start-here, label: Start Here }
+            - { value: news, label: News }
+            - { value: guides, label: Guides }
+            - { value: distros, label: Distros }
+            - { value: apps, label: Apps }
+            - { value: deep-dives, label: Deep Dives }
+      - name: level
+        label: Level
+        type: select
+        options:
+          values:
+            - { value: beginner, label: Beginner }
+            - { value: intermediate, label: Intermediate }
+            - { value: advanced, label: Advanced }
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: image
+        label: Cover image (1920×1080)
+        type: image
+      - name: imageAlt
+        label: Cover image description (alt text)
+        type: text
+      - name: draft
+        label: Draft (hidden from the site)
+        type: boolean
+        default: true
+      - name: reviewerNote
+        label: Note from the StackNothing team
+        type: text
+      - name: verdict
+        label: Test verdict (tested guides only)
+        type: select
+        options:
+          values:
+            - { value: works, label: Works }
+            - { value: works-with-fix, label: Works with fix }
+            - { value: broken, label: Broken }
+      - name: testedOn
+        label: Tested on (tested guides only)
+        type: object
+        list: true
+        fields:
+          - name: distro
+            type: string
+          - name: version
+            type: string
+          - name: verdict
+            type: select
+            options:
+              values: [works, works-with-fix, broken]
+      - name: ciUrl
+        label: Test run link (tested guides only)
+        type: string
+      - name: body
+        label: Article
+        type: code
+        options:
+          format: mdx
+
+  - name: pages
+    label: Site pages
+    type: collection
+    path: content/pages
+    format: yaml-frontmatter
+    filename: '{primary}.mdx'
+    view:
+      fields: [title, updated]
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: description
+        type: text
+      - name: eyebrow
+        type: string
+      - name: updated
+        type: date
+      - name: body
+        label: Page
+        type: code
+        options:
+          format: mdx
