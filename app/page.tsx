@@ -5,11 +5,11 @@ import { CoffeePanel, FollowPanel } from "@/components/Footer";
 import { getAllPosts, getPostsByCategory } from "@/lib/posts";
 import { categories } from "@/lib/site";
 
-export default function Home() {
-  const posts = getAllPosts().map(({ body: _b, ...p }) => p);
+export default async function Home() {
+  const posts = (await getAllPosts()).map(({ body: _b, ...p }) => p);
   const [lead, ...rest] = posts;
   const side = rest.slice(0, 2);
-  const counts = Object.fromEntries(categories.map((c) => [c.slug, getPostsByCategory(c.slug).length]));
+  const counts = Object.fromEntries(await Promise.all(categories.map(async (c) => [c.slug, (await getPostsByCategory(c.slug)).length] as const)));
 
   return (
     <>

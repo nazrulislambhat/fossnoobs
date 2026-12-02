@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function CategoryPage({ params }: Params) {
   const cat = categoryBySlug((await params).slug);
   if (!cat) notFound();
-  const posts = getPostsByCategory(cat.slug);
+  const posts = await getPostsByCategory(cat.slug);
 
   return (
     <div className="site-frame pt-12 md:pt-16">

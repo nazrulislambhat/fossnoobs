@@ -28,8 +28,8 @@ export const metadata: Metadata = {
 
 export const viewport = { themeColor: "#F1EFEB" };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const latest = getAllPosts()[0];
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const latest = (await getAllPosts())[0];
   return (
     <html lang="en">
       <head>

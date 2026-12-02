@@ -9,8 +9,17 @@ function Pre(props: React.ComponentProps<"pre">) {
   );
 }
 
+/** A terminal block from plain text (used by Sanity bodies). */
+export function Terminal({ code }: { code: string }) {
+  return (
+    <Pre>
+      <code>{code}</code>
+    </Pre>
+  );
+}
+
 /** <Fix>…</Fix>: the fix for an error, in a peach box. */
-function Fix({ children }: { children: React.ReactNode }) {
+export function Fix({ children }: { children: React.ReactNode }) {
   return (
     <aside className="border border-orange bg-peach/40 p-6">
       <p className="tag bg-orange text-coffee">The fix</p>
@@ -20,7 +29,7 @@ function Fix({ children }: { children: React.ReactNode }) {
 }
 
 /** <Shot src alt caption />: a real terminal screenshot from the lab, rendered by scripts/render-images.mjs. */
-function Shot({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
+export function Shot({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
   return (
     <figure className="my-8 border border-line bg-white">
       {/* eslint-disable-next-line @next/next/no-img-element */}

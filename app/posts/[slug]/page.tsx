@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { MDXRemote } from "next-mdx-remote/rsc";
-import remarkGfm from "remark-gfm";
 import { CategoryTag, LevelTag, VerdictTag } from "@/components/Pill";
 import { PostCard } from "@/components/PostCard";
 import { Thumb } from "@/components/Thumb";
-import { mdxComponents } from "@/components/Mdx";
+import { Body } from "@/components/Body";
 import { formatDate, getAllPosts, getPost } from "@/lib/posts";
 import { site } from "@/lib/site";
 
@@ -13,14 +11,14 @@ type Params = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  const posts = getAllPosts();
+export async function generateStaticParams() {
+  const posts = await getAllPosts();
   // Static export needs at least one path; the placeholder is never linked.
   return posts.length ? posts.map((p) => ({ slug: p.slug })) : [{ slug: "_none" }];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const post = getPost((await params).slug);
+  const post = await getPost((await params).slug);
   if (!post) return {};
   return {
     title: post.title,
@@ -31,10 +29,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Params) {
-  const post = getPost((await params).slug);
+  const post = await getPost((await params).slug);
   if (!post) notFound();
 
-  const related = getAllPosts()
+  const related = (await getAllPosts())
     .filter((p) => p.slug !== post.slug && p.section === post.section)
     .slice(0, 4);
 
@@ -97,7 +95,7 @@ export default async function PostPage({ params }: Params) {
       )}
 
       <div className="prose-fn mx-auto mt-12 max-w-article [&>*]:max-w-[70ch]">
-        <MDXRemote source={post.body} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
+        <Body body={post.body} />
       </div>
 
       {post.reviewerNote && (

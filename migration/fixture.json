@@ -1,0 +1,4369 @@
+{
+  "posts": [
+    {
+      "title": "Pop!_OS 26.04 LTS is out: which download is right for your computer",
+      "deck": "System76's first long-term release built on Ubuntu 26.04 comes in four versions: Intel/AMD, Nvidia, ARM, and ARM with Nvidia. Here's how to pick yours, what's new, and when 24.04 users can upgrade.",
+      "date": "2026-12-02",
+      "section": "news",
+      "level": "beginner",
+      "tags": [
+        "pop-os",
+        "cosmic",
+        "system76",
+        "ubuntu-26-04",
+        "nvidia",
+        "arm"
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "0fb913fce466",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "347a577cc976",
+              "href": "https://system76.com/pop"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "04d51c8f76b5",
+              "text": "System76 released ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "12716f6258e3",
+              "text": "Pop!_OS 26.04 LTS",
+              "marks": [
+                "347a577cc976"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "b0e7dd2ef746",
+              "text": " on 24 November 2026. It's the first long-term support version of Pop!_OS built on Ubuntu 26.04 LTS, and it ships System76's own COSMIC desktop, now at Epoch 1.12.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "932277608ec9",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "c474742a392f",
+              "text": "If you're installing Pop!_OS for the first time, the main question is which of the four downloads to choose. That's covered first, then what's new.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "77e8dec1d45f",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "5a652d7f8814",
+              "text": "Which download do you need?",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "8641b66d6813",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "21cc7ea19234",
+              "text": "There isn't one Pop!_OS 26.04 file but four, and each matches a kind of computer:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "figure",
+          "_key": "a5f7002d192d",
+          "src": "/images/pop-os-26-04-lts-released/downloads.png",
+          "alt": "A chart with four rows. Intel or AMD graphics, or an Nvidia card from the GTX 10 series or older: Intel/AMD download. Nvidia GTX 16 series or newer: Nvidia download, with the driver already installed. An ARM computer: ARM download. A System76 Thelio Astra: ARM with Nvidia download.",
+          "caption": "Pick the row that matches your computer. Not sure? Start with Intel/AMD."
+        },
+        {
+          "_type": "block",
+          "_key": "b8e87e5f791e",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e1a1430cb110",
+              "text": "Intel/AMD.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "421f7f2812ec",
+              "text": " For most laptops and desktops that use Intel or AMD graphics. Use this one too if you have an older Nvidia card from the GTX 10 series or earlier.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "84391cafeff4",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "51a38adc80d2",
+              "text": "Nvidia.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "727b429253e3",
+              "text": " For Nvidia GTX 16 series cards and newer. The proprietary Nvidia driver comes already installed, so games and graphics work from the first boot.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "fc750c966a99",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "367dbe8ab230",
+              "text": "ARM.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "fd23108164b1",
+              "text": " For computers with ARM processors rather than Intel or AMD.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "56bb8ecb1362",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "7d0aac4c1835",
+              "text": "ARM with Nvidia.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "5c0a4d18c7c1",
+              "text": " For System76's Thelio Astra, an ARM workstation with Nvidia graphics.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "ccb180ceb34c",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "6e7a9288ba5b",
+              "text": "How to check your graphics card:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "29336aea568d",
+              "text": " on Windows, open Task Manager, go to the Performance tab and look at \"GPU\". If it says Intel or AMD, or you're not sure, take the Intel/AMD download.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "5a386efbaf93",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "d13dc3b3e4e5",
+              "text": "System76 recommends at least ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "3f342469c47d",
+              "text": "4 GB of memory and 16 GB of disk space",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "27146a51627c",
+              "text": ". You'll also need to turn off Secure Boot in your computer's firmware settings before installing.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "ae1bd405dee8",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "98e031a67fd0",
+              "text": "What's new in 26.04",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "e44a1040f0cc",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "5d68ba4a9c95",
+              "text": "Much of what's new arrived on Pop!_OS 24.04 through updates over the past year, because COSMIC updates on its own schedule. If you install 26.04 fresh, you get all of it:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "dbd3e9bea6fa",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "1c8b814b0a9d",
+              "text": "Constellations.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "84ba278c8067",
+              "text": " One-click theme packs that change the wallpaper, accent colours, icons, fonts and layout together. You can tweak one, save it and share it. The Frosted Glass effect works with any of them.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "cc088a198dcb",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e8ec67d0947c",
+              "text": "Drawing tablets.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "30e87827d576",
+              "text": " Wacom-style tablets now work properly, with tilt and pressure settings, which matters for photo editing, illustration and CAD.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "879d8bb2a4d5",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "1eafad5ab2a1",
+              "text": "On-screen keyboard.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "089ea67e3317",
+              "text": " It works with touch and with a gamepad, so Pop!_OS is usable on a TV.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "5adc6431d1ef",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "637039f8860e",
+              "text": "Automatic updates.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "723aa6ca672d",
+              "text": " Optional, and you can choose the day and time they install.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "9931892cbfcf",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "4f1426daa846",
+              "text": "New apps.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "78545e8b3443",
+              "text": " A redesigned COSMIC Store, plus COSMIC's own image viewer and system monitor.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "4bf5cbed0c1a",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "2093c9f9c1ed",
+              "text": "Remote desktop",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "2050d544c67b",
+              "text": ", built in.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "388ecf3bf9ee",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "4cfa43a4e045",
+              "text": "Accessibility.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "79b3c3fdf0a2",
+              "text": " Shake the mouse to find the pointer, larger pointers and better screen magnification.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "e58594673a6c",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "90a1df40492c",
+              "text": "Gaming and hybrid laptops.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "f646d8fbe7c8",
+              "text": " Better fullscreen handling and smarter automatic selection between a laptop's built-in graphics and its Nvidia card.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "f2ea09ed9b54",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "06ea6954f7d1",
+              "text": "Under the hood, it runs Linux 7.2 and Mesa 26.2.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "bf9810bcca23",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "8e9b1cebee3f",
+              "text": "Already on Pop!_OS 24.04?",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "ee08cedf992b",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "bb57af87c52d",
+              "text": "You don't need to do anything yet. Upgrades from 24.04 to 26.04 aren't switched on; System76 says they'll arrive in December. Until then, the only way to get 26.04 is a fresh install. System76 also recommends a fresh install if you want the full 26.04 setup.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "a93a1663c5d4",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "a60a2ceed447",
+              "text": "24.04 is still supported, so there's no rush. When the upgrade does appear, back up your files first and check that any extra software sources you've added have 26.04 versions.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "8397ba5d2370",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "6af30a1e3698",
+              "text": "Should you install it?",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "e0344e805ef7",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "98248840e8fd",
+              "href": "/category/start-here/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "7e2c1b4a6e35",
+              "text": "If you game, have an Nvidia laptop, or simply like how COSMIC looks, yes: 26.04 is the version to start on, and it's a long-term release with years of updates ahead. COSMIC is still a young desktop, so expect the odd rough edge. If you're brand new to Linux and not sure which distro to pick, our ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "d5c3b030af70",
+              "text": "first-distro guide",
+              "marks": [
+                "98248840e8fd"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "d4ed1c41ebf4",
+              "text": " has the short answer.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "reviewerNote": "Release details were checked against System76's announcement coverage and hands-on reports published between 24 November and 1 December 2026. We haven't run 26.04 in the FossNoobs lab yet.",
+      "hidden": false,
+      "coverSrc": "/images/pop-os-26-04-lts-released/cover.jpg",
+      "coverAlt": "FossNoobs cover: Pop!_OS 26.04 LTS is out. Four download cards: Intel/AMD, Nvidia, ARM, and ARM with Nvidia.",
+      "slug": "pop-os-26-04-lts-released",
+      "testedOn": [],
+      "plainText": "System76 released Pop!_OS 26.04 LTS on 24 November 2026. It's the first long-term support version of Pop!_OS built on Ubuntu 26.04 LTS, and it ships System76's own COSMIC desktop, now at Epoch 1.12.\n\nIf you're installing Pop!_OS for the first time, the main question is which of the four downloads to choose. That's covered first, then what's new.\n\nWhich download do you need?\n\nThere isn't one Pop!_OS 26.04 file but four, and each matches a kind of computer:\n\n\n\nIntel/AMD. For most laptops and desktops that use Intel or AMD graphics. Use this one too if you have an older Nvidia card from the GTX 10 series or earlier.\n\nNvidia. For Nvidia GTX 16 series cards and newer. The proprietary Nvidia driver comes already installed, so games and graphics work from the first boot.\n\nARM. For computers with ARM processors rather than Intel or AMD.\n\nARM with Nvidia. For System76's Thelio Astra, an ARM workstation with Nvidia graphics.\n\nHow to check your graphics card: on Windows, open Task Manager, go to the Performance tab and look at \"GPU\". If it says Intel or AMD, or you're not sure, take the Intel/AMD download.\n\nSystem76 recommends at least 4 GB of memory and 16 GB of disk space. You'll also need to turn off Secure Boot in your computer's firmware settings before installing.\n\nWhat's new in 26.04\n\nMuch of what's new arrived on Pop!_OS 24.04 through updates over the past year, because COSMIC updates on its own schedule. If you install 26.04 fresh, you get all of it:\n\nConstellations. One-click theme packs that change the wallpaper, accent colours, icons, fonts and layout together. You can tweak one, save it and share it. The Frosted Glass effect works with any of them.\n\nDrawing tablets. Wacom-style tablets now work properly, with tilt and pressure settings, which matters for photo editing, illustration and CAD.\n\nOn-screen keyboard. It works with touch and with a gamepad, so Pop!_OS is usable on a TV.\n\nAutomatic updates. Optional, and you can choose the day and time they install.\n\nNew apps. A redesigned COSMIC Store, plus COSMIC's own image viewer and system monitor.\n\nRemote desktop, built in.\n\nAccessibility. Shake the mouse to find the pointer, larger pointers and better screen magnification.\n\nGaming and hybrid laptops. Better fullscreen handling and smarter automatic selection between a laptop's built-in graphics and its Nvidia card.\n\nUnder the hood, it runs Linux 7.2 and Mesa 26.2.\n\nAlready on Pop!_OS 24.04?\n\nYou don't need to do anything yet. Upgrades from 24.04 to 26.04 aren't switched on; System76 says they'll arrive in December. Until then, the only way to get 26.04 is a fresh install. System76 also recommends a fresh install if you want the full 26.04 setup.\n\n24.04 is still supported, so there's no rush. When the upgrade does appear, back up your files first and check that any extra software sources you've added have 26.04 versions.\n\nShould you install it?\n\nIf you game, have an Nvidia laptop, or simply like how COSMIC looks, yes: 26.04 is the version to start on, and it's a long-term release with years of updates ahead. COSMIC is still a young desktop, so expect the odd rough edge. If you're brand new to Linux and not sure which distro to pick, our first-distro guide has the short answer."
+    },
+    {
+      "title": "Setting up zoxide in 2026: the usual guide still works, except one import command on Arch",
+      "deck": "Install, shell hook and jumping work on Fedora 45, Ubuntu 26.04, Debian 13 and Arch. The import command most guides still show fails on Arch's zoxide 0.10.0.",
+      "date": "2026-12-02",
+      "section": "guides",
+      "level": "intermediate",
+      "tags": [
+        "command-line",
+        "zoxide"
+      ],
+      "body": [
+        {
+          "_type": "block",
+          "_key": "bf84e07dc70a",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "a6402dfed0fa",
+              "href": "https://github.com/ajeetdsouza/zoxide"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "c841917870d8",
+              "text": "zoxide",
+              "marks": [
+                "a6402dfed0fa"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "19449945997c",
+              "text": " is the \"smarter ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "5514d8d7414c",
+              "text": "cd",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "1fc3d364e4db",
+              "text": "\": it remembers the directories you visit and lets you jump back with ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "5bd2a1bd7193",
+              "text": "z",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "65580ca77587",
+              "text": " and a fragment of the name. Its setup has three steps that every guide repeats: install it from your distro's repos, add one line to your shell config, and optionally import your history from an older tool like ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "027dca107292",
+              "text": "z",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "aa184ca8e9ab",
+              "text": " or autojump.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "e4a0c77ffd8a",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "dbdff0e797f3",
+              "text": "We ran those steps in clean containers of Fedora 45, Ubuntu 26.04, Debian 13 and Arch on 2 December 2026. The first two steps work everywhere. The import step fails on Arch, because Arch ships a newer zoxide that changed the command.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "57261bbcfcb5",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "4f22a0d3ec69",
+              "text": "Four distros, four zoxide versions",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "62c03e9bcfa3",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "308432ee7533",
+              "text": "Every distro installed zoxide from its default repos with no extra repositories, but no two installed the same version:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "table",
+          "_key": "2cd56b12054e",
+          "rows": [
+            {
+              "_type": "tableRow",
+              "_key": "69c2f96bb684",
+              "cells": [
+                "Distro",
+                "Package manager",
+                "zoxide version"
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "ca409752b814",
+              "cells": [
+                "Arch (rolling)",
+                "`pacman -S zoxide`",
+                "0.10.0"
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "1b9fb696521a",
+              "cells": [
+                "Fedora 45",
+                "`dnf install zoxide`",
+                "0.9.9"
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "a6b7467dcac1",
+              "cells": [
+                "Ubuntu 26.04",
+                "`apt install zoxide`",
+                "0.9.8"
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "bababc2eec4c",
+              "cells": [
+                "Debian 13",
+                "`apt install zoxide`",
+                "0.9.7"
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "figure",
+          "_key": "226b1b8eb7ee",
+          "src": "/images/zoxide-retest/versions.png",
+          "alt": "Four terminals running zoxide --version: Arch prints zoxide 0.10.0, Fedora 45 prints 0.9.9, Ubuntu 26.04 prints 0.9.8, Debian 13 prints 0.9.7.",
+          "caption": "zoxide --version on each distro, from the test run"
+        },
+        {
+          "_type": "block",
+          "_key": "78e620f27de9",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "235f2626480c",
+              "text": "That spread matters more than usual, because 0.10.0 changed how ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "245fb5724238",
+              "text": "zoxide import",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "61d63a6ecf88",
+              "text": " works.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "480e1c574a46",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "2124daa34921",
+              "text": "Step 1 and 2: install and hook into bash",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "c64a8f9d1624",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "12c8d3b32d82",
+              "text": "The install and the shell hook worked as written on all four:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "terminal",
+          "_key": "a51d9457545d",
+          "language": "bash",
+          "code": "$ sudo apt install zoxide          # or dnf / pacman\n$ zoxide --version\nzoxide 0.9.7\n$ echo 'eval \"$(zoxide init bash)\"' >> ~/.bashrc"
+        },
+        {
+          "_type": "block",
+          "_key": "a14bb1326166",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "51b12d9e5a03",
+              "text": "We then visited two directories and jumped back to one from ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "a9139aa4c7f5",
+              "text": "/",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "c05ff3ade2cb",
+              "text": " in a fresh interactive shell:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "terminal",
+          "_key": "2ae4a80a96a6",
+          "language": "bash",
+          "code": "$ zoxide add /tmp/projects/fossnoobs\n$ zoxide add /tmp/notes\n$ cd / && z fossnoobs && pwd\n/tmp/projects/fossnoobs"
+        },
+        {
+          "_type": "block",
+          "_key": "6f69c30efee6",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "b089dc341fea",
+              "text": "Same result on every distro. If you only need the basics, any guide you find will get you there.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "f4af7e74d47d",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "49e34396adea",
+              "text": "Step 3: importing your old history",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "fe15338974ac",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "6826473213b3",
+              "text": "This is where guides go stale. Most still show the import with a ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "299f9107d6e2",
+              "text": "--from",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "6da5929614e3",
+              "text": " flag:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "terminal",
+          "_key": "0fa2033f8ded",
+          "language": "bash",
+          "code": "$ zoxide import --from=z ~/.z --merge"
+        },
+        {
+          "_type": "block",
+          "_key": "0c7231255efe",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "10c29a7ee2ab",
+              "text": "On Fedora, Ubuntu and Debian (zoxide 0.9.x) that command worked. On Arch it failed:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "terminal",
+          "_key": "d297c2965006",
+          "language": "bash",
+          "code": "$ zoxide import --from=z /tmp/z-data --merge\nerror: unexpected argument '--from' found\n\nUsage: zoxide import [OPTIONS] <COMMAND>\n✕ exit code 2"
+        },
+        {
+          "_type": "block",
+          "_key": "ecabc95441d8",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "9ab98580cd79",
+              "href": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833550727"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "10c57aa3fdc4",
+              "text": "zoxide 0.10.0 replaced the flag with a subcommand per tool (",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "90177f490147",
+              "text": "atuin",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "7939fce591e4",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "cbb4d2b2d434",
+              "text": "autojump",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "d928a4b4abfa",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "76ea2a344413",
+              "text": "fasd",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "0c2fd243c86c",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "9728a6c0dc2c",
+              "text": "z",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "7de2fbe0c59d",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "77c6faeb0e0a",
+              "text": "z.lua",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "afb54c2c392a",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "bf6389ea3666",
+              "text": "zsh-z",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "1e219a15f277",
+              "text": "). Swapping in the subcommand is not enough either, because the new form no longer takes a file path (",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "7ce5eaeb653c",
+              "text": "log of that run",
+              "marks": [
+                "9ab98580cd79"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "4afd257a4021",
+              "text": "):",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "terminal",
+          "_key": "0dcc44d09543",
+          "language": "bash",
+          "code": "$ zoxide import --merge z /tmp/z-data\nerror: unexpected argument '/tmp/z-data' found\n\nUsage: zoxide import z [OPTIONS]\n✕ exit code 2"
+        },
+        {
+          "_type": "fix",
+          "_key": "13faf0b6a12f",
+          "content": [
+            {
+              "_type": "block",
+              "_key": "7bb97d9d9257",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "158b85cf352f",
+                  "text": "On zoxide 0.10.0, zoxide finds the other tool's data file in its default location by itself. Make sure your z history is at ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "43c8b1b47c43",
+                  "text": "~/.z",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "eb924d6ce2a9",
+                  "text": " (z's default), put ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "1fef4314520e",
+                  "text": "--merge",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "1ab994af7430",
+                  "text": " before the subcommand, and leave the path off:",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "terminal",
+              "_key": "51852694f363",
+              "language": "bash",
+              "code": "$ zoxide import --merge z"
+            },
+            {
+              "_type": "block",
+              "_key": "7522094ade97",
+              "style": "normal",
+              "markDefs": [],
+              "children": [
+                {
+                  "_type": "span",
+                  "_key": "11c0d78dcf55",
+                  "text": "This worked on Arch, and the imported directory showed up in ",
+                  "marks": []
+                },
+                {
+                  "_type": "span",
+                  "_key": "ef57dc1089ce",
+                  "text": "zoxide query --list",
+                  "marks": [
+                    "code"
+                  ]
+                },
+                {
+                  "_type": "span",
+                  "_key": "22cd35613fea",
+                  "text": ":",
+                  "marks": []
+                }
+              ]
+            },
+            {
+              "_type": "figure",
+              "_key": "d6881d6bdd04",
+              "src": "/images/zoxide-retest/arch-import.png",
+              "alt": "Arch terminal: zoxide import --from=z fails with error: unexpected argument '--from' found, exit 2. Then cp /tmp/z-data ~/.z && zoxide import --merge z exits 0, and zoxide query --list shows /tmp/from-z.",
+              "caption": "Arch Linux: the guide's command fails, the new one works"
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "41c5e024cca1",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e6ac12014505",
+              "text": "The same pattern applies to the other tools: ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "f0806601b87a",
+              "text": "zoxide import --merge autojump",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "d517b192bfaf",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "fe22ed5dc1c6",
+              "text": "zoxide import --merge fasd",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "53a27d01dd8c",
+              "text": ", and so on. Version 0.10.0 also added import from atuin.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "f3007d1c39c5",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "a3018c0bafaa",
+              "text": "Which command should you use?",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "d7dff003d191",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ba5a4ae2a784",
+              "text": "Check your version first with ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "e8df0b5e0d51",
+              "text": "zoxide --version",
+              "marks": [
+                "code"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "39b6021ae7cf",
+              "text": ":",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "336133c1e21e",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "b8719bc231f2",
+              "text": "0.9.x",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "2f2db304c8a7",
+              "text": " (Debian 13, Ubuntu 26.04, Fedora 45 today): ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "c910cf8fe713",
+              "text": "zoxide import --from=z ~/.z --merge",
+              "marks": [
+                "code"
+              ]
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "125ed81a679b",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "1c8171dc3355",
+              "text": "0.10.0 and later",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "a6b285b02f3a",
+              "text": " (Arch today, other distros as they update): ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "05fa26db3b10",
+              "text": "zoxide import --merge z",
+              "marks": [
+                "code"
+              ]
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "9f769e878ee4",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "c0da8cf28f63",
+              "text": "When your distro moves to 0.10.0, the old command will stop working, so a guide that works on your machine today can break after an upgrade. We will re-run this test as the other distros update.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "a3c32afe561f",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e3a4f6a7b9b9",
+              "text": "Verdict",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "d0381f1b6f54",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "67d8eda92b34",
+              "text": "zoxide's install and everyday use are solid on all four distros. The one thing to watch is the history import: on Arch, use the new subcommand syntax shown above.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "hidden": false,
+      "coverSrc": "/images/zoxide-retest/cover.jpg",
+      "coverAlt": "FossNoobs lab cover: zoxide works on Fedora 45, Ubuntu 26.04 and Debian 13, and works with a fix on Arch. A terminal shows the --from import failing on Arch and the new import command working.",
+      "verdict": "works-with-fix",
+      "ciUrl": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833885866",
+      "slug": "zoxide-retest",
+      "testedOn": [
+        {
+          "distro": "Fedora",
+          "version": "45",
+          "verdict": "works"
+        },
+        {
+          "distro": "Ubuntu",
+          "version": "26.04",
+          "verdict": "works"
+        },
+        {
+          "distro": "Debian",
+          "version": "13",
+          "verdict": "works"
+        },
+        {
+          "distro": "Arch",
+          "version": "rolling",
+          "verdict": "works-with-fix"
+        }
+      ],
+      "plainText": "zoxide is the \"smarter cd\": it remembers the directories you visit and lets you jump back with z and a fragment of the name. Its setup has three steps that every guide repeats: install it from your distro's repos, add one line to your shell config, and optionally import your history from an older tool like z or autojump.\n\nWe ran those steps in clean containers of Fedora 45, Ubuntu 26.04, Debian 13 and Arch on 2 December 2026. The first two steps work everywhere. The import step fails on Arch, because Arch ships a newer zoxide that changed the command.\n\nFour distros, four zoxide versions\n\nEvery distro installed zoxide from its default repos with no extra repositories, but no two installed the same version:\n\n\n\n\n\nThat spread matters more than usual, because 0.10.0 changed how zoxide import works.\n\nStep 1 and 2: install and hook into bash\n\nThe install and the shell hook worked as written on all four:\n\n\n\nWe then visited two directories and jumped back to one from / in a fresh interactive shell:\n\n\n\nSame result on every distro. If you only need the basics, any guide you find will get you there.\n\nStep 3: importing your old history\n\nThis is where guides go stale. Most still show the import with a --from flag:\n\n\n\nOn Fedora, Ubuntu and Debian (zoxide 0.9.x) that command worked. On Arch it failed:\n\n\n\nzoxide 0.10.0 replaced the flag with a subcommand per tool (atuin, autojump, fasd, z, z.lua, zsh-z). Swapping in the subcommand is not enough either, because the new form no longer takes a file path (log of that run):\n\n\n\nOn zoxide 0.10.0, zoxide finds the other tool's data file in its default location by itself. Make sure your z history is at ~/.z (z's default), put --merge before the subcommand, and leave the path off:\n\n\n\nThis worked on Arch, and the imported directory showed up in zoxide query --list:\n\n\n\nThe same pattern applies to the other tools: zoxide import --merge autojump, zoxide import --merge fasd, and so on. Version 0.10.0 also added import from atuin.\n\nWhich command should you use?\n\nCheck your version first with zoxide --version:\n\n0.9.x (Debian 13, Ubuntu 26.04, Fedora 45 today): zoxide import --from=z ~/.z --merge\n\n0.10.0 and later (Arch today, other distros as they update): zoxide import --merge z\n\nWhen your distro moves to 0.10.0, the old command will stop working, so a guide that works on your machine today can break after an upgrade. We will re-run this test as the other distros update.\n\nVerdict\n\nzoxide's install and everyday use are solid on all four distros. The one thing to watch is the history import: on Arch, use the new subcommand syntax shown above."
+    }
+  ],
+  "pages": [
+    {
+      "slug": "about",
+      "title": "About FossNoobs",
+      "description": "FossNoobs is a Linux blog for every level, from your first install to the kernel. Who runs it and what we publish.",
+      "eyebrow": "About",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "66cf9752dd83",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f4bf78131d4d",
+              "text": "FossNoobs is a Linux blog for everyone, from people installing Linux for the first time to people who have run it for years. Our motto is ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "8520749ff507",
+              "text": "From Noob to Root",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "4b56c38ca023",
+              "text": ": whatever your level, there should be something here for your next step.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "70bdd2c84112",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "290cac3eb6e6",
+              "text": "What we publish",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "2a300b065815",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "361b56421349",
+              "text": "Start Here:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "ba0321c566d4",
+              "text": " switching from Windows or macOS, choosing a first distro, and getting comfortable with the terminal.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "6d8d08916e83",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "cb295b076a3d",
+              "text": "News:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "e8ac74f8c83d",
+              "text": " distro releases, kernel and desktop updates, and what they mean for you.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "0ade846e6b2c",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "3c53367b8b6c",
+              "text": "Guides:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "7c4548f83e2f",
+              "text": " how-tos for every level.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "155cbc932627",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "9b59f3966ee5",
+              "text": "Distros:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "80b876919dfe",
+              "text": " reviews and comparisons to help you pick, and switch.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "f9eebb32a5dd",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "5c647d4b34c8",
+              "text": "Apps:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "ccdcb8fe05ab",
+              "text": " open-source apps worth installing, and alternatives to the software you use now.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "2f9684f167d5",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "2aaecb1cca03",
+              "text": "Deep Dives:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "f10937255507",
+              "text": " how Linux actually works, for when you want to go further.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "64cbda1229b3",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "41eb83865818",
+              "text": "Every post is marked ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "3c66a563909d",
+              "text": "Beginner",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "8814081e3ee8",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "1996a0ea9e2f",
+              "text": "Intermediate",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "53696ff8939e",
+              "text": " or ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "9c9f62410019",
+              "text": "Advanced",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "cc7d6fd43178",
+              "text": ", so you always know whether it's for you.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "f145c847a3ef",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "bfdad31c9980",
+              "text": "Guides you can trust",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "26d14dec385c",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "974702f12c9c",
+              "href": "/how-we-test/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "23e7132fac70",
+              "text": "Linux guides go out of date fast: packages change, commands get renamed, and a tutorial that worked last year quietly breaks. So every guide on FossNoobs that asks you to run commands is tested first in clean Fedora, Ubuntu, Debian and Arch systems, and shows the date it was tested. Read ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "a9f658d55996",
+              "text": "how we test",
+              "marks": [
+                "974702f12c9c"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "44a36bd2ea6c",
+              "text": " for the details.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "8fd85eec94cb",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "835e4af08df4",
+              "text": "Who is behind it",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "39a82aeba413",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "29f1bce979cf",
+              "href": "https://stacknothing.com"
+            },
+            {
+              "_type": "link",
+              "_key": "9d7bb7f1c980",
+              "href": "/editorial-policy/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "6888993c0463",
+              "text": "FossNoobs is a publication run by ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "1507c725e7a0",
+              "text": "StackNothing",
+              "marks": [
+                "29f1bce979cf"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "5cabbe181f6d",
+              "text": ", a frontend performance and accessibility consultancy based in India. The StackNothing team writes, tests and reviews every post. Our ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "fb605aa606b9",
+              "text": "editorial policy",
+              "marks": [
+                "9d7bb7f1c980"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "6138e767e7ec",
+              "text": " explains how.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "855a892edeba",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ec6d68314b5d",
+              "text": "Get in touch",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "0551ffe30b6d",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "5316459a3f65",
+              "href": "mailto:hello@fossnoobs.com"
+            },
+            {
+              "_type": "link",
+              "_key": "8d604dd827cb",
+              "href": "/contact/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "cedacc2762bd",
+              "text": "Found a mistake, want us to cover something, or have a question? Email ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "5e59b3ed5fbc",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "5316459a3f65"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "28d7c59499f9",
+              "text": " or see the ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "71ae84a6db1b",
+              "text": "contact page",
+              "marks": [
+                "8d604dd827cb"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "2808e64df161",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "accessibility",
+      "title": "Accessibility",
+      "description": "FossNoobs aims to meet WCAG 2.1 level AA. What we do and how to report a problem.",
+      "eyebrow": "Policy",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "c2ebbdce5b7d",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "3ad95fc84d86",
+              "href": "https://www.w3.org/TR/WCAG21/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f457f11ebcb1",
+              "text": "We want everyone to be able to read FossNoobs. The site aims to meet the ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "a7a60180a60b",
+              "text": "Web Content Accessibility Guidelines (WCAG) 2.1",
+              "marks": [
+                "3ad95fc84d86"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "56a795e5bd87",
+              "text": " at level AA.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "90342556d718",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "d4524a43e69f",
+              "text": "What we do",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "6c467a8b739a",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "a79e77b22f99",
+              "text": "Text and controls meet AA colour contrast. We changed some brand colours to pass, such as using a darker orange for links.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "be845959954e",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "62b99328bb9e",
+              "text": "Every page works with a keyboard, shows a visible focus outline, and has a \"Skip to content\" link.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "dbfb3fb8ecdb",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "92d0dff573a7",
+              "text": "Pages use real headings, lists and tables so screen readers can navigate them.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "e33aa75f61a8",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "50905dacf320",
+              "text": "Every terminal screenshot has a written description of what it shows, and the important commands and errors are also in the text, where you can copy them.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "d88624a175cf",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f3c427ed2b01",
+              "text": "Animations are short, and they turn off when your device is set to reduce motion.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "fbd3a3c7a377",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "65740a198c6c",
+              "text": "Report a problem",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "564ac31700cc",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "8d6ccb4660c7",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "a3ee9f87164b",
+              "text": "If anything on the site is hard to use, we want to know. Email ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "686d0381fb52",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "8d6ccb4660c7"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "4485f6e6af95",
+              "text": " with the subject line \"Accessibility\", the page link, and what went wrong.",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "advertise",
+      "title": "Advertise with FossNoobs",
+      "description": "Sponsorship options on FossNoobs, and the rules that keep our test results independent.",
+      "eyebrow": "Advertise",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "eca5c2451bde",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "12bcde371d55",
+              "text": "FossNoobs readers range from people trying Linux for the first time to developers and sysadmins who use it every day. They trust us because our guides are tested and our reviews are honest, so our first rule is that money never changes what we write.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "2a2614a64ed6",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e5d05259d8c2",
+              "text": "Ways to sponsor",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "c78efb3568ee",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "9070e842cfca",
+              "text": "Section sponsorship:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "def6bdeb2dce",
+              "text": " your name and one line on a section such as Guides or News for a month, shown on each post and its social clips.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "20ae0caa490b",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "73403f2c35cc",
+              "text": "Social clips:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "5e94c94649f0",
+              "text": " a clearly labelled mention in our short videos on YouTube, Instagram and X.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "ca46c2b04ab3",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "a35c8b3b43ef",
+              "text": "Display ads:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "98e2ff52a82c",
+              "text": " standard ad placements on the site, when we turn them on.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "4dbcd30262aa",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "cd491f0c7fd8",
+              "text": "We are a new publication. Ask us for current traffic and audience numbers; we share real figures from our analytics, never estimates.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "77d08f58803b",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "5cc500d03332",
+              "text": "The rules",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "bf0adcc66917",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "218a795eca70",
+              "text": "Sponsors never see a post before it is published and never change what we write, test or recommend.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "6c0814c517f0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "3945851240df",
+              "text": "Every sponsored mention is labelled \"Sponsored\".",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "efb36d4b82ee",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "539b4f5a5273",
+              "text": "We don't publish paid reviews. If we review or test your product, it gets the same treatment as everything else.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "48d4f740a53f",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "289f683255d6",
+              "text": "We decline sponsors whose products we would not recommend to our readers.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "9799cab8e6a9",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e991157b8cc1",
+              "text": "Get started",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "45b1f0dde3c1",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "c0a358d039e8",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "93e8aab5523d",
+              "text": "Email ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "53b72d6a9664",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "c0a358d039e8"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "a06d619cefca",
+              "text": " with the subject line \"Advertising\", your product, and the dates you have in mind.",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "contact",
+      "title": "Contact",
+      "description": "How to reach FossNoobs for corrections, retest requests, advertising and partnerships.",
+      "eyebrow": "Contact",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "2b7c2153dd69",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "03d49be80a13",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "9d60648a77fc",
+              "text": "The fastest way to reach us is email: ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "b0e7703a740f",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "03d49be80a13"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "3af3c4b3933d",
+              "text": ". A person reads every message.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b30e1d7b9b51",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "0a9533c34106",
+              "text": "To help us answer quickly, start the subject line with one of these:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "table",
+          "_key": "8c8a018a6a7b",
+          "rows": [
+            {
+              "_type": "tableRow",
+              "_key": "e487b2f32e1c",
+              "cells": [
+                "Subject starts with",
+                "Use it for"
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "525eb0103067",
+              "cells": [
+                "Correction",
+                "Something in a post is wrong or out of date. Include the post link and what you saw."
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "9393fc2cbba2",
+              "cells": [
+                "Suggestion",
+                "A topic, app, distro or tutorial you want us to cover. Include any links and the distro you use."
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "ad936e73a490",
+              "cells": [
+                "Advertising",
+                "Sponsoring FossNoobs. See advertise first."
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "38556b00baa2",
+              "cells": [
+                "Partnership",
+                "Open-source projects, distros and companies. See partnerships."
+              ]
+            },
+            {
+              "_type": "tableRow",
+              "_key": "df1a5bc174a2",
+              "cells": [
+                "Privacy",
+                "Questions or requests about your personal data. See the privacy policy."
+              ]
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "7dff2eb38893",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f62e4c01a29c",
+              "text": "We don't offer one-to-one tech support, but if your problem is common, it may become a guide.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "4426d80214de",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "1c231da4af47",
+              "text": "Social",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "0989f8cf757a",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "a5516f4ef72a",
+              "href": "https://x.com/fossnoobs"
+            },
+            {
+              "_type": "link",
+              "_key": "e747bd378d4f",
+              "href": "https://www.instagram.com/fossnoobs"
+            },
+            {
+              "_type": "link",
+              "_key": "ea32a52229bf",
+              "href": "https://www.youtube.com/@fossnoobs"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "09ae5d44f5c8",
+              "text": "You can also find us as @fossnoobs on ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "4f1be911effa",
+              "text": "X",
+              "marks": [
+                "a5516f4ef72a"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "c2e549942bfa",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "9ead1287976c",
+              "text": "Instagram",
+              "marks": [
+                "e747bd378d4f"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "40e6b4baab9c",
+              "text": " and ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "802e539e1aef",
+              "text": "YouTube",
+              "marks": [
+                "ea32a52229bf"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "ebaa2b2e5344",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "e7ad7d57a5d5",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "edb2efd306e1",
+              "text": "Who you're contacting",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "7702ef167fd6",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "4351638055f4",
+              "href": "https://stacknothing.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "be3f6b8f5ade",
+              "text": "FossNoobs is a publication run by ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "a976cba5906d",
+              "text": "StackNothing",
+              "marks": [
+                "4351638055f4"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "884b755d7591",
+              "text": ", based in India.",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "cookies",
+      "title": "Cookie policy",
+      "description": "Which cookies fossnoobs.com uses.",
+      "eyebrow": "Legal",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "40838c9e8dd9",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "cc0c98397121",
+              "text": "FossNoobs sets no cookies today.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "b3a84bc1bd5f",
+              "text": " The site has no accounts, no comments and no tracking scripts, so there is nothing to accept or decline.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "7b75f184b3fb",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "2c6ddaccdcd8",
+              "text": "Your browser may store a copy of our pages, fonts and images (its cache) to load the site faster. That isn't a cookie and contains no personal data.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "f6210ee986fb",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "c0fd4cd03600",
+              "text": "If this changes",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "7ae2f5715beb",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "abaed1104b51",
+              "text": "If we add advertising (such as Google AdSense) or analytics that use cookies, we will:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "e06e530f7551",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "0b9a255c842c",
+              "text": "update this page with a list of the cookies, who sets them and why;",
+              "marks": []
+            }
+          ],
+          "listItem": "number",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "5de3194d3e87",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "2707936272b7",
+              "text": "ask for your consent where the law requires it, before any non-essential cookie is set;",
+              "marks": []
+            }
+          ],
+          "listItem": "number",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "bdc311f2ca72",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "41b386a91d0a",
+              "text": "let you change your choice at any time.",
+              "marks": []
+            }
+          ],
+          "listItem": "number",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "115189e07f6f",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "5e8da7befbdd",
+              "href": "/privacy/"
+            },
+            {
+              "_type": "link",
+              "_key": "ec9c4060064c",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "328b10a4df64",
+              "text": "See the ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "640f67ab428b",
+              "text": "privacy policy",
+              "marks": [
+                "5e8da7befbdd"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "b4e837da28b5",
+              "text": " for how we handle personal data. Questions: ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "12e524f90ef8",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "ec9c4060064c"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "3b8020da9e57",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "disclosure",
+      "title": "Disclosure",
+      "description": "How FossNoobs makes money and how we label sponsored content and affiliate links.",
+      "eyebrow": "Legal",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "d8aa9aecf4f7",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "c6599a163283",
+              "text": "FossNoobs is free to read. To pay for it, we may earn money in three ways. Each one is clearly labelled, and none of them changes what we write or recommend.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "d2598e2e8150",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "3491e5e1252b",
+              "text": "Display ads.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "b2d2cb6653cc",
+              "text": " We may show ads from networks such as Google AdSense. Advertisers don't choose or see our content.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "c1f3bd753c0d",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "bbf221a50598",
+              "href": "/advertise/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "fbd2585c18fe",
+              "text": "Sponsorships.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "df62e10f9bdf",
+              "text": " A sponsor may support a series or a social clip. Sponsored mentions are labelled \"Sponsored\", and sponsors never see posts before publication. See ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "4e368c77b883",
+              "text": "advertise",
+              "marks": [
+                "bbf221a50598"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "98d32b363499",
+              "text": ".",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "e97a98281505",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "85d4aab3e573",
+              "text": "Affiliate links.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "f6c980817a1e",
+              "text": " Some links to products or services may earn us a commission if you buy, at no extra cost to you. Posts with affiliate links say so at the top.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "519f832fdb7a",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "2bf855d36974",
+              "text": "Today, FossNoobs has no ads, sponsors or affiliate links. This page will list any that we add.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "6596bc2443ea",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "5cc3e871d44b",
+              "text": "Free software, review copies or early access we receive are mentioned in the post that uses them.",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "editorial-policy",
+      "title": "Editorial policy",
+      "description": "How FossNoobs posts are made, checked, corrected and kept up to date.",
+      "eyebrow": "Policy",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "bf2f5d11fd35",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e7c14cf83990",
+              "text": "Our readers need to trust that a result is real. This page explains how we make sure it is.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "42bfb7df3728",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ea65205fc5ac",
+              "text": "What we publish",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "a7e1162ce3dc",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "cac5667e61f5",
+              "text": "FossNoobs covers Linux for every level: news, guides, distro reviews, app recommendations and deep dives. Every post is labelled Beginner, Intermediate or Advanced.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "259fde8c81b1",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "73ba314da8d3",
+              "text": "Guides are tested",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "927da37c8333",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "20980401c923",
+              "href": "/how-we-test/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "7361ec8b40e6",
+              "text": "Every guide that asks you to run commands is tested first in clean Fedora, Ubuntu, Debian and Arch containers. The test records every command, its output and its exit code, and the guide links to those logs. Read ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "55cee809b10b",
+              "text": "how we test",
+              "marks": [
+                "20980401c923"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "40207299477a",
+              "text": " for the details. News, reviews and explainers are checked against official sources instead.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "bbd8ec52a91f",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "1860a081eab9",
+              "text": "How posts are written",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "3f19cddecd2a",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e73df3b0ea1e",
+              "text": "We use AI tools to help research, write test scripts and draft posts. They speed up the work; they don't decide what we recommend. Every command, version number and error in a guide is checked against the test logs, facts in news and reviews are checked against official sources, and the StackNothing team reviews every post before it is published.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "86efd891d935",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ddaf1866e472",
+              "text": "Independence",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "a675d6dd20ad",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "809bbf797890",
+              "href": "/disclosure/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "7eb3a3b3a12c",
+              "text": "Advertisers, sponsors and partners never see posts before publication and never change what we write, test or recommend. See our ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "0c50d6a60eb9",
+              "text": "disclosure",
+              "marks": [
+                "809bbf797890"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "b524f41533fa",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "8ac00cfda4b4",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "bf538d828af3",
+              "text": "Sources",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "6da9a5a55285",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "37261c8a0463",
+              "text": "When we explain why something changed, we link to the original source: release notes, changelogs, official documentation or the project's repository.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "570e94882a9f",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "6ab006647cb2",
+              "text": "Corrections",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "7a87f9f615a4",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "2467a2337128",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "da9e6f58d1cb",
+              "text": "If we get something wrong, we fix it and add a dated note at the end of the post saying what changed. We don't silently rewrite results. To report a mistake, email ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "b76c9dfc65e2",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "2467a2337128"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "a5529324e47e",
+              "text": " with the subject line \"Correction\".",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "e8c3692b7ab4",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "af66592ae7a3",
+              "text": "Keeping posts current",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "ef3aa7d5dd4c",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "7512e796eb3f",
+              "text": "Software changes. When a distro ships a new version of something a guide covers, we re-run the test and update the guide with the new date and results. Old results stay in the post's history on GitHub.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "5502887bb014",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "89ef80a24d85",
+              "text": "What we don't test",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "1f6d1c611172",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "d7d81a4f0e08",
+              "text": "Containers can't honestly test hardware, GPU drivers, gaming, kernel modules or full desktop environments. When we mention those, we say \"reported, not tested\".",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "partnerships",
+      "title": "Partnerships",
+      "description": "How open-source projects, Linux distributions and companies can work with FossNoobs.",
+      "eyebrow": "Partnerships",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "7fe1fa1f47ba",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f039ef2f7cca",
+              "text": "We work with open-source projects, distributions and companies when it helps readers get accurate, tested information. None of these partnerships are paid placements, and none of them change our results.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "cdfc452e61c7",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "0b8cd5d5415e",
+              "text": "For open-source projects",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "f19111716b6b",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "5f02322cff8b",
+              "text": "Tell us about breaking changes.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "69a0c1ca9d18",
+              "text": " If a release renames a flag or changes a command, let us know and we'll update and re-test our guides.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "c9b4c4e8d907",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "db1be4c48d9b",
+              "text": "Report a mistake.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "a3cccb2e0f75",
+              "text": " If a post gets your project wrong, email us and we'll fix it and note the correction.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "d7fb443bc7f0",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "c5a4e3505867",
+              "href": "https://github.com/nazrulislambhat/fossnoobs"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "59025991a8ed",
+              "text": "See exactly what we ran.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "095de1aa3e43",
+              "text": " Our lab scripts and results are public on ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "287a5150948a",
+              "text": "GitHub",
+              "marks": [
+                "c5a4e3505867"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "3c2a95e71565",
+              "text": ", so you can check a result or suggest a better test.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "16901c0b6a98",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e01350b31716",
+              "text": "For distributions",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "029845752335",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "259dab3a4488",
+              "text": "Release notice:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "278f73ea4bc2",
+              "text": " send us release dates and images ahead of time so we can cover your release in News and review it in Distros.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "12e2730dd819",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "cd9a26f7f8fd",
+              "text": "Test images:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "98c78c26208e",
+              "text": " if your distribution has an official container image, we can add it to the systems our guides are tested on.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "4a3b646dc22e",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "3f043c9e92b1",
+              "text": "For companies",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "7c16d30eec14",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "1e5dbadcd2fe",
+              "text": "Content syndication:",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "18b1a0447dc0",
+              "text": " you may republish a FossNoobs post with credit and a link back to the original. Ask us first for anything beyond a short quote.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "6ab3364ca28c",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "b7f7b7876513",
+              "href": "/advertise/"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "b27c2dbfac20",
+              "text": "Advertising",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "96eeca8b90be",
+              "text": " is separate from partnerships. See ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "9251e81a837c",
+              "text": "advertise",
+              "marks": [
+                "b7f7b7876513"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "a9ad954aac40",
+              "text": ".",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "f82cf2a660d7",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "e533362a5e09",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "c78739df9fc4",
+              "text": "Email ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "e4e8eccea9cc",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "e533362a5e09"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "c63242d03a9f",
+              "text": " with the subject line \"Partnership\".",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "title": "Privacy policy",
+      "description": "What personal data fossnoobs.com collects, why, and your rights.",
+      "eyebrow": "Legal",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "9c0257058f76",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "7e3bf8157fb1",
+              "href": "https://stacknothing.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "99546bfd4d74",
+              "text": "This policy explains what personal data fossnoobs.com (\"FossNoobs\", \"we\") collects and how we use it. FossNoobs is a publication run by ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "43e797953a0c",
+              "text": "StackNothing",
+              "marks": [
+                "7e3bf8157fb1"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "2a233b94d7a3",
+              "text": ", based in India, which is responsible for your data. We follow India's Digital Personal Data Protection Act, 2023, and we aim to treat visitors from other countries to the same standard.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "700d09f616d5",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "32956c31a7e1",
+              "text": "The short version",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "6686b1de9803",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "86fb0132e946",
+              "text": "We don't ask you to create an account and we don't sell personal data.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "c0cce1dc8af1",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "5262f138cbe1",
+              "text": "The site sets no cookies and runs no tracking scripts today.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "4461f5b05d87",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "bbe0723d8e96",
+              "text": "If you email us, we use your email only to reply.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "309cd02de5a6",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "a5dde48bd2d7",
+              "text": "If we add advertising or analytics, we will update this page first.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "b8267d4915f9",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "9a687e183788",
+              "text": "What we collect",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "5601fb730a14",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "35de61f3f7e0",
+              "text": "When you visit the site.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "1ab8412ebcbc",
+              "text": " The site is hosted on Cloudflare. To deliver pages and protect the site from attacks, Cloudflare processes technical data such as your IP address, browser type, the page requested and the time. We use this only in aggregate form (for example, how many people read a post) and to keep the site secure. Our fonts and images are served from fossnoobs.com itself, so loading a page does not contact Google Fonts or other third parties.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "92538beb42e3",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "0dcf4e531cc6",
+              "text": "When you email us.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "c7bb03ee0696",
+              "text": " We receive your email address, name if you include it, and your message. We use them to reply and to act on your request, such as a correction.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "574226baa9f4",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "00584a2a9986",
+              "text": "When you follow a link.",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "a628c75a2e4b",
+              "text": " Links to YouTube, X, Instagram, GitHub and other sites take you to services with their own privacy policies.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "e72196a476d2",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "4950ef5b0eca",
+              "text": "Advertising and analytics",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "2acde023cc5a",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "124d573360a2",
+              "href": "https://adssettings.google.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "8fbf6b0d1ba6",
+              "text": "FossNoobs does not show ads yet. If we enable Google AdSense or a similar service, those providers may use cookies and similar technologies to show and measure ads, including personalised ads based on your visits to this and other websites. Before that happens we will update this policy and, where the law requires it, ask for your consent. You will be able to opt out of personalised Google ads at ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "a9c330d9d5aa",
+              "text": "Google's Ads Settings",
+              "marks": [
+                "124d573360a2"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "c00dd5b8a074",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "42bdf0501b6b",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ac87bdfc5efa",
+              "text": "How long we keep data",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "a0e1446f3906",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "2019c0c7c48e",
+              "text": "Emails are kept for as long as we need them to handle your request and for a reasonable time afterwards for our records, then deleted. Hosting logs are kept by Cloudflare under its own retention rules.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "a742b1ded6a3",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "891dbb2f47ed",
+              "text": "Your rights",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "0bd1abd53ff0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "2ba1014e2c61",
+              "text": "You can ask us to:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "465e70adadda",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "450a25747c22",
+              "text": "tell you what personal data we hold about you;",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "060e66b4fa2f",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "33f4bb57fc51",
+              "text": "correct or update it;",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "82e4353bc8cc",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "1eebd24d770f",
+              "text": "delete it;",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "72cf41732e3a",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "99b8ebc45803",
+              "text": "withdraw any consent you have given.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "a446c105be4a",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "15994cf76848",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "4017efb6f135",
+              "text": "Email ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "5a9971e7ae78",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "15994cf76848"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "1a5dac2c341b",
+              "text": " with the subject line \"Privacy\". We will answer within 30 days. If you are not satisfied with our answer, you can complain to the Data Protection Board of India, or to the data protection authority where you live.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "5f3966306121",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "261db971cdd5",
+              "text": "Grievance contact",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "c452dceb2a19",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "f22c731101e9",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f97c6a8a2b3e",
+              "text": "StackNothing, India. Email: ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "8bf0dc614111",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "f22c731101e9"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "edc74d62d286",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "d84225b4437e",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ab204c85b5e1",
+              "text": "Children",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "5f37604eaab2",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ad9d9be8a52e",
+              "text": "FossNoobs is meant for adults. We don't knowingly collect personal data from anyone under 18.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b5cd7b71094c",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "5c5e8790dab8",
+              "text": "Changes",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "576dc86a9893",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "eb44cb4b7a59",
+              "text": "If we change this policy, we will update the date at the top of this page. For significant changes, we will also say so on the site.",
+              "marks": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "terms",
+      "title": "Terms of use",
+      "description": "The terms for using fossnoobs.com and its content.",
+      "eyebrow": "Legal",
+      "updated": "2026-12-02",
+      "body": [
+        {
+          "_type": "block",
+          "_key": "7b21f94a7ecf",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "69c4adb534c4",
+              "href": "https://stacknothing.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "37aa889d23d9",
+              "text": "These terms apply to your use of fossnoobs.com (\"FossNoobs\"), a publication run by ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "d2cb5df3093f",
+              "text": "StackNothing",
+              "marks": [
+                "69c4adb534c4"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "890328941ed3",
+              "text": ", based in India (\"we\", \"us\"). By using the site, you agree to them.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "405ca7db651f",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "099157c1a381",
+              "text": "Run commands at your own risk",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "2ff94facc43d",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "b07d93aef8a0",
+              "text": "Our guides show commands and their results from clean test systems on a stated date. Your system may differ: other versions, other packages, other settings. Read commands before you run them, back up anything important, and don't run commands as root on a system you can't afford to break. We are not responsible for damage, data loss or downtime caused by following anything on this site.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "4e117ca6112d",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "79f681104a66",
+              "text": "Test results",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "d036fe0e1597",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "12f59f586468",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "21050ac58fa8",
+              "text": "A tested guide's result (works, works with a fix, broken) describes what happened in our test systems on the date shown in the guide. Software changes, so results can go out of date. If you see a result that no longer holds, please tell us at ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "cc3de9a75004",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "12f59f586468"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "bcb02bf31168",
+              "text": ".",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "53b220e2cc18",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "350467838086",
+              "text": "Using our content",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "74bb5ac9b6f9",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ef0f864d6d01",
+              "text": "Commands and code snippets",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "25bcb57a2ce8",
+              "text": " in our posts may be copied and used freely, including in commercial work.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "6797128d0266",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "389fc4811c55",
+              "text": "Articles, images and videos",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "94ad635815be",
+              "text": " are © StackNothing. You may quote short passages with a link to the original post. To republish more than that, ask us first.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "bb72a24f92da",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "709c17237495",
+              "href": "https://github.com/nazrulislambhat/fossnoobs"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "b5a444db1699",
+              "text": "Our test scripts and lab results",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "853ef2ae27c2",
+              "text": " are public on ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "0e149db59fbb",
+              "text": "GitHub",
+              "marks": [
+                "709c17237495"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "2d60beb996f9",
+              "text": ". Ask us before reusing them beyond personal use.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "a2783e879291",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f679f8e08ce2",
+              "text": "Things you must not do",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "b1748caa185b",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "a0d96f5d74c8",
+              "text": "Don't use the site to break the law, attack or overload our servers, or scrape it in a way that harms its performance. Don't present our content as your own.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "ee692fa81340",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "f002fd57abb9",
+              "text": "Links to other sites",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "579e134294ba",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "1ee04fef7617",
+              "text": "We link to other websites and projects. We don't control them and are not responsible for their content or practices.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "f04567811ca4",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "c16e6f7b517c",
+              "text": "No warranty",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "fc0d423aedd9",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "47030a59a00e",
+              "text": "The site and its content are provided \"as is\", without warranties of any kind, to the extent the law allows.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "430be92b3481",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "45ab34bc3fcb",
+              "text": "Limitation of liability",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "635fb533b72d",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "d1595ed42b2a",
+              "text": "To the extent the law allows, we are not liable for any indirect or consequential loss arising from your use of the site. Nothing in these terms limits liability that cannot be limited by law.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "bc262ddc98a3",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "9422e7706725",
+              "text": "Changes",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "fec7974a9260",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "096720439e80",
+              "text": "We may update these terms. The date at the top shows the latest version; continuing to use the site means you accept it.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "efb8729cedf7",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "e4c344d64e31",
+              "text": "Law and disputes",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "ac50fc9a0c98",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "27246734fb5a",
+              "text": "These terms are governed by the laws of India. The courts of Bengaluru, Karnataka have jurisdiction over any dispute.",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "5d4bdb01a616",
+          "style": "h2",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "d272cecf1863",
+              "text": "Contact",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "f64a45046497",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "5cb1880d443e",
+              "href": "mailto:hello@fossnoobs.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "aa4c9c5be83b",
+              "text": "hello@fossnoobs.com",
+              "marks": [
+                "5cb1880d443e"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
