@@ -13,7 +13,7 @@ export default async function Home() {
 
   return (
     <>
-      <section aria-labelledby="intro-title" className="site-frame pt-12 md:pt-16">
+      <section aria-labelledby="intro-title" className="site-frame py-14 md:py-20">
         <p className="label text-ink-muted">FossNoobs · From noob to root</p>
         <h1 id="intro-title" className="mt-4 max-w-[22ch] font-serif text-display font-light">
           Linux for everyone, from your first install <span className="text-orange-deep">to the kernel.</span>
@@ -24,19 +24,17 @@ export default async function Home() {
       </section>
 
       {lead && (
-        <section aria-labelledby="latest-title" className="site-frame mt-16">
+        <section aria-labelledby="latest-title" className="band">
           <h2 id="latest-title" className="section-title">Latest</h2>
-          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <FeaturedCard post={lead} />
-            <div className="flex flex-col divide-y divide-line">
+            <div className="flex flex-col gap-6">
               {side.length ? (
                 side.map((p) => (
-                  <div key={p.slug} className="py-6 first:pt-0">
-                    <SideCard post={p} />
-                  </div>
+                  <SideCard key={p.slug} post={p} />
                 ))
               ) : (
-                <div className="border border-line bg-white p-8">
+                <div className="panel flex-1 p-8">
                   <p className="label text-ink-muted">New to Linux?</p>
                   <p className="mt-4 font-serif text-h2 font-light">Start with the basics: choosing a distro, installing it, and your first week.</p>
                   <Link href="/category/start-here/" className="btn-outline mt-6">Start here</Link>
@@ -47,7 +45,7 @@ export default async function Home() {
         </section>
       )}
 
-      <section aria-labelledby="sections-title" className="site-frame mt-28">
+      <section aria-labelledby="sections-title" className="band">
         <h2 id="sections-title" className="section-title mb-8">Explore</h2>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (
@@ -66,24 +64,20 @@ export default async function Home() {
       </section>
 
       {posts.length > 0 && (
-        <section aria-labelledby="all-title" className="site-frame mt-28">
+        <section aria-labelledby="all-title" className="band">
           <h2 id="all-title" className="section-title mb-8">All posts</h2>
           <AllPosts posts={posts} />
         </section>
       )}
 
-      <div className="mt-28">
-        <CoffeePanel id="start" eyebrow="Start here" line1="New to Linux?" line2="Start here.">
+      <CoffeePanel id="start" eyebrow="Start here" line1="New to Linux?" line2="Start here.">
           <p className="max-w-[52ch] text-white/65">
             Switching from Windows or macOS, picking a first distro, and getting comfortable with the terminal, one step at a time.
           </p>
           <Link href="/category/start-here/" className="btn-primary mt-8">Start here</Link>
         </CoffeePanel>
-      </div>
 
-      <div className="mt-10">
-        <FollowPanel />
-      </div>
+      <FollowPanel />
     </>
   );
 }

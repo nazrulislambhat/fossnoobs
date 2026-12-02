@@ -47,10 +47,12 @@ export default async function PostPage({ params }: Params) {
   };
 
   return (
-    <article className="site-frame">
+    <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="mx-auto max-w-article pt-12 md:pt-16">
+      <div className="sm:px-5 sm:py-10 md:px-10 md:py-14">
+      <div className="panel mx-auto max-w-article max-sm:border-x-0 max-sm:border-t-0">
+      <header className="px-6 py-10 md:px-12 md:py-14">
         <div className="flex flex-wrap gap-2">
           <CategoryTag slug={post.section} linked />
           <LevelTag level={post.level} />
@@ -63,13 +65,13 @@ export default async function PostPage({ params }: Params) {
       </header>
 
       {post.image && (
-        <div className="mx-auto mt-10 aspect-[16/9] max-w-article overflow-hidden border border-line">
+        <div className="aspect-[16/9] overflow-hidden border-y border-line">
           <Thumb post={post} size="large" priority />
         </div>
       )}
 
       {post.testedOn.length > 0 && (
-        <section aria-label="Test results" className="mx-auto mt-10 max-w-article border border-line bg-white">
+        <section aria-label="Test results" className="mx-6 mt-10 border border-line bg-paper md:mx-12">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
             <p className="label text-label-sm">✓ Tested in the FossNoobs lab · {formatDate(post.date)}</p>
             {post.verdict && <VerdictTag verdict={post.verdict} />}
@@ -94,20 +96,23 @@ export default async function PostPage({ params }: Params) {
         </section>
       )}
 
-      <div className="prose-fn mx-auto mt-12 max-w-article [&>*]:max-w-[70ch]">
+      <div className="prose-fn max-w-none px-6 py-12 md:px-12 md:py-14 [&>*]:max-w-[70ch]">
         <Body body={post.body} />
       </div>
 
       {post.reviewerNote && (
-        <aside className="mx-auto mt-14 max-w-article rounded-panel bg-coffee p-8 text-white md:p-12" aria-label="Reviewer's note">
+        <aside className="border-t border-line bg-coffee px-6 py-10 text-white md:px-12 md:py-14" aria-label="Reviewer's note">
           <p className="label text-lime-text">Reviewer&apos;s note</p>
           <p className="mt-5 max-w-[60ch] font-serif text-h2 font-light">{post.reviewerNote}</p>
           <p className="mt-5 label text-label-sm text-white/65">The StackNothing team</p>
         </aside>
       )}
 
+      </div>
+      </div>
+
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="mt-28">
+        <section aria-labelledby="related-title" className="band">
           <h2 id="related-title" className="section-title mb-8">More in this section</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.slice(0, 3).map((p) => (

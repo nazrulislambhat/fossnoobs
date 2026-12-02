@@ -17,8 +17,8 @@ export function CoffeePanel({
   children?: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="site-frame">
-      <div className="rounded-panel bg-coffee px-6 py-14 text-white md:p-16" data-reveal>
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="band-flush bg-coffee text-white">
+      <div className="px-5 py-14 md:p-16" data-reveal>
         <p className="label text-lime-text">{eyebrow}</p>
         <h2 id={id ? `${id}-title` : undefined} className="mt-6 font-serif text-display font-light">
           {line1}
@@ -47,7 +47,7 @@ export function FollowPanel() {
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-28 bg-coffee text-white">
+    <footer className="border-t border-white/15 bg-coffee text-white">
       <div className="site-frame grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" aria-label={`${site.nameInline} home`}><Wordmark dark className="h-10" /></Link>

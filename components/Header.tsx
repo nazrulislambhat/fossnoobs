@@ -28,7 +28,7 @@ export function AnnouncementBar({ href, text }: { href: string; text: string }) 
 export function Header() {
   const [menu, setMenu] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
+    <header className="sticky top-0 z-40 border-b border-rule bg-white">
       <div className="site-frame flex h-[68px] items-center justify-between gap-6">
         <Link href="/" aria-label={`${site.nameInline} home`}>
           <Wordmark className="h-9 md:h-10" />

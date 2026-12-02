@@ -16,7 +16,13 @@
   --color-ink: #0d0b08;
   --color-ink-muted: #595956;
   --color-line: #e3e2e1;
+  /* Structural rules of the frame, a step darker than card lines. */
+  --color-rule: #d5d1ca;
+  /* Behind the frame on wide screens. */
+  --color-backdrop: #e7e3dc;
   --color-control-line: #868683;
+  /* Links in article text: brighter than orange-deep so they stand apart from body copy (5.2:1 on white). */
+  --color-link: #c2410c;
 
   --font-serif: "Newsreader Variable", Georgia, serif;
   --font-sans: "Fustat Variable", Arial, sans-serif;
@@ -61,7 +67,7 @@
 
 @layer base {
   html { -webkit-font-smoothing: antialiased; scroll-padding-top: 100px; }
-  body { @apply bg-paper font-sans text-main text-ink; }
+  body { @apply bg-backdrop font-sans text-main text-ink; }
   a { transition: color 0.38s var(--ease-color); }
   :focus-visible { outline: 2px solid var(--color-orange-deep); outline-offset: 2px; }
 }
@@ -77,7 +83,13 @@
 }
 
 @layer components {
-  .site-frame { @apply mx-auto w-full max-w-site px-5 md:px-10; }
+  /* The ruled frame: one 1px box around the whole site; sections are separated by full-width rules. */
+  .frame { @apply mx-auto flex min-h-screen w-full max-w-site flex-col bg-paper xl:border-x xl:border-rule; }
+  .site-frame { @apply w-full px-5 md:px-10; }
+  .band { @apply border-t border-rule px-5 py-14 md:px-10 md:py-20; }
+  .band-flush { @apply border-t border-rule; }
+  /* A white 1px panel: articles, pages, boxes. */
+  .panel { @apply border border-line bg-white; }
 
   .btn-primary { @apply btn bg-orange text-coffee hover:bg-orange-deep hover:text-white; }
   .btn-outline { @apply btn border border-control-line bg-white text-ink hover:border-orange-deep hover:text-orange-deep; }
@@ -97,7 +109,13 @@
   .prose-fn > * + * { @apply mt-5; }
   .prose-fn h2 { @apply mt-14 font-serif text-h2 font-normal; }
   .prose-fn h3 { @apply mt-8 font-serif text-h3 font-normal; }
-  .prose-fn a { @apply text-orange-deep underline underline-offset-2 hover:text-ink; }
+  .prose-fn a {
+    @apply font-medium text-link underline decoration-orange decoration-[1.5px] underline-offset-[3px];
+    transition: color 0.3s var(--ease-color), background-color 0.3s var(--ease-color);
+  }
+  .prose-fn a:hover { @apply bg-peach text-ink decoration-ink; }
+  /* Peach boxes: the brighter link colour is too light on peach, so use orange-deep there. */
+  .prose-fn aside a { @apply text-orange-deep; }
   .prose-fn ul { @apply list-disc pl-6; }
   .prose-fn ol { @apply list-decimal pl-6; }
   .prose-fn li + li { @apply mt-2; }

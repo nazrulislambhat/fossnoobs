@@ -16,7 +16,7 @@ const steps = [
 
 export default function HowWeTest() {
   return (
-    <div className="site-frame pt-10 md:pt-16">
+    <div className="site-frame py-14 md:py-20">
       <header className="max-w-[48rem]">
         <p className="label text-ink-muted">Method</p>
         <h1 className="mt-4 font-serif text-display font-light">How we test</h1>

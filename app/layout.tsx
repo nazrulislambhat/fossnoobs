@@ -39,6 +39,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]">
           Skip to content
         </a>
+        <div className="frame">
         {latest && (
           <AnnouncementBar
             href={`/posts/${latest.slug}/`}
@@ -46,8 +47,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           />
         )}
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" className="flex-1">{children}</main>
         <Footer />
+        </div>
         <Reveal />
       </body>
     </html>

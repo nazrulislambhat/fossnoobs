@@ -46,16 +46,21 @@ export function PostCard({ post }: { post: PostMeta }) {
 /** Featured: large image, big serif title. */
 export function FeaturedCard({ post }: { post: PostMeta }) {
   return (
-    <article className="group relative flex flex-col gap-5" data-reveal>
-      <div className="aspect-[16/10] overflow-hidden border border-line transition-colors duration-500 group-hover:border-orange">
+    <article className="card flex flex-col" data-reveal>
+      <div className="aspect-[16/10] overflow-hidden border-b border-line">
         <Thumb post={post} size="large" priority />
       </div>
-      <Title post={post} className="text-h2 md:text-[2rem]" />
-      {post.deck && <p className="max-w-[60ch] text-ink-muted">{post.deck}</p>}
-      <Meta post={post} />
-      <div className="flex flex-wrap gap-2">
-        <CategoryTag slug={post.section} />
-        <LevelTag level={post.level} />
+      <div className="flex flex-1 flex-col gap-4 p-6 md:p-8">
+        <Meta post={post} />
+        <Title post={post} className="text-h2 md:text-[2rem]" />
+        {post.deck && <p className="max-w-[60ch] text-ink-muted">{post.deck}</p>}
+        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+          <div className="flex flex-wrap gap-2">
+            <CategoryTag slug={post.section} />
+            <LevelTag level={post.level} />
+          </div>
+          <span aria-hidden="true" className="card-arrow text-h3">→</span>
+        </div>
       </div>
     </article>
   );
@@ -64,11 +69,11 @@ export function FeaturedCard({ post }: { post: PostMeta }) {
 /** Side card: image left, title right. */
 export function SideCard({ post }: { post: PostMeta }) {
   return (
-    <article className="group relative grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-5" data-reveal>
-      <div className="aspect-[16/10] overflow-hidden border border-line transition-colors duration-500 group-hover:border-orange">
+    <article className="card grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" data-reveal>
+      <div className="aspect-[16/10] h-full overflow-hidden border-r border-line">
         <Thumb post={post} size="small" />
       </div>
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 p-5">
         <Title post={post} className="text-h3 line-clamp-3" />
         <Meta post={post} />
         <div><CategoryTag slug={post.section} /></div>
