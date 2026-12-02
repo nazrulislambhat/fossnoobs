@@ -1,14 +1,14 @@
 {
   "test": "zoxide-retest",
-  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833354191",
-  "date": "2026-12-02T07:31:56Z",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833550727",
+  "date": "2026-12-02T07:34:17Z",
   "distros": [
     {
       "distro": "arch",
       "version": "rolling",
       "pretty": "Arch Linux",
       "verdict": "broken",
-      "steps": 12,
+      "steps": 13,
       "failed": 2
     },
     {

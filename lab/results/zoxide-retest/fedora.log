@@ -2,7 +2,7 @@
 ### [01] Refresh package lists (step)
 $ pkg_refresh
 Metadata cache created.
-→ exit 0 in 6508ms
+→ exit 0 in 6426ms
 
 ### [02] Install zoxide from the distro repos (try)
 $ pkg_install zoxide
@@ -19,32 +19,32 @@ Transaction Summary:
 
 Total size of inbound packages is 2 MiB. Need to download 2 MiB.
 After this operation, 7 MiB extra will be used (install 7 MiB, remove 0 B).
-[1/2] fzf-0:0.75.0-2.fc45.x86_64        100% |  34.7 MiB/s |   2.0 MiB |  00m00s
-[2/2] zoxide-0:0.9.9-1.fc45.x86_64      100% |   3.8 MiB/s | 466.0 KiB |  00m00s
+[1/2] zoxide-0:0.9.9-1.fc45.x86_64      100% |   1.1 MiB/s | 466.0 KiB |  00m00s
+[2/2] fzf-0:0.75.0-2.fc45.x86_64        100% |   3.5 MiB/s |   2.0 MiB |  00m01s
 --------------------------------------------------------------------------------
-[2/2] Total                             100% |  10.1 MiB/s |   2.5 MiB |  00m00s
+[2/2] Total                             100% |   2.4 MiB/s |   2.5 MiB |  00m01s
 Running transaction
-[1/4] Verify package files              100% | 222.0   B/s |   2.0   B |  00m00s
-[2/4] Prepare transaction               100% | 153.0   B/s |   2.0   B |  00m00s
-[3/4] Installing fzf-0:0.75.0-2.fc45.x8 100% | 136.7 MiB/s |   5.7 MiB |  00m00s
-[4/4] Installing zoxide-0:0.9.9-1.fc45. 100% |   4.6 MiB/s |   1.1 MiB |  00m00s
+[1/4] Verify package files              100% | 200.0   B/s |   2.0   B |  00m00s
+[2/4] Prepare transaction               100% | 166.0   B/s |   2.0   B |  00m00s
+[3/4] Installing fzf-0:0.75.0-2.fc45.x8 100% | 124.8 MiB/s |   5.7 MiB |  00m00s
+[4/4] Installing zoxide-0:0.9.9-1.fc45. 100% | 981.9 KiB/s |   1.1 MiB |  00m01s
 Complete!
-→ exit 0 in 2537ms
+→ exit 0 in 4827ms
 
 ### [03] Check the installed version (step)
 $ zoxide --version
 zoxide 0.9.9
-→ exit 0 in 3ms
+→ exit 0 in 2ms
 
 ### [04] Add the bash hook (step)
 $ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc
 
-→ exit 0 in 2ms
+→ exit 0 in 3ms
 
 ### [05] Create two directories to visit (step)
 $ mkdir -p /tmp/projects/fossnoobs /tmp/notes
 
-→ exit 0 in 3ms
+→ exit 0 in 2ms
 
 ### [06] Teach zoxide the directories (step)
 $ bash -c zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes
@@ -53,10 +53,10 @@ $ bash -c zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes
 
 ### [07] Jump with z (interactive shell) (step)
 $ bash -ic cd / && z fossnoobs && pwd
-bash: cannot set terminal process group (36): Inappropriate ioctl for device
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 /tmp/projects/fossnoobs
-→ exit 0 in 8ms
+→ exit 0 in 7ms
 
 ### [08] Query the database (step)
 $ zoxide query --list
@@ -67,7 +67,7 @@ $ zoxide query --list
 ### [09] Create a sample z history file (step)
 $ bash -c mkdir -p /tmp/from-z && printf "/tmp/from-z|42|1764633600\n" > /tmp/z-data
 
-→ exit 0 in 4ms
+→ exit 0 in 3ms
 
 ### [10] Show import help (try)
 $ zoxide import --help
@@ -96,7 +96,7 @@ Environment variables:
   _ZO_FZF_OPTS          Custom flags to pass to fzf
   _ZO_MAXAGE            Maximum total age after which entries start getting deleted
   _ZO_RESOLVE_SYMLINKS  Resolve symlinks when storing paths
-→ exit 0 in 3ms
+→ exit 0 in 2ms
 
 ### [11] Import from z with the guide's --from syntax (try)
 $ zoxide import --from=z /tmp/z-data --merge
@@ -106,4 +106,4 @@ $ zoxide import --from=z /tmp/z-data --merge
 ### [12] Confirm the imported directory is known (step)
 $ bash -c zoxide query --list | grep /tmp/from-z
 /tmp/from-z
-→ exit 0 in 5ms
+→ exit 0 in 4ms
