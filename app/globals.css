@@ -84,7 +84,7 @@
 
 @layer components {
   /* The ruled frame: one 1px box around the whole site; sections are separated by full-width rules. */
-  .frame { @apply mx-auto flex min-h-screen w-full max-w-site flex-col bg-paper xl:border-x xl:border-rule; }
+  .frame { @apply mx-auto flex min-h-screen w-full max-w-site flex-col bg-paper border-x border-rule; }
   .site-frame { @apply w-full px-5 md:px-10; }
   .band { @apply border-t border-rule px-5 py-14 md:px-10 md:py-20; }
   .band-flush { @apply border-t border-rule; }

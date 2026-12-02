@@ -50,9 +50,9 @@ export default async function PostPage({ params }: Params) {
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="sm:px-5 sm:py-10 md:px-10 md:py-14">
-      <div className="panel mx-auto max-w-article max-sm:border-x-0 max-sm:border-t-0">
-      <header className="px-6 py-10 md:px-12 md:py-14">
+      <div className="px-3 py-4 sm:px-5 sm:py-10 md:px-10 md:py-14">
+      <div className="panel mx-auto max-w-article">
+      <header className="px-5 py-8 sm:px-6 sm:py-10 md:px-12 md:py-14">
         <div className="flex flex-wrap gap-2">
           <CategoryTag slug={post.section} linked />
           <LevelTag level={post.level} />
@@ -71,7 +71,7 @@ export default async function PostPage({ params }: Params) {
       )}
 
       {post.testedOn.length > 0 && (
-        <section aria-label="Test results" className="mx-6 mt-10 border border-line bg-paper md:mx-12">
+        <section aria-label="Test results" className="mx-5 mt-8 border border-line bg-paper sm:mx-6 sm:mt-10 md:mx-12">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
             <p className="label text-label-sm">✓ Tested in the FossNoobs lab · {formatDate(post.date)}</p>
             {post.verdict && <VerdictTag verdict={post.verdict} />}
@@ -96,7 +96,7 @@ export default async function PostPage({ params }: Params) {
         </section>
       )}
 
-      <div className="prose-fn max-w-none px-6 py-12 md:px-12 md:py-14 [&>*]:max-w-[70ch]">
+      <div className="prose-fn max-w-none px-5 py-10 sm:px-6 sm:py-12 md:px-12 md:py-14 [&>*]:max-w-[70ch]">
         <Body body={post.body} />
       </div>
 
