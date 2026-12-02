@@ -50,7 +50,7 @@ export function Footer() {
     <footer className="mt-28 bg-coffee text-white">
       <div className="site-frame grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
-          <Link href="/" aria-label={`${site.nameInline} home`}><Wordmark dark /></Link>
+          <Link href="/" aria-label={`${site.nameInline} home`}><Wordmark dark className="h-10" /></Link>
           <p className="mt-4 max-w-[36ch] text-small text-white/65">{site.description}</p>
         </div>
         {[

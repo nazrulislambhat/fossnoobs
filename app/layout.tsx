@@ -13,9 +13,20 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.nameInline}: ${site.tagline}`, template: `%s · ${site.nameInline}` },
   description: site.description,
-  openGraph: { siteName: site.nameInline, type: "website" },
-  twitter: { card: "summary_large_image", site: "@fossnoobs" },
+  openGraph: { siteName: site.nameInline, type: "website", images: [{ url: "/og-default.jpg", width: 1200, height: 630 }] },
+  twitter: { card: "summary_large_image", site: "@fossnoobs", images: ["/og-default.jpg"] },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
+    other: [{ rel: "mask-icon", url: "/safari-pinned-tab.svg", color: "#200B00" }],
+  },
+  manifest: "/site.webmanifest",
 };
+
+export const viewport = { themeColor: "#F1EFEB" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const latest = getAllPosts()[0];

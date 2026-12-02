@@ -4,12 +4,11 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { categories, site } from "@/lib/site";
 
-export function Wordmark({ dark = false }: { dark?: boolean }) {
+/** The FossNoobs logo: penguin F + FOSSNOOBS wordmark (vector, from the brand kit). */
+export function Wordmark({ dark = false, className = "h-8" }: { dark?: boolean; className?: string }) {
   return (
-    <span className={`inline-flex items-center gap-2 font-sans text-[1.25rem] font-semibold tracking-[0.02em] ${dark ? "text-white" : "text-ink"}`}>
-      <span aria-hidden="true" className="h-3 w-3 bg-orange" />
-      {site.name}
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={dark ? "/logo-dark.svg" : "/logo-light.svg"} alt={site.nameInline} className={`block w-auto ${className}`} />
   );
 }
 
@@ -74,7 +73,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-line bg-white">
       <div className="site-frame flex h-[68px] items-center justify-between gap-6">
         <Link href="/" aria-label={`${site.nameInline} home`}>
-          <Wordmark />
+          <Wordmark className="h-9 md:h-10" />
         </Link>
         <nav aria-label="Main" className="hidden md:block">
           <ul className="flex items-center gap-10">
