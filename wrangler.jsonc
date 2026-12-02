@@ -1,0 +1,13 @@
+// Cloudflare Workers static assets: Workers Builds runs `npm run build`, then `npx wrangler deploy`
+// serves the static export in ./out. No server code.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fossnoobs",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "fossnoobs.com", "custom_domain": true }]
+}

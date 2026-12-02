@@ -26,5 +26,5 @@ under `prefers-reduced-motion`.
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds on every push to `main` and deploys `out/` with Wrangler to the
-Cloudflare Pages project `fossnoobs`. Repo secrets needed: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+Cloudflare Workers Builds is connected to this repo. On every push to `main` it runs `npm run build`
+and `npx wrangler deploy`, which serves `out/` as static assets on fossnoobs.com (see `wrangler.jsonc`).
