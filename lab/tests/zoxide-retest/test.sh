@@ -33,8 +33,9 @@ try "Show import help" -- zoxide import --help
 try "Import from z with the guide's --from syntax" -- zoxide import --from=z /tmp/z-data --merge
 
 if ! quiet bash -c 'zoxide query --list | grep -q /tmp/from-z'; then
-  note "The guide's 'zoxide import --from=z' syntax failed on zoxide $(zoxide --version | cut -d" " -f2); the subcommand form worked."
-  fix "Import from z with the new subcommand syntax" -- zoxide import z /tmp/z-data --merge
+  try "Show the z import options" -- zoxide import z --help
+  fix "Import from z with the new subcommand syntax" -- zoxide import --merge z /tmp/z-data
+  note "The guide's 'zoxide import --from=z' syntax fails on zoxide $(zoxide --version | cut -d" " -f2)."
 fi
 
 step "Confirm the imported directory is known" -- bash -c 'zoxide query --list | grep /tmp/from-z'
