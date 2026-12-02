@@ -4,7 +4,7 @@ $ pkg_refresh
 :: Synchronizing package databases...
  core downloading...
  extra downloading...
-→ exit 0 in 574ms
+→ exit 0 in 516ms
 
 ### [02] Install zoxide from the distro repos (try)
 $ pkg_install zoxide
@@ -31,7 +31,7 @@ Optional dependencies for zoxide
     fzf: for interactive selection
 :: Running post-transaction hooks...
 (1/1) Arming ConditionNeedsUpdate...
-→ exit 0 in 511ms
+→ exit 0 in 454ms
 
 ### [03] Check the installed version (step)
 $ zoxide --version
@@ -51,14 +51,14 @@ $ mkdir -p /tmp/projects/fossnoobs /tmp/notes
 ### [06] Teach zoxide the directories (step)
 $ bash -c zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes
 
-→ exit 0 in 10ms
+→ exit 0 in 9ms
 
 ### [07] Jump with z (interactive shell) (step)
 $ bash -ic cd / && z fossnoobs && pwd
-bash: cannot set terminal process group (34): Inappropriate ioctl for device
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 /tmp/projects/fossnoobs
-→ exit 0 in 16ms
+→ exit 0 in 12ms
 
 ### [08] Query the database (step)
 $ zoxide query --list
@@ -102,7 +102,7 @@ Environment variables:
   _ZO_FZF_OPTS          Custom flags to pass to fzf
   _ZO_MAXAGE            Maximum total age after which entries start getting deleted
   _ZO_RESOLVE_SYMLINKS  Resolve symlinks when storing paths
-→ exit 0 in 4ms
+→ exit 0 in 5ms
 
 ### [11] Import from z with the guide's --from syntax (try)
 $ zoxide import --from=z /tmp/z-data --merge
@@ -128,7 +128,7 @@ Options:
 ### [13] Import from z with the new syntax (data file at ~/.z) (fix)
 $ bash -c cp /tmp/z-data ~/.z && zoxide import --merge z
 
-→ exit 0 in 9ms
+→ exit 0 in 10ms
 
 ### [14] Confirm the imported directory is known (step)
 $ bash -c zoxide query --list | grep /tmp/from-z

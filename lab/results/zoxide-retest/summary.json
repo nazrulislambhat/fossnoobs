@@ -1,7 +1,7 @@
 {
   "test": "zoxide-retest",
-  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46840201756",
-  "date": "2026-12-02T08:19:52Z",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46881554162",
+  "date": "2026-12-02T12:29:38Z",
   "distros": [
     {
       "distro": "arch",

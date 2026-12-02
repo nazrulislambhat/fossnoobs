@@ -7,9 +7,9 @@ Get:3 http://deb.debian.org/debian-security stable-security InRelease [43.4 kB]
 Get:4 http://deb.debian.org/debian stable/main amd64 Packages [9679 kB]
 Get:5 http://deb.debian.org/debian stable-updates/main amd64 Packages [1108 B]
 Get:6 http://deb.debian.org/debian-security stable-security/main amd64 Packages [313 kB]
-Fetched 10.2 MB in 1s (14.9 MB/s)
+Fetched 10.2 MB in 1s (11.8 MB/s)
 Reading package lists...
-→ exit 0 in 1136ms
+→ exit 0 in 1464ms
 
 ### [02] Install zoxide from the distro repos (try)
 $ pkg_install zoxide
@@ -22,13 +22,13 @@ The following NEW packages will be installed:
 Need to get 424 kB of archives.
 After this operation, 1194 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian stable/main amd64 zoxide amd64 0.9.7-1+b1 [424 kB]
-Fetched 424 kB in 0s (10.5 MB/s)
+Fetched 424 kB in 0s (7270 kB/s)
 Selecting previously unselected package zoxide.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4950 files and directories currently installed.)
 Preparing to unpack .../zoxide_0.9.7-1+b1_amd64.deb ...
 Unpacking zoxide (0.9.7-1+b1) ...
 Setting up zoxide (0.9.7-1+b1) ...
-→ exit 0 in 1367ms
+→ exit 0 in 1771ms
 
 ### [03] Check the installed version (step)
 $ zoxide --version
@@ -43,25 +43,25 @@ $ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc
 ### [05] Create two directories to visit (step)
 $ mkdir -p /tmp/projects/fossnoobs /tmp/notes
 
-→ exit 0 in 3ms
+→ exit 0 in 2ms
 
 ### [06] Teach zoxide the directories (step)
 $ bash -c zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes
 
-→ exit 0 in 4ms
+→ exit 0 in 5ms
 
 ### [07] Jump with z (interactive shell) (step)
 $ bash -ic cd / && z fossnoobs && pwd
 bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 /tmp/projects/fossnoobs
-→ exit 0 in 6ms
+→ exit 0 in 8ms
 
 ### [08] Query the database (step)
 $ zoxide query --list
 /tmp/notes
 /tmp/projects/fossnoobs
-→ exit 0 in 2ms
+→ exit 0 in 3ms
 
 ### [09] Create a sample z history file (step)
 $ bash -c mkdir -p /tmp/from-z && printf "/tmp/from-z|42|1764633600\n" > /tmp/z-data
@@ -105,4 +105,4 @@ $ zoxide import --from=z /tmp/z-data --merge
 ### [12] Confirm the imported directory is known (step)
 $ bash -c zoxide query --list | grep /tmp/from-z
 /tmp/from-z
-→ exit 0 in 4ms
+→ exit 0 in 5ms
