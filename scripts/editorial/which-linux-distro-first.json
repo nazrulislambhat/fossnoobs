@@ -1,0 +1,27 @@
+{
+  "cover": {
+    "label": "Start Here · Beginner",
+    "title": "Which Linux distro should you <em>install first?</em>",
+    "cards": [
+      { "name": "Linux Mint", "note": "Most beginners", "pick": true },
+      { "name": "Zorin OS", "note": "Leaving Windows in style" },
+      { "name": "Ubuntu", "note": "Following tutorials" },
+      { "name": "Fedora", "note": "New hardware, developers" },
+      { "name": "Pop!_OS", "note": "Gaming, Nvidia" }
+    ]
+  },
+  "shots": [
+    {
+      "name": "chooser",
+      "title": "Pick the line that sounds most like you",
+      "rows": [
+        { "want": "It should feel like Windows, with no surprises", "pick": "Linux Mint" },
+        { "want": "It should look polished and modern, with OneDrive built in", "pick": "Zorin OS" },
+        { "want": "I want the distro every tutorial assumes", "pick": "Ubuntu" },
+        { "want": "I want new features first, and don't mind a yearly upgrade", "pick": "Fedora" },
+        { "want": "I game, or my laptop has an Nvidia card", "pick": "Pop!_OS" }
+      ],
+      "footer": "Not sure? Install Linux Mint."
+    }
+  ]
+}
