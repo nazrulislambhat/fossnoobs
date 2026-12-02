@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+/* FossNoobs design system tokens (see the FossNoobs Design System artifact). */
+@theme {
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-yellow: #ffee54;
+  --color-black: #1b1a1a;
+  --color-cream: #f3f1e7;
+  --color-white: #ffffff;
+  --color-grey: #666666;
+  --color-link: #005fcc;
+
+  --color-maroon: #630f2c;
+  --color-forest: #24440a;
+  --color-navy: #062b4e;
+  --color-blue: #006ce6;
+  --color-orange: #fe4d12;
+  --color-red: #f94f46;
+  --color-sky: #caeeff;
+  --color-moss: #8e9e74;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 1024px;
+
+  --text-display: clamp(2.5rem, 2.03rem + 1.91vw, 3.75rem);
+  --text-display--line-height: 1.1;
+  --text-h1: clamp(2.5rem, 2.26rem + 0.96vw, 3.125rem);
+  --text-h1--line-height: 1.2;
+  --text-h2: clamp(2.25rem, 2.16rem + 0.38vw, 2.5rem);
+  --text-h2--line-height: 1.2;
+  --text-h3: clamp(1.5rem, 1.4rem + 0.5vw, 1.75rem);
+  --text-h3--line-height: 1.2;
+  --text-h4: 1rem;
+  --text-h4--line-height: 1.2;
+  --text-large: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem);
+  --text-large--line-height: 1.4;
+  --text-article: 1.125rem;
+  --text-article--line-height: 1.6;
+  --text-main: clamp(0.875rem, 0.83rem + 0.19vw, 1rem);
+  --text-main--line-height: 1.4;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.4;
+  --text-pill: 0.75rem;
+  --text-pill--line-height: 1.4;
+
+  --tracking-heading: -0.02em;
+
+  --container-site: 1440px;
+
+  --animate-fadein: fadein 0.8s ease-in both;
+
+  @keyframes fadein {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-padding-top: 120px;
+  }
+  body {
+    @apply bg-white font-sans text-main text-black;
+  }
+  h1, h2, h3, h4 {
+    @apply font-medium tracking-heading;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-link);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .site-frame {
+    @apply mx-auto w-full max-w-site px-5;
+  }
+
+  /* Pills: categories, verdicts, nav items, buttons. */
+  .pill {
+    @apply inline-flex items-center rounded-pill px-2.5 py-1 text-pill font-semibold uppercase tracking-[0.02em] whitespace-nowrap;
+    transition: padding 0.6s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+  }
+  a.pill:hover, button.pill:hover {
+    @apply px-3.5;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-pill px-4 py-2 text-pill font-semibold uppercase tracking-[0.02em];
+    transition: padding 0.6s ease, background-color 0.3s ease, color 0.3s ease;
+  }
+  .btn:hover {
+    @apply px-5;
+  }
+
+  /* Card image zoom on hover. */
+  .zoom-frame {
+    @apply overflow-hidden rounded-md;
+  }
+  .zoom-frame > * {
+    transition: transform 0.4s ease-in-out;
+  }
+  .group:hover .zoom-frame > * {
+    transform: scale(1.05);
+  }
+
+  /* Article body. */
+  .prose-fn {
+    @apply text-article max-w-[70ch];
+  }
+  .prose-fn > * + * { @apply mt-5; }
+  .prose-fn h2 { @apply mt-12 text-h3; }
+  .prose-fn h3 { @apply mt-8 text-large font-medium; }
+  .prose-fn a { @apply text-link underline underline-offset-2; }
+  .prose-fn ul { @apply list-disc pl-6; }
+  .prose-fn ol { @apply list-decimal pl-6; }
+  .prose-fn li + li { @apply mt-2; }
+  .prose-fn :not(pre) > code {
+    @apply rounded-sm bg-cream px-1.5 py-0.5 font-mono text-[0.85em];
+  }
+  .prose-fn blockquote { @apply border-l-0 rounded-md bg-cream p-5; }
+  .prose-fn table { @apply w-full text-small; }
+  .prose-fn th, .prose-fn td { @apply border-b border-black/10 py-2 pr-4 text-left align-top; }
+}
+
+/* Scroll reveal: only hidden once JS has marked the page, so content never disappears without JS. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: transform 0.6s ease-out, opacity 0.3s ease-in;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}

@@ -1,0 +1,44 @@
+---
+title: "Post template: copy this file to start a post"
+deck: "One sentence with the verdict and the number, e.g. Works on 3 of 4 distros; Arch needs one extra package."
+date: 2026-12-02
+format: retest            # release-diff | retest | shootout | what-broke | still-works
+topics: [command-line]    # command-line | homelab | open-source-apps
+verdict: works-with-fix   # works | works-with-fix | broken (overall)
+testedOn:
+  - { distro: Fedora, version: "43", verdict: works }
+  - { distro: Ubuntu, version: "24.04", verdict: works }
+  - { distro: Debian, version: "13", verdict: works }
+  - { distro: Arch, version: "rolling", verdict: works-with-fix }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions
+image:                    # optional: /images/<slug>/lead.png (real terminal screenshot)
+imageAlt:
+reviewerNote: "One or two sentences in first person from the reviewer."
+draft: true               # drafts never build unless SHOW_DRAFTS=1
+---
+
+Open with what was tested and the result. Keep paragraphs short.
+
+## What we ran
+
+```bash
+$ sudo dnf install -y zoxide
+$ zoxide --version
+zoxide 0.9.6
+```
+
+## What broke
+
+```bash
+$ sudo pacman -S zoxide
+error: target not found: zoxide
+✕ exit code 1
+```
+
+<Fix>
+Refresh the package database first: `sudo pacman -Syu zoxide`.
+</Fix>
+
+## Verdict
+
+Say plainly who should use it and on which distro.
