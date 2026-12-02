@@ -1,20 +1,32 @@
 import Link from "next/link";
 import { FeaturedCard, SideCard } from "@/components/PostCard";
-import { AllTests } from "@/components/AllTests";
+import { AllPosts } from "@/components/AllPosts";
 import { CoffeePanel, FollowPanel } from "@/components/Footer";
-import { getAllPosts } from "@/lib/posts";
+import { getAllPosts, getPostsByCategory } from "@/lib/posts";
+import { categories } from "@/lib/site";
 
 export default function Home() {
   const posts = getAllPosts().map(({ body: _b, ...p }) => p);
   const [lead, ...rest] = posts;
   const side = rest.slice(0, 2);
+  const counts = Object.fromEntries(categories.map((c) => [c.slug, getPostsByCategory(c.slug).length]));
 
   return (
     <>
-      {lead ? (
-        <section aria-labelledby="featured-title" className="site-frame pt-12 md:pt-16">
-          <h1 id="featured-title" className="section-title">Featured tests</h1>
-          <div className={`mt-10 grid gap-10 ${side.length ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"}`}>
+      <section aria-labelledby="intro-title" className="site-frame pt-12 md:pt-16">
+        <p className="label text-ink-muted">FossNoobs · From noob to root</p>
+        <h1 id="intro-title" className="mt-4 max-w-[22ch] font-serif text-display font-light">
+          Linux for everyone, from your first install <span className="text-orange-deep">to the kernel.</span>
+        </h1>
+        <p className="mt-5 max-w-[60ch] text-[1.125rem] text-ink-muted">
+          News, guides, distro reviews and open-source apps, each marked Beginner, Intermediate or Advanced, so you always know where to start.
+        </p>
+      </section>
+
+      {lead && (
+        <section aria-labelledby="latest-title" className="site-frame mt-16">
+          <h2 id="latest-title" className="section-title">Latest</h2>
+          <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <FeaturedCard post={lead} />
             <div className="flex flex-col divide-y divide-line">
               {side.length ? (
@@ -25,39 +37,47 @@ export default function Home() {
                 ))
               ) : (
                 <div className="border border-line bg-white p-8">
-                  <p className="label text-ink-muted">How it works</p>
-                  <p className="mt-4 font-serif text-h2 font-light">Every command in a post ran in clean Fedora, Ubuntu, Debian and Arch containers.</p>
-                  <p className="mt-4 text-ink-muted">The raw logs are public, errors stay in, and a human reviews every post.</p>
-                  <Link href="/how-we-test/" className="btn-outline mt-6">How we test</Link>
+                  <p className="label text-ink-muted">New to Linux?</p>
+                  <p className="mt-4 font-serif text-h2 font-light">Start with the basics: choosing a distro, installing it, and your first week.</p>
+                  <Link href="/category/start-here/" className="btn-outline mt-6">Start here</Link>
                 </div>
               )}
             </div>
           </div>
         </section>
-      ) : (
-        <div className="pt-12 md:pt-16">
-          <CoffeePanel eyebrow="FossNoobs" line1="Linux," line2="tested this week.">
-            <p className="max-w-[48ch] text-white/65">The first tests are running. Every post here will show the distros it ran on, the date, and the raw logs.</p>
-          </CoffeePanel>
-        </div>
       )}
+
+      <section aria-labelledby="sections-title" className="site-frame mt-28">
+        <h2 id="sections-title" className="section-title mb-8">Explore</h2>
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {categories.map((c) => (
+            <li key={c.slug} className="card flex flex-col p-6" data-reveal>
+              <h3 className="font-serif text-h2 font-light">
+                <Link href={`/category/${c.slug}/`} className="after:absolute after:inset-0 hover:text-orange-deep">{c.label}</Link>
+              </h3>
+              <p className="mt-3 flex-1 text-ink-muted">{c.blurb}</p>
+              <div className="mt-5 flex items-center justify-between">
+                <span className="font-mono text-label-sm uppercase text-ink-muted">{counts[c.slug] ? `${counts[c.slug]} post${counts[c.slug] > 1 ? "s" : ""}` : "Coming soon"}</span>
+                <span aria-hidden="true" className="card-arrow text-h3">→</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       {posts.length > 0 && (
         <section aria-labelledby="all-title" className="site-frame mt-28">
-          <h2 id="all-title" className="section-title mb-8">All tests</h2>
-          <AllTests posts={posts} />
+          <h2 id="all-title" className="section-title mb-8">All posts</h2>
+          <AllPosts posts={posts} />
         </section>
       )}
 
       <div className="mt-28">
-        <CoffeePanel id="method" eyebrow="How we test" line1="If it wasn't run," line2="it isn't published.">
-          <ol className="grid gap-6 text-white/65 md:grid-cols-2">
-            <li><span className="label text-lime-text">01</span><p className="mt-2">Every command runs in clean Fedora, Ubuntu, Debian and Arch containers.</p></li>
-            <li><span className="label text-lime-text">02</span><p className="mt-2">The raw logs are public and linked from the post.</p></li>
-            <li><span className="label text-lime-text">03</span><p className="mt-2">Errors stay in, with the fix next to them.</p></li>
-            <li><span className="label text-lime-text">04</span><p className="mt-2">A human reviewer signs off every post.</p></li>
-          </ol>
-          <Link href="/how-we-test/" className="btn-primary mt-10">Read the method</Link>
+        <CoffeePanel id="start" eyebrow="Start here" line1="New to Linux?" line2="Start here.">
+          <p className="max-w-[52ch] text-white/65">
+            Switching from Windows or macOS, picking a first distro, and getting comfortable with the terminal, one step at a time.
+          </p>
+          <Link href="/category/start-here/" className="btn-primary mt-8">Start here</Link>
         </CoffeePanel>
       </div>
 

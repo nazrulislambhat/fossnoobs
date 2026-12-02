@@ -12,13 +12,13 @@ export function Thumb({ post, size = "card", priority = false }: { post: PostMet
       <img src={post.image} alt={post.imageAlt ?? ""} loading={priority ? "eager" : "lazy"} className="h-full w-full object-cover" />
     );
   }
-  const cat = categoryBySlug(post.format);
-  const dark = post.format === "release-diff" || post.format === "what-broke";
-  const accent = post.verdict === "works" ? "bg-lime" : post.verdict === "broken" ? "bg-orange" : "bg-peach";
+  const cat = categoryBySlug(post.section);
+  const dark = post.section === "news" || post.section === "deep-dives";
+  const accent = post.level === "beginner" ? "bg-lime" : post.level === "advanced" ? "bg-orange" : "bg-peach";
   return (
     <div aria-hidden="true" className={`flex h-full w-full flex-col justify-between p-5 ${dark ? "bg-coffee text-white" : "bg-paper text-ink"}`}>
       <div className="flex items-center justify-between">
-        <span className="font-mono text-label-sm uppercase opacity-80">{size === "small" ? cat?.label : `FossNoobs lab · ${cat?.label}`}</span>
+        <span className="font-mono text-label-sm uppercase opacity-80">{size === "small" ? cat?.label : `FossNoobs · ${cat?.label}`}</span>
         <span className={`h-3 w-3 ${accent}`} />
       </div>
       {size !== "small" && <span className={`font-serif font-light ${size === "large" ? "text-h2 md:text-[2.25rem] md:leading-[1.2]" : "text-[1.125rem] leading-[1.3]"} line-clamp-3`}>

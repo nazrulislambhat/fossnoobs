@@ -2,10 +2,11 @@
 title: "Post template: copy this file to start a post"
 deck: "One sentence with the verdict and the number, e.g. Works on 3 of 4 distros; Arch needs one extra package."
 date: 2026-12-02
-format: retest            # release-diff | retest | shootout | what-broke | still-works
-topics: [command-line]    # command-line | homelab | open-source-apps
-verdict: works-with-fix   # works | works-with-fix | broken (overall)
-testedOn:
+section: guides           # start-here | news | guides | distros | apps | deep-dives
+level: intermediate       # beginner | intermediate | advanced
+tags: [command-line]      # free-form keywords for search
+verdict: works-with-fix   # only for tested guides: works | works-with-fix | broken
+testedOn:                 # only for guides with commands; leave out for news, reviews, explainers
   - { distro: Fedora, version: "43", verdict: works }
   - { distro: Ubuntu, version: "24.04", verdict: works }
   - { distro: Debian, version: "13", verdict: works }

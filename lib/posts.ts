@@ -26,8 +26,9 @@ function parseFile(full: string): Post {
     title: String(data.title),
     deck: String(data.deck ?? ""),
     date: new Date(data.date).toISOString().slice(0, 10),
-    format: String(data.format),
-    topics: (data.topics as string[]) ?? [],
+    section: String(data.section),
+    level: data.level,
+    tags: (data.tags as string[]) ?? [],
     verdict: data.verdict,
     testedOn: (data.testedOn as TestedOn[]) ?? [],
     ciUrl: data.ciUrl,
@@ -53,5 +54,5 @@ export function getPost(slug: string): Post | undefined {
 }
 
 export function getPostsByCategory(slug: string): Post[] {
-  return getAllPosts().filter((p) => p.format === slug || p.topics.includes(slug));
+  return getAllPosts().filter((p) => p.section === slug);
 }

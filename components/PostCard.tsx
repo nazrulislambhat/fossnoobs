@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CategoryTag, VerdictTag } from "./Pill";
+import { CategoryTag, LevelTag } from "./Pill";
 import { Thumb } from "./Thumb";
 import { formatDate, type PostMeta } from "@/lib/format";
 
@@ -33,8 +33,8 @@ export function PostCard({ post }: { post: PostMeta }) {
         <Title post={post} className="text-h3 line-clamp-2" />
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
           <div className="flex flex-wrap gap-2">
-            <CategoryTag slug={post.format} />
-            {post.verdict && <VerdictTag verdict={post.verdict} />}
+            <CategoryTag slug={post.section} />
+            <LevelTag level={post.level} />
           </div>
           <span aria-hidden="true" className="card-arrow text-h3">→</span>
         </div>
@@ -54,8 +54,8 @@ export function FeaturedCard({ post }: { post: PostMeta }) {
       {post.deck && <p className="max-w-[60ch] text-ink-muted">{post.deck}</p>}
       <Meta post={post} />
       <div className="flex flex-wrap gap-2">
-        <CategoryTag slug={post.format} />
-        {post.verdict && <VerdictTag verdict={post.verdict} />}
+        <CategoryTag slug={post.section} />
+        <LevelTag level={post.level} />
       </div>
     </article>
   );
@@ -71,7 +71,7 @@ export function SideCard({ post }: { post: PostMeta }) {
       <div className="flex flex-col gap-3">
         <Title post={post} className="text-h3 line-clamp-3" />
         <Meta post={post} />
-        <div><CategoryTag slug={post.format} /></div>
+        <div><CategoryTag slug={post.section} /></div>
       </div>
     </article>
   );

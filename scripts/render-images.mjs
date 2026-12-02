@@ -123,7 +123,7 @@ function coverHtml() {
     .right .bar { font-size: 17px; }
   </style></head><body><div class="wrap">
     <div class="left">
-      <div class="eyebrow"><span class="sq"></span>FossNoobs lab · ${esc(c.label)}</div>
+      <div class="eyebrow"><span class="sq"></span>FossNoobs · ${esc(c.label)}</div>
       <h1>${c.title}</h1>
       <div class="verdicts">${tags}</div>
     </div>

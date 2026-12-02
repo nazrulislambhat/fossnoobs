@@ -1,4 +1,11 @@
 // Browser-safe helpers and types (no node:fs), shared by server and client components.
+export type Level = "beginner" | "intermediate" | "advanced";
+
+export const levels: Record<Level, { label: string; dots: number; blurb: string }> = {
+  beginner: { label: "Beginner", dots: 1, blurb: "No Linux experience needed." },
+  intermediate: { label: "Intermediate", dots: 2, blurb: "You're comfortable with the terminal and installing packages." },
+  advanced: { label: "Advanced", dots: 3, blurb: "You know your way around system configuration." },
+};
 export type Verdict = "works" | "works-with-fix" | "broken";
 
 export type TestedOn = { distro: string; version: string; verdict: Verdict };
@@ -8,8 +15,9 @@ export type PostMeta = {
   title: string;
   deck: string;
   date: string;
-  format: string;
-  topics: string[];
+  section: string; // one of the six sections in lib/site.ts
+  level?: Level;
+  tags: string[];
   verdict?: Verdict;
   testedOn: TestedOn[];
   ciUrl?: string;

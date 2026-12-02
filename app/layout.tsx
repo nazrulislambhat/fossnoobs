@@ -42,7 +42,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {latest && (
           <AnnouncementBar
             href={`/posts/${latest.slug}/`}
-            text={`New test: ${latest.title}.`}
+            text={`New: ${latest.title}.`}
           />
         )}
         <Header />

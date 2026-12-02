@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { CategoryTag, VerdictTag } from "@/components/Pill";
+import { CategoryTag, LevelTag, VerdictTag } from "@/components/Pill";
 import { PostCard } from "@/components/PostCard";
 import { Thumb } from "@/components/Thumb";
 import { mdxComponents } from "@/components/Mdx";
@@ -35,7 +35,7 @@ export default async function PostPage({ params }: Params) {
   if (!post) notFound();
 
   const related = getAllPosts()
-    .filter((p) => p.slug !== post.slug && (p.format === post.format || p.topics.some((t) => post.topics.includes(t))))
+    .filter((p) => p.slug !== post.slug && p.section === post.section)
     .slice(0, 4);
 
   const jsonLd = {
@@ -54,15 +54,13 @@ export default async function PostPage({ params }: Params) {
 
       <header className="mx-auto max-w-article pt-12 md:pt-16">
         <div className="flex flex-wrap gap-2">
-          <CategoryTag slug={post.format} linked />
-          {post.topics.map((t) => (
-            <CategoryTag key={t} slug={t} linked />
-          ))}
+          <CategoryTag slug={post.section} linked />
+          <LevelTag level={post.level} />
         </div>
         <h1 className="mt-6 font-serif text-h1 font-light">{post.title}</h1>
         {post.deck && <p className="mt-5 max-w-[60ch] text-[1.125rem] text-ink-muted">{post.deck}</p>}
         <p className="mt-6 font-mono text-label-sm uppercase text-ink-muted">
-          <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min · FossNoobs lab · Reviewed by {site.reviewer}
+          <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min · Reviewed by {site.reviewer}
         </p>
       </header>
 
@@ -75,7 +73,7 @@ export default async function PostPage({ params }: Params) {
       {post.testedOn.length > 0 && (
         <section aria-label="Test results" className="mx-auto mt-10 max-w-article border border-line bg-white">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-            <p className="label text-label-sm">Tested on {formatDate(post.date)}</p>
+            <p className="label text-label-sm">✓ Tested in the FossNoobs lab · {formatDate(post.date)}</p>
             {post.verdict && <VerdictTag verdict={post.verdict} />}
           </div>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
@@ -112,7 +110,7 @@ export default async function PostPage({ params }: Params) {
 
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="mt-28">
-          <h2 id="related-title" className="section-title mb-8">More tests like this</h2>
+          <h2 id="related-title" className="section-title mb-8">More in this section</h2>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {related.slice(0, 3).map((p) => (
               <PostCard key={p.slug} post={p} />

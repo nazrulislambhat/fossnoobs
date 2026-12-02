@@ -33,8 +33,8 @@ export function CoffeePanel({
 
 export function FollowPanel() {
   return (
-    <CoffeePanel id="follow" eyebrow="Follow the lab" line1="Every test," line2="on the record.">
-      <p className="max-w-[48ch] text-white/65">Short terminal recordings of each test, and a note when a new one goes up.</p>
+    <CoffeePanel id="follow" eyebrow="Follow FossNoobs" line1="From noob" line2="to root.">
+      <p className="max-w-[48ch] text-white/65">Short Linux tips, news and how-tos on YouTube, X and Instagram, and a heads-up when a new post goes live.</p>
       <ul className="mt-8 flex flex-wrap gap-3">
         <li><a className="btn-primary" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
         <li><a className="btn-on-dark" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
@@ -53,19 +53,22 @@ export function Footer() {
           <Link href="/" aria-label={`${site.nameInline} home`}><Wordmark dark className="h-10" /></Link>
           <p className="mt-4 max-w-[36ch] text-small text-white/65">{site.description}</p>
         </div>
-        {[
-          ["Formats", categories.filter((c) => c.kind === "format")],
-          ["Topics", categories.filter((c) => c.kind === "topic")],
-        ].map(([title, list]) => (
-          <nav key={title as string} aria-label={title as string}>
-            <p className="label text-lime-text">{title as string}</p>
-            <ul className="mt-4 space-y-2.5 text-small">
-              {(list as typeof categories).map((c) => (
-                <li key={c.slug}><Link className="text-white/65 hover:text-orange" href={`/category/${c.slug}/`}>{c.label}</Link></li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        <nav aria-label="Sections">
+          <p className="label text-lime-text">Sections</p>
+          <ul className="mt-4 space-y-2.5 text-small">
+            {categories.map((c) => (
+              <li key={c.slug}><Link className="text-white/65 hover:text-orange" href={`/category/${c.slug}/`}>{c.label}</Link></li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label="Follow">
+          <p className="label text-lime-text">Follow</p>
+          <ul className="mt-4 space-y-2.5 text-small">
+            <li><a className="text-white/65 hover:text-orange" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
+            <li><a className="text-white/65 hover:text-orange" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
+            <li><a className="text-white/65 hover:text-orange" href={site.social.instagram} rel="me noopener" target="_blank">Instagram ↗</a></li>
+          </ul>
+        </nav>
         <nav aria-label="About">
           <p className="label text-lime-text">FossNoobs</p>
           <ul className="mt-4 space-y-2.5 text-small">

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categoryBySlug } from "@/lib/site";
-import type { Verdict } from "@/lib/format";
+import { levels, type Level, type Verdict } from "@/lib/format";
 
 /** Square peach category tag. */
 export function CategoryTag({ slug, linked = false }: { slug: string; linked?: boolean }) {
@@ -28,6 +28,18 @@ export function VerdictTag({ verdict }: { verdict: Verdict }) {
     <span className={`tag ${v.cls}`}>
       <span aria-hidden="true">{v.mark}</span>
       {v.label}
+    </span>
+  );
+}
+
+/** Outline tag with dots: ● Beginner, ●● Intermediate, ●●● Advanced. */
+export function LevelTag({ level }: { level?: Level }) {
+  if (!level) return null;
+  const l = levels[level];
+  return (
+    <span className="tag border border-ink/60 text-ink" title={l.blurb}>
+      <span aria-hidden="true" className="tracking-[-0.1em]">{"●".repeat(l.dots)}{"○".repeat(3 - l.dots)}</span>
+      {l.label}
     </span>
   );
 }

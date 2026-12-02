@@ -1,6 +1,6 @@
 {
   "cover": {
-    "label": "Retest",
+    "label": "Guide · Tested",
     "title": "Does the standard zoxide setup still work? <em>Mostly.</em>",
     "terminal": { "distro": "arch", "steps": [11, 13, 14], "maxLines": 2 }
   },
