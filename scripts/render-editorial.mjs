@@ -6,6 +6,7 @@
 // Reads scripts/editorial/<slug>.json and writes:
 //   public/images/<slug>/cover.jpg     1920x1080 thumbnail and social image
 //   media/<slug>/cover-4k.png          3840x2160 master for social posts
+//   media/<slug>/instagram.jpg         2160x2700 (4:5) feed post for Instagram
 //   public/images/<slug>/<shot>.png    in-article charts (2x)
 import fs from "node:fs";
 import path from "node:path";
@@ -69,6 +70,36 @@ function coverHtml(c) {
   </div></body></html>`;
 }
 
+function instagramHtml(c) {
+  const cards = c.cards
+    .map((k, i) => `<div class="card ${k.pick ? "pick" : ""}"><span class="n mono">0${i + 1}</span><span class="name">${esc(k.name)}</span><span class="note mono">${esc(k.note)}</span></div>`)
+    .join("");
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}
+    html, body { width: 1080px; height: 1350px; background: #f1efeb; overflow: hidden; }
+    .wrap { display: flex; flex-direction: column; height: 100%; padding: 80px 72px 64px; }
+    .eyebrow { font-size: 22px; color: #595956; display: flex; align-items: center; gap: 14px; }
+    .sq { width: 18px; height: 18px; background: #fe6200; }
+    h1 { margin-top: 56px; font-family: Newsreader, serif; font-weight: 300; font-size: 108px; line-height: 1.06; letter-spacing: -0.01em; }
+    h1 em { font-style: normal; color: #a04308; }
+    .sub { margin-top: 40px; font-size: 30px; line-height: 1.4; color: #3a3835; max-width: 860px; }
+    .cards { margin-top: auto; display: grid; gap: 12px; }
+    .card { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 16px; background: #fff; border: 1px solid #e3e2e1; padding: 20px 24px; }
+    .card .n { font-size: 17px; color: #595956; }
+    .card .name { font-family: Newsreader, serif; font-size: 38px; }
+    .card .note { font-size: 15px; color: #595956; text-align: right; }
+    .card.pick { background: #200b00; border-color: #200b00; color: #fff; }
+    .card.pick .n, .card.pick .note { color: #c9cc38; }
+    .logo { margin-top: 44px; height: 48px; }
+    .logo svg { height: 48px; width: auto; }
+  </style></head><body><div class="wrap">
+    <div class="eyebrow mono"><span class="sq"></span>FossNoobs · ${esc(c.label)}</div>
+    <h1>${c.title}</h1>
+    ${c.sub ? `<p class="sub">${esc(c.sub)}</p>` : ""}
+    <div class="cards">${cards}</div>
+    <div class="logo">${logo}</div>
+  </div></body></html>`;
+}
+
 function chooserHtml(s) {
   const rows = s.rows
     .map(
@@ -116,6 +147,7 @@ async function render(html, file, { width, height, scale, type, element }) {
 const cover = coverHtml(spec.cover);
 await render(cover, path.join(outWeb, "cover.jpg"), { width: 1920, height: 1080, scale: 1, type: "jpeg" });
 await render(cover, path.join(outMedia, "cover-4k.png"), { width: 1920, height: 1080, scale: 2, type: "png" });
+await render(instagramHtml(spec.cover), path.join(outMedia, "instagram.jpg"), { width: 1080, height: 1350, scale: 2, type: "jpeg" });
 for (const shot of spec.shots ?? []) {
   await render(chooserHtml(shot), path.join(outWeb, `${shot.name}.png`), { width: 1200, scale: 2, type: "png", element: ".grid" });
 }

@@ -1,0 +1,51 @@
+{
+  "cover": {
+    "label": "News \u00b7 Beginner",
+    "title": "Pop!_OS 26.04 LTS is out. <em>Which download is yours?</em>",
+    "cards": [
+      {
+        "name": "Intel/AMD",
+        "note": "Most PCs, GTX 10 & older",
+        "pick": true
+      },
+      {
+        "name": "Nvidia",
+        "note": "GTX 16 series & newer"
+      },
+      {
+        "name": "ARM",
+        "note": "ARM computers"
+      },
+      {
+        "name": "ARM + Nvidia",
+        "note": "Thelio Astra"
+      }
+    ],
+    "sub": "Released 24 November on Ubuntu 26.04, with the COSMIC desktop. Four downloads, one for each kind of computer:"
+  },
+  "shots": [
+    {
+      "name": "downloads",
+      "title": "Pop!_OS 26.04 LTS: pick your download",
+      "rows": [
+        {
+          "want": "Intel or AMD graphics, or Nvidia GTX 10 series and older",
+          "pick": "Intel/AMD"
+        },
+        {
+          "want": "Nvidia GTX 16 series or newer (driver included)",
+          "pick": "Nvidia"
+        },
+        {
+          "want": "A computer with an ARM processor",
+          "pick": "ARM"
+        },
+        {
+          "want": "A System76 Thelio Astra",
+          "pick": "ARM + Nvidia"
+        }
+      ],
+      "footer": "Needs 4 GB RAM, 16 GB disk, Secure Boot off."
+    }
+  ]
+}
