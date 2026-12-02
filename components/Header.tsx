@@ -83,6 +83,9 @@ export function Header() {
             <li>
               <Link href="/how-we-test/" className="py-2 text-small font-medium hover:text-orange-deep">How we test</Link>
             </li>
+            <li>
+              <Link href="/about/" className="py-2 text-small font-medium hover:text-orange-deep">About</Link>
+            </li>
           </ul>
         </nav>
         <div className="flex items-center gap-3">
@@ -106,6 +109,8 @@ export function Header() {
               </div>
             ))}
             <Link onClick={() => setMenu(false)} href="/how-we-test/" className="font-serif text-h3">How we test</Link>
+            <Link onClick={() => setMenu(false)} href="/about/" className="font-serif text-h3">About</Link>
+            <Link onClick={() => setMenu(false)} href="/contact/" className="font-serif text-h3">Contact</Link>
             <a onClick={() => setMenu(false)} href="#follow" className="btn-primary">Follow</a>
           </div>
         </nav>

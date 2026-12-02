@@ -67,19 +67,24 @@ export function Footer() {
           </nav>
         ))}
         <nav aria-label="About">
-          <p className="label text-lime-text">About</p>
+          <p className="label text-lime-text">FossNoobs</p>
           <ul className="mt-4 space-y-2.5 text-small">
-            <li><Link className="text-white/65 hover:text-orange" href="/how-we-test/">How we test</Link></li>
-            <li><a className="text-white/65 hover:text-orange" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
-            <li><a className="text-white/65 hover:text-orange" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
-            <li><a className="text-white/65 hover:text-orange" href={site.social.instagram} rel="me noopener" target="_blank">Instagram ↗</a></li>
+            {[["About", "/about/"], ["How we test", "/how-we-test/"], ["Contact", "/contact/"], ["Advertise", "/advertise/"], ["Partnerships", "/partnerships/"]].map(([l, h]) => (
+              <li key={h}><Link className="text-white/65 hover:text-orange" href={h}>{l}</Link></li>
+            ))}
           </ul>
         </nav>
       </div>
       <div className="site-frame">
-        <div className="flex flex-wrap justify-between gap-4 border-t border-white/30 py-6 text-small text-white/65">
-          <span>© {year} {site.owner}</span>
-          <span>{site.nameInline} is a StackNothing publication.</span>
+        <div className="flex flex-col gap-4 border-t border-white/30 py-6 text-small text-white/65 md:flex-row md:items-center md:justify-between">
+          <span>© {year} {site.owner}. Operated by {site.operator}, {site.country}.</span>
+          <nav aria-label="Legal">
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {[["Privacy", "/privacy/"], ["Terms", "/terms/"], ["Cookies", "/cookies/"], ["Disclosure", "/disclosure/"], ["Editorial policy", "/editorial-policy/"], ["Accessibility", "/accessibility/"]].map(([l, h]) => (
+                <li key={h}><Link className="hover:text-orange" href={h}>{l}</Link></li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
     </footer>

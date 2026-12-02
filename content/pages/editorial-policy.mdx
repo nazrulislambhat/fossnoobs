@@ -1,0 +1,36 @@
+---
+title: Editorial policy
+description: How FossNoobs posts are made, checked, corrected and kept up to date.
+eyebrow: Policy
+updated: 2026-12-02
+---
+
+Our readers need to trust that a result is real. This page explains how we make sure it is.
+
+## Every result comes from a test run
+
+Each post starts with a test script that runs in clean Fedora, Ubuntu, Debian and Arch containers on GitHub Actions. The script records every command, its full output, its exit code and how long it took. Verdicts are worked out from those results, not from opinion. The raw logs are linked from every post. Read [how we test](/how-we-test/) for the details.
+
+## How posts are written
+
+We use AI tools to help write test scripts and draft posts. They speed up the work; they don't decide the results. Every command, version number and error in a post is checked against the test logs, and Nazrul Islam reviews every post before it is published. Images of terminals are rendered directly from the logs.
+
+## Independence
+
+Advertisers, sponsors and partners never see posts before publication and never change a test, a verdict or an error we report. See our [disclosure](/disclosure/).
+
+## Sources
+
+When we explain why something changed, we link to the original source: release notes, changelogs, official documentation or the project's repository.
+
+## Corrections
+
+If we get something wrong, we fix it and add a dated note at the end of the post saying what changed. We don't silently rewrite results. To report a mistake, email [hello@fossnoobs.com](mailto:hello@fossnoobs.com) with the subject line "Correction".
+
+## Keeping posts current
+
+Software changes. When a distro ships a new version of something we tested, we re-run the test and update the post with the new date and results. Old results stay in the post's history on GitHub.
+
+## What we don't test
+
+Containers can't honestly test hardware, GPU drivers, gaming, kernel modules or full desktop environments. When we mention those, we say "reported, not tested".
