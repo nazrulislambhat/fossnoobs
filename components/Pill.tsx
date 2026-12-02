@@ -1,17 +1,14 @@
 import Link from "next/link";
-import { categoryBySlug, pillStyles, type PillColor } from "@/lib/site";
-import type { Verdict } from "@/lib/posts";
+import { categoryBySlug } from "@/lib/site";
+import type { Verdict } from "@/lib/format";
 
-export function Pill({ children, color = "outline", className = "" }: { children: React.ReactNode; color?: PillColor; className?: string }) {
-  return <span className={`pill ${pillStyles[color]} ${className}`}>{children}</span>;
-}
-
-export function CategoryPill({ slug, linked = true }: { slug: string; linked?: boolean }) {
+/** Square peach category tag. */
+export function CategoryTag({ slug, linked = false }: { slug: string; linked?: boolean }) {
   const cat = categoryBySlug(slug);
   if (!cat) return null;
-  const cls = `pill ${pillStyles[cat.color]}`;
+  const cls = "tag bg-peach text-ink";
   return linked ? (
-    <Link href={`/category/${cat.slug}/`} className={cls}>
+    <Link href={`/category/${cat.slug}/`} className={`${cls} relative z-10 hover:bg-orange`}>
       {cat.label}
     </Link>
   ) : (
@@ -19,18 +16,18 @@ export function CategoryPill({ slug, linked = true }: { slug: string; linked?: b
   );
 }
 
-const verdictStyle: Record<Verdict, { label: string; color: PillColor; mark: string }> = {
-  works: { label: "Works", color: "forest", mark: "✓" },
-  "works-with-fix": { label: "Works with fix", color: "yellow", mark: "~" },
-  broken: { label: "Broken", color: "red", mark: "✕" },
+const verdictStyle: Record<Verdict, { label: string; cls: string; mark: string }> = {
+  works: { label: "Works", cls: "bg-lime text-ink", mark: "✓" },
+  "works-with-fix": { label: "Works with fix", cls: "bg-peach text-ink", mark: "~" },
+  broken: { label: "Broken", cls: "bg-orange text-coffee", mark: "✕" },
 };
 
-export function VerdictPill({ verdict }: { verdict: Verdict }) {
+export function VerdictTag({ verdict }: { verdict: Verdict }) {
   const v = verdictStyle[verdict];
   return (
-    <Pill color={v.color}>
-      <span aria-hidden="true" className="mr-1">{v.mark}</span>
+    <span className={`tag ${v.cls}`}>
+      <span aria-hidden="true">{v.mark}</span>
       {v.label}
-    </Pill>
+    </span>
   );
 }

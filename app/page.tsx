@@ -1,84 +1,67 @@
 import Link from "next/link";
-import { Hero } from "@/components/Hero";
-import { PostCard } from "@/components/PostCard";
-import { Carousel } from "@/components/Carousel";
-import { FollowPanel } from "@/components/Footer";
+import { FeaturedCard, SideCard } from "@/components/PostCard";
+import { AllTests } from "@/components/AllTests";
+import { CoffeePanel, FollowPanel } from "@/components/Footer";
 import { getAllPosts } from "@/lib/posts";
-import { site } from "@/lib/site";
-
-const strip = <T extends { body?: string }>({ body: _b, ...rest }: T) => rest;
 
 export default function Home() {
-  const posts = getAllPosts().map(strip);
-  const lead = posts.slice(0, 5);
-  const latest = posts.slice(5, 13).length ? posts.slice(5, 13) : posts.slice(0, 8);
-  const retests = posts.filter((p) => p.format === "retest");
+  const posts = getAllPosts().map(({ body: _b, ...p }) => p);
+  const [lead, ...rest] = posts;
+  const side = rest.slice(0, 2);
 
   return (
     <>
-      {posts.length ? (
-        <Hero posts={lead} />
-      ) : (
-        <section className="site-frame">
-          <div className="rounded-lg bg-black px-5 py-24 md:px-12">
-            <h1 className="max-w-[18ch] text-display text-yellow">{site.tagline}</h1>
-            <p className="mt-4 max-w-[48ch] text-large text-white">
-              The first tests are running. Every post here will show the distros it ran on, the date, and the raw logs.
-            </p>
+      {lead ? (
+        <section aria-labelledby="featured-title" className="site-frame pt-12 md:pt-16">
+          <h1 id="featured-title" className="section-title">Featured tests</h1>
+          <div className={`mt-10 grid gap-10 ${side.length ? "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"}`}>
+            <FeaturedCard post={lead} />
+            <div className="flex flex-col divide-y divide-line">
+              {side.length ? (
+                side.map((p) => (
+                  <div key={p.slug} className="py-6 first:pt-0">
+                    <SideCard post={p} />
+                  </div>
+                ))
+              ) : (
+                <div className="border border-line bg-white p-8">
+                  <p className="label text-ink-muted">How it works</p>
+                  <p className="mt-4 font-serif text-h2 font-light">Every command in a post ran in clean Fedora, Ubuntu, Debian and Arch containers.</p>
+                  <p className="mt-4 text-ink-muted">The raw logs are public, errors stay in, and a human reviews every post.</p>
+                  <Link href="/how-we-test/" className="btn-outline mt-6">How we test</Link>
+                </div>
+              )}
+            </div>
           </div>
         </section>
+      ) : (
+        <div className="pt-12 md:pt-16">
+          <CoffeePanel eyebrow="FossNoobs" line1="Linux," line2="tested this week.">
+            <p className="max-w-[48ch] text-white/65">The first tests are running. Every post here will show the distros it ran on, the date, and the raw logs.</p>
+          </CoffeePanel>
+        </div>
       )}
 
       {posts.length > 0 && (
-        <section aria-labelledby="latest-title" className="site-frame mt-30">
-          <div className="mb-8 flex items-end justify-between gap-4">
-            <h2 id="latest-title" className="text-h2">Latest tests</h2>
-          </div>
-          <div className="grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {latest.map((p) => (
-              <PostCard key={p.slug} post={p} />
-            ))}
-          </div>
+        <section aria-labelledby="all-title" className="site-frame mt-28">
+          <h2 id="all-title" className="section-title mb-8">All tests</h2>
+          <AllTests posts={posts} />
         </section>
       )}
 
-      {retests.length > 0 && (
-        <section aria-labelledby="retest-title" className="mt-30 bg-yellow py-16 md:py-20">
-          <div className="site-frame">
-            <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <h2 id="retest-title" className="text-h2">Retest</h2>
-              <p className="text-large">Popular tutorials, re-run on today&apos;s distros.</p>
-            </div>
-            <div className="mt-6">
-              <Carousel label="retests">
-                {retests.map((p) => (
-                  <li key={p.slug} className="snap-start">
-                    <PostCard post={p} layout="stack" />
-                  </li>
-                ))}
-              </Carousel>
-            </div>
-          </div>
-        </section>
-      )}
-
-      <section aria-labelledby="method-title" className="site-frame mt-30">
-        <div className="grid gap-10 rounded-lg bg-black px-5 py-16 text-white md:grid-cols-2 md:px-12 md:py-20" data-reveal>
-          <div>
-            <span className="pill border-[1.5px] border-white">How we test</span>
-            <h2 id="method-title" className="mt-5 max-w-[16ch] text-h2 text-yellow">If it wasn&apos;t run, it isn&apos;t published.</h2>
-            <Link href="/how-we-test/" className="btn mt-8 bg-yellow text-black">Read the method</Link>
-          </div>
-          <ol className="space-y-6 text-large">
-            <li><span className="font-mono text-yellow">01</span> Every command runs in clean Fedora, Ubuntu, Debian and Arch containers.</li>
-            <li><span className="font-mono text-yellow">02</span> The raw logs are public and linked from the post.</li>
-            <li><span className="font-mono text-yellow">03</span> Errors stay in, with the fix next to them.</li>
-            <li><span className="font-mono text-yellow">04</span> A human reviewer signs off every post.</li>
+      <div className="mt-28">
+        <CoffeePanel id="method" eyebrow="How we test" line1="If it wasn't run," line2="it isn't published.">
+          <ol className="grid gap-6 text-white/65 md:grid-cols-2">
+            <li><span className="label text-lime-text">01</span><p className="mt-2">Every command runs in clean Fedora, Ubuntu, Debian and Arch containers.</p></li>
+            <li><span className="label text-lime-text">02</span><p className="mt-2">The raw logs are public and linked from the post.</p></li>
+            <li><span className="label text-lime-text">03</span><p className="mt-2">Errors stay in, with the fix next to them.</p></li>
+            <li><span className="label text-lime-text">04</span><p className="mt-2">A human reviewer signs off every post.</p></li>
           </ol>
-        </div>
-      </section>
+          <Link href="/how-we-test/" className="btn-primary mt-10">Read the method</Link>
+        </CoffeePanel>
+      </div>
 
-      <div className="mt-30">
+      <div className="mt-10">
         <FollowPanel />
       </div>
     </>

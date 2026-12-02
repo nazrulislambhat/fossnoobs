@@ -3,10 +3,14 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="site-frame pt-16">
-      <div className="rounded-lg bg-black px-5 py-20 text-white md:px-12">
-        <p className="font-mono text-yellow">$ cat page &mdash; No such file or directory</p>
-        <h1 className="mt-4 text-h1 text-yellow">404: this page didn&apos;t pass.</h1>
-        <Link href="/" className="btn mt-8 bg-yellow text-black">Back to the latest tests</Link>
+      <div className="rounded-panel bg-coffee px-6 py-16 text-white md:p-16">
+        <p className="font-mono text-label text-lime-text">$ cat page: No such file or directory</p>
+        <h1 className="mt-6 font-serif text-display font-light">
+          404.
+          <br />
+          <span className="text-orange">This page didn&apos;t pass.</span>
+        </h1>
+        <Link href="/" className="btn-primary mt-10">Back to the latest tests</Link>
       </div>
     </div>
   );

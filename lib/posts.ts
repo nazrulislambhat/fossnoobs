@@ -6,30 +6,9 @@ const SHOW_DRAFTS = process.env.SHOW_DRAFTS === "1";
 // content/fixtures holds layout-preview posts; they are only read with SHOW_DRAFTS=1.
 const DIRS = [path.join(process.cwd(), "content", "posts"), ...(SHOW_DRAFTS ? [path.join(process.cwd(), "content", "fixtures")] : [])];
 
-export type Verdict = "works" | "works-with-fix" | "broken";
-
-export type TestedOn = {
-  distro: string;
-  version: string;
-  verdict: Verdict;
-};
-
-export type PostMeta = {
-  slug: string;
-  title: string;
-  deck: string;
-  date: string; // ISO date the tests ran
-  format: string; // category slug of kind "format"
-  topics: string[];
-  verdict?: Verdict;
-  testedOn: TestedOn[];
-  ciUrl?: string;
-  image?: string;
-  imageAlt?: string;
-  reviewerNote?: string;
-  draft: boolean;
-  readingMinutes: number;
-};
+import type { PostMeta, TestedOn, Verdict } from "./format";
+export type { PostMeta, TestedOn, Verdict } from "./format";
+export { formatDate } from "./format";
 
 export type Post = PostMeta & { body: string };
 
@@ -75,13 +54,4 @@ export function getPost(slug: string): Post | undefined {
 
 export function getPostsByCategory(slug: string): Post[] {
   return getAllPosts().filter((p) => p.format === slug || p.topics.includes(slug));
-}
-
-export function formatDate(iso: string) {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 }

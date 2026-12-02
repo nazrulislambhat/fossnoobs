@@ -1,33 +1,77 @@
 import Link from "next/link";
-import { CategoryPill } from "./Pill";
+import { CategoryTag, VerdictTag } from "./Pill";
 import { Thumb } from "./Thumb";
-import { formatDate, type PostMeta } from "@/lib/posts";
+import { formatDate, type PostMeta } from "@/lib/format";
 
-/**
- * "responsive": a compact row on mobile, a stacked card from sm up.
- * "stack": always stacked (carousels).
- */
-export function PostCard({ post, layout = "responsive" }: { post: PostMeta; layout?: "responsive" | "stack" }) {
-  const stackOnly = layout === "stack";
-  const wrap = stackOnly ? "flex flex-col gap-3" : "grid grid-cols-[96px_1fr] gap-4 sm:flex sm:flex-col sm:gap-3";
-  const frame = stackOnly ? "aspect-[4/3]" : "aspect-square sm:aspect-[4/3]";
+function Meta({ post }: { post: PostMeta }) {
   return (
-    <article className={`group relative ${wrap}`} data-reveal>
-      <div className={`zoom-frame ${frame}`}>
-        <Thumb post={post}  />
+    <p className="font-mono text-label-sm uppercase text-ink-muted">
+      <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min
+    </p>
+  );
+}
+
+function Title({ post, className }: { post: PostMeta; className: string }) {
+  return (
+    <h3 className={`font-serif font-normal ${className}`}>
+      <Link href={`/posts/${post.slug}/`} className="after:absolute after:inset-0 hover:text-orange-deep">
+        {post.title}
+      </Link>
+    </h3>
+  );
+}
+
+/** Grid card: image on top, meta, serif title, tag and arrow. */
+export function PostCard({ post }: { post: PostMeta }) {
+  return (
+    <article className="card flex flex-col" data-reveal>
+      <div className="aspect-[16/10] overflow-hidden border-b border-line">
+        <Thumb post={post} />
       </div>
-      <div className="flex flex-col gap-2">
-        <div className="flex flex-wrap gap-1.5">
-          <CategoryPill slug={post.format} linked={false} />
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <Meta post={post} />
+        <Title post={post} className="text-h3 line-clamp-2" />
+        <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+          <div className="flex flex-wrap gap-2">
+            <CategoryTag slug={post.format} />
+            {post.verdict && <VerdictTag verdict={post.verdict} />}
+          </div>
+          <span aria-hidden="true" className="card-arrow text-h3">→</span>
         </div>
-        <h3 className="text-h4">
-          <Link href={`/posts/${post.slug}/`} className="after:absolute after:inset-0 hover:underline">
-            {post.title}
-          </Link>
-        </h3>
-        <p className="text-small text-grey">
-          {post.readingMinutes} min read · <time dateTime={post.date}>{formatDate(post.date)}</time>
-        </p>
+      </div>
+    </article>
+  );
+}
+
+/** Featured: large image, big serif title. */
+export function FeaturedCard({ post }: { post: PostMeta }) {
+  return (
+    <article className="group relative flex flex-col gap-5" data-reveal>
+      <div className="aspect-[16/10] overflow-hidden border border-line transition-colors duration-500 group-hover:border-orange">
+        <Thumb post={post} size="large" priority />
+      </div>
+      <Title post={post} className="text-h2 md:text-[2rem]" />
+      {post.deck && <p className="max-w-[60ch] text-ink-muted">{post.deck}</p>}
+      <Meta post={post} />
+      <div className="flex flex-wrap gap-2">
+        <CategoryTag slug={post.format} />
+        {post.verdict && <VerdictTag verdict={post.verdict} />}
+      </div>
+    </article>
+  );
+}
+
+/** Side card: image left, title right. */
+export function SideCard({ post }: { post: PostMeta }) {
+  return (
+    <article className="group relative grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] gap-5" data-reveal>
+      <div className="aspect-[16/10] overflow-hidden border border-line transition-colors duration-500 group-hover:border-orange">
+        <Thumb post={post} size="small" />
+      </div>
+      <div className="flex flex-col gap-3">
+        <Title post={post} className="text-h3 line-clamp-3" />
+        <Meta post={post} />
+        <div><CategoryTag slug={post.format} /></div>
       </div>
     </article>
   );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
-import { CategoryPill, Pill, VerdictPill } from "@/components/Pill";
+import { CategoryTag, VerdictTag } from "@/components/Pill";
 import { PostCard } from "@/components/PostCard";
 import { Thumb } from "@/components/Thumb";
 import { mdxComponents } from "@/components/Mdx";
@@ -52,67 +52,69 @@ export default async function PostPage({ params }: Params) {
     <article className="site-frame">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <header className="mx-auto max-w-[56rem] pt-10 text-center md:pt-16">
-        <div className="flex flex-wrap justify-center gap-2">
-          <CategoryPill slug={post.format} />
+      <header className="mx-auto max-w-article pt-12 md:pt-16">
+        <div className="flex flex-wrap gap-2">
+          <CategoryTag slug={post.format} linked />
           {post.topics.map((t) => (
-            <CategoryPill key={t} slug={t} />
+            <CategoryTag key={t} slug={t} linked />
           ))}
         </div>
-        <h1 className="mt-6 text-h1">{post.title}</h1>
-        {post.deck && <p className="mx-auto mt-4 max-w-[48ch] text-large text-grey">{post.deck}</p>}
-        <p className="mt-6 text-small text-grey">
-          By the {site.nameInline} lab · Reviewed by {site.reviewer} · <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min read
+        <h1 className="mt-6 font-serif text-h1 font-light">{post.title}</h1>
+        {post.deck && <p className="mt-5 max-w-[60ch] text-[1.125rem] text-ink-muted">{post.deck}</p>}
+        <p className="mt-6 font-mono text-label-sm uppercase text-ink-muted">
+          <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min · FossNoobs lab · Reviewed by {site.reviewer}
         </p>
       </header>
 
       {post.image && (
-        <div className="mx-auto mt-10 aspect-[16/9] max-w-[72rem] overflow-hidden rounded-lg">
-          <Thumb post={post} size="hero" priority />
+        <div className="mx-auto mt-10 aspect-[16/9] max-w-article overflow-hidden border border-line">
+          <Thumb post={post} size="large" priority />
         </div>
       )}
 
       {post.testedOn.length > 0 && (
-        <section aria-label="Test results" className="mx-auto mt-10 max-w-[70ch] rounded-md border-[1.5px] border-black p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-pill font-semibold uppercase">Tested on {formatDate(post.date)}</p>
-            {post.verdict && <VerdictPill verdict={post.verdict} />}
+        <section aria-label="Test results" className="mx-auto mt-10 max-w-article border border-line bg-white">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
+            <p className="label text-label-sm">Tested on {formatDate(post.date)}</p>
+            {post.verdict && <VerdictTag verdict={post.verdict} />}
           </div>
-          <ul className="mt-4 divide-y divide-black/10">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
             {post.testedOn.map((t) => (
-              <li key={t.distro} className="flex items-center justify-between gap-3 py-2">
-                <span>
-                  {t.distro} <span className="text-grey">{t.version}</span>
+              <li key={t.distro} className="flex flex-col gap-3 border-b border-line px-5 py-4 sm:border-r lg:border-b-0 last:border-r-0">
+                <span className="font-serif text-h3">
+                  {t.distro} <span className="text-ink-muted">{t.version}</span>
                 </span>
-                <VerdictPill verdict={t.verdict} />
+                <span><VerdictTag verdict={t.verdict} /></span>
               </li>
             ))}
           </ul>
           {post.ciUrl && (
-            <a href={post.ciUrl} className="mt-4 inline-block text-link underline underline-offset-2" target="_blank" rel="noopener">
-              View the raw test logs ↗
-            </a>
+            <div className="border-t border-line px-5 py-4">
+              <a href={post.ciUrl} className="label text-label-sm text-orange-deep underline underline-offset-2 hover:text-ink" target="_blank" rel="noopener">
+                View the raw test logs ↗
+              </a>
+            </div>
           )}
         </section>
       )}
 
-      <div className="prose-fn mx-auto mt-12">
+      <div className="prose-fn mx-auto mt-12 max-w-article [&>*]:max-w-[70ch]">
         <MDXRemote source={post.body} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
       </div>
 
       {post.reviewerNote && (
-        <aside className="mx-auto mt-14 max-w-[70ch] rounded-lg bg-black p-6 text-white md:p-8" aria-label="Reviewer's note">
-          <Pill className="bg-yellow text-black">Reviewer&apos;s note</Pill>
-          <p className="mt-4 text-large">{post.reviewerNote}</p>
-          <p className="mt-4 text-small text-white/70">— {site.reviewer}</p>
+        <aside className="mx-auto mt-14 max-w-article rounded-panel bg-coffee p-8 text-white md:p-12" aria-label="Reviewer's note">
+          <p className="label text-lime-text">Reviewer&apos;s note</p>
+          <p className="mt-5 max-w-[60ch] font-serif text-h2 font-light">{post.reviewerNote}</p>
+          <p className="mt-5 label text-label-sm text-white/65">{site.reviewer}</p>
         </aside>
       )}
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="mt-30">
-          <h2 id="related-title" className="mb-8 text-h2">More tests like this</h2>
-          <div className="grid gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {related.map((p) => (
+        <section aria-labelledby="related-title" className="mt-28">
+          <h2 id="related-title" className="section-title mb-8">More tests like this</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {related.slice(0, 3).map((p) => (
               <PostCard key={p.slug} post={p} />
             ))}
           </div>

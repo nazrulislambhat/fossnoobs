@@ -2,54 +2,85 @@ import Link from "next/link";
 import { Wordmark } from "./Header";
 import { categories, site } from "@/lib/site";
 
-export function FollowPanel() {
+/** Coffee panel with a two-line serif headline, second line orange. */
+export function CoffeePanel({
+  id,
+  eyebrow,
+  line1,
+  line2,
+  children,
+}: {
+  id?: string;
+  eyebrow: string;
+  line1: string;
+  line2: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <section id="follow" className="site-frame" aria-labelledby="follow-title">
-      <div className="rounded-lg bg-black px-5 py-16 text-white md:px-12 md:py-20" data-reveal>
-        <span className="pill border-[1.5px] border-white">Follow the lab</span>
-        <h2 id="follow-title" className="mt-5 max-w-[22ch] text-h2 text-yellow">
-          Every test, as a short terminal recording.
+    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="site-frame">
+      <div className="rounded-panel bg-coffee px-6 py-14 text-white md:p-16" data-reveal>
+        <p className="label text-lime-text">{eyebrow}</p>
+        <h2 id={id ? `${id}-title` : undefined} className="mt-6 font-serif text-display font-light">
+          {line1}
+          <br />
+          <span className="text-orange">{line2}</span>
         </h2>
-        <ul className="mt-8 flex flex-wrap gap-3">
-          <li><a className="btn bg-yellow text-black" href={site.social.youtube} rel="me noopener" target="_blank">YouTube Shorts ↗</a></li>
-          <li><a className="btn bg-yellow text-black" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
-          <li><a className="btn bg-yellow text-black" href={site.social.instagram} rel="me noopener" target="_blank">Instagram ↗</a></li>
-        </ul>
+        {children && <div className="mt-8">{children}</div>}
       </div>
     </section>
+  );
+}
+
+export function FollowPanel() {
+  return (
+    <CoffeePanel id="follow" eyebrow="Follow the lab" line1="Every test," line2="on the record.">
+      <p className="max-w-[48ch] text-white/65">Short terminal recordings of each test, and a note when a new one goes up.</p>
+      <ul className="mt-8 flex flex-wrap gap-3">
+        <li><a className="btn-primary" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
+        <li><a className="btn-on-dark" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
+        <li><a className="btn-on-dark" href={site.social.instagram} rel="me noopener" target="_blank">Instagram ↗</a></li>
+      </ul>
+    </CoffeePanel>
   );
 }
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-30 bg-cream">
-      <div className="site-frame grid gap-10 py-16 md:grid-cols-[2fr_1fr_1fr]">
+    <footer className="mt-28 bg-coffee text-white">
+      <div className="site-frame grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
-          <Link href="/" className="text-h3" aria-label={`${site.nameInline} home`}>
-            <Wordmark />
-          </Link>
-          <p className="mt-3 max-w-[40ch] text-grey">{site.description}</p>
+          <Link href="/" aria-label={`${site.nameInline} home`}><Wordmark dark /></Link>
+          <p className="mt-4 max-w-[36ch] text-small text-white/65">{site.description}</p>
         </div>
-        <nav aria-label="Formats">
-          <p className="text-pill font-semibold uppercase">Formats</p>
-          <ul className="mt-3 space-y-2">
-            {categories.filter((c) => c.kind === "format").map((c) => (
-              <li key={c.slug}><Link className="hover:underline" href={`/category/${c.slug}/`}>{c.label}</Link></li>
-            ))}
-          </ul>
-        </nav>
+        {[
+          ["Formats", categories.filter((c) => c.kind === "format")],
+          ["Topics", categories.filter((c) => c.kind === "topic")],
+        ].map(([title, list]) => (
+          <nav key={title as string} aria-label={title as string}>
+            <p className="label text-lime-text">{title as string}</p>
+            <ul className="mt-4 space-y-2.5 text-small">
+              {(list as typeof categories).map((c) => (
+                <li key={c.slug}><Link className="text-white/65 hover:text-orange" href={`/category/${c.slug}/`}>{c.label}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        ))}
         <nav aria-label="About">
-          <p className="text-pill font-semibold uppercase">About</p>
-          <ul className="mt-3 space-y-2">
-            <li><Link className="hover:underline" href="/how-we-test/">How we test</Link></li>
-            <li><a className="hover:underline" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
-            <li><a className="hover:underline" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
+          <p className="label text-lime-text">About</p>
+          <ul className="mt-4 space-y-2.5 text-small">
+            <li><Link className="text-white/65 hover:text-orange" href="/how-we-test/">How we test</Link></li>
+            <li><a className="text-white/65 hover:text-orange" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
+            <li><a className="text-white/65 hover:text-orange" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
+            <li><a className="text-white/65 hover:text-orange" href={site.social.instagram} rel="me noopener" target="_blank">Instagram ↗</a></li>
           </ul>
         </nav>
       </div>
-      <div className="site-frame border-t border-black/10 py-6 text-small text-grey">
-        © {year} {site.owner}. {site.nameInline} is a {site.owner.replace(" LLC", "")} publication.
+      <div className="site-frame">
+        <div className="flex flex-wrap justify-between gap-4 border-t border-white/30 py-6 text-small text-white/65">
+          <span>© {year} {site.owner}</span>
+          <span>{site.nameInline} is a StackNothing publication.</span>
+        </div>
       </div>
     </footer>
   );
