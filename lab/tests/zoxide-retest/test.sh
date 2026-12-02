@@ -34,7 +34,8 @@ try "Import from z with the guide's --from syntax" -- zoxide import --from=z /tm
 
 if ! quiet bash -c 'zoxide query --list | grep -q /tmp/from-z'; then
   try "Show the z import options" -- zoxide import z --help
-  fix "Import from z with the new subcommand syntax" -- zoxide import --merge z /tmp/z-data
+  # 0.10.0 has no path argument: it reads z's data file from its default location, ~/.z.
+  fix "Import from z with the new syntax (data file at ~/.z)" -- bash -c 'cp /tmp/z-data ~/.z && zoxide import --merge z'
   note "The guide's 'zoxide import --from=z' syntax fails on zoxide $(zoxide --version | cut -d" " -f2)."
 fi
 
