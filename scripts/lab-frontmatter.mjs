@@ -17,5 +17,5 @@ const overall = rows.reduce((w, r) => (rank[r.verdict] > rank[w] ? r.verdict : w
 console.log(`date: ${summary.date.slice(0, 10)}`);
 console.log(`verdict: ${overall}`);
 console.log("testedOn:");
-for (const r of rows) console.log(`  - { distro: ${names[r.distro] ?? r.distro}, version: "${r.version}", verdict: ${r.verdict} }`);
+for (const r of rows) console.log(`  - { distro: ${names[r.distro] ?? r.distro}, version: "${r.distro === "arch" ? "rolling" : r.version}", verdict: ${r.verdict} }`);
 console.log(`ciUrl: ${summary.run}`);

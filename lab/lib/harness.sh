@@ -26,7 +26,8 @@ FN_STEP=0
 # shellcheck disable=SC1091
 . /etc/os-release
 export FN_DISTRO="${ID}"
-export FN_VERSION="${VERSION_ID:-rolling}"
+# Arch is rolling; its VERSION_ID is the image build number, which reads like a version.
+if [ "$ID" = arch ]; then export FN_VERSION="rolling"; else export FN_VERSION="${VERSION_ID:-rolling}"; fi
 export FN_PRETTY="${PRETTY_NAME:-$ID}"
 export DEBIAN_FRONTEND=noninteractive
 
