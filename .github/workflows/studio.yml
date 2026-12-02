@@ -1,6 +1,6 @@
 name: Deploy Sanity Studio
 
-# Publishes the editor at https://fossnoobs.sanity.studio and its schema.
+# Publishes the editor at https://fossnoobs-studio.sanity.studio and its schema.
 # Needs the repository secret SANITY_AUTH_TOKEN (a Sanity API token with the "Deploy Studio" role).
 on:
   push:
