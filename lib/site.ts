@@ -5,7 +5,7 @@ export const site = {
   description:
     "Linux news, retests and shootouts where every command was run in a clean environment and the logs are public.",
   url: "https://fossnoobs.com",
-  reviewer: "Nazrul Islam",
+  reviewer: "the StackNothing team",
   owner: "StackNothing",
   ownerUrl: "https://stacknothing.com",
   country: "India",

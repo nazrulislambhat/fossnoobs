@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { VerdictTag } from "@/components/Pill";
-import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "How we test",
@@ -12,7 +11,7 @@ const steps = [
   { n: "01", title: "Clean containers", body: "Each test script runs in fresh Fedora, Ubuntu, Debian and Arch containers on GitHub Actions. Nothing is carried over between runs." },
   { n: "02", title: "Public logs", body: "Every command, its output and its exit code are saved. Each post links to the raw logs so you can check our work." },
   { n: "03", title: "Errors stay in", body: "When a step fails, the post shows the error and the fix that worked. That is usually the most useful part." },
-  { n: "04", title: "Human review", body: `${site.reviewer} reviews every post before it goes live and adds a short reviewer's note.` },
+  { n: "04", title: "Human review", body: "The StackNothing team reviews every post before it goes live and adds a short reviewer's note." },
 ];
 
 export default function HowWeTest() {
