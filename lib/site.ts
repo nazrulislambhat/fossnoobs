@@ -7,7 +7,7 @@ export const site = {
   url: "https://fossnoobs.com",
   reviewer: "Nazrul Islam",
   owner: "StackNothing",
-  operator: "Nazrul Islam",
+  ownerUrl: "https://stacknothing.com",
   country: "India",
   email: "hello@fossnoobs.com",
   social: {
