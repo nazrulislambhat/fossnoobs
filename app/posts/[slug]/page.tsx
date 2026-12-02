@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import remarkGfm from "remark-gfm";
 import { CategoryPill, Pill, VerdictPill } from "@/components/Pill";
 import { PostCard } from "@/components/PostCard";
 import { Thumb } from "@/components/Thumb";
@@ -96,7 +97,7 @@ export default async function PostPage({ params }: Params) {
       )}
 
       <div className="prose-fn mx-auto mt-12">
-        <MDXRemote source={post.body} components={mdxComponents} />
+        <MDXRemote source={post.body} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
       </div>
 
       {post.reviewerNote && (
