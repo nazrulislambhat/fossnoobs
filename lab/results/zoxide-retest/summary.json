@@ -1,22 +1,22 @@
 {
   "test": "zoxide-retest",
-  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46831648351",
-  "date": "2026-12-02T07:19:57Z",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833354191",
+  "date": "2026-12-02T07:31:56Z",
   "distros": [
     {
       "distro": "arch",
-      "version": "20261129.0.632636",
+      "version": "rolling",
       "pretty": "Arch Linux",
-      "verdict": "works",
-      "steps": 8,
-      "failed": 0
+      "verdict": "broken",
+      "steps": 12,
+      "failed": 2
     },
     {
       "distro": "debian",
       "version": "13",
       "pretty": "Debian GNU/Linux 13 (trixie)",
       "verdict": "works",
-      "steps": 8,
+      "steps": 12,
       "failed": 0
     },
     {
@@ -24,7 +24,7 @@
       "version": "45",
       "pretty": "Fedora Linux 45 (Container Image)",
       "verdict": "works",
-      "steps": 8,
+      "steps": 12,
       "failed": 0
     },
     {
@@ -32,7 +32,7 @@
       "version": "26.04",
       "pretty": "Ubuntu 26.04.1 LTS",
       "verdict": "works",
-      "steps": 8,
+      "steps": 12,
       "failed": 0
     }
   ]

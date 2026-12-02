@@ -4,7 +4,7 @@ $ pkg_refresh
 :: Synchronizing package databases...
  core downloading...
  extra downloading...
-→ exit 0 in 295ms
+→ exit 0 in 836ms
 
 ### [02] Install zoxide from the distro repos (try)
 $ pkg_install zoxide
@@ -31,12 +31,12 @@ Optional dependencies for zoxide
     fzf: for interactive selection
 :: Running post-transaction hooks...
 (1/1) Arming ConditionNeedsUpdate...
-→ exit 0 in 362ms
+→ exit 0 in 522ms
 
 ### [03] Check the installed version (step)
 $ zoxide --version
 zoxide 0.10.0
-→ exit 0 in 3ms
+→ exit 0 in 4ms
 
 ### [04] Add the bash hook (step)
 $ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc
@@ -46,22 +46,78 @@ $ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc
 ### [05] Create two directories to visit (step)
 $ mkdir -p /tmp/projects/fossnoobs /tmp/notes
 
-→ exit 0 in 4ms
+→ exit 0 in 5ms
 
 ### [06] Teach zoxide the directories (step)
 $ bash -c zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes
 
-→ exit 0 in 7ms
+→ exit 0 in 9ms
 
 ### [07] Jump with z (interactive shell) (step)
 $ bash -ic cd / && z fossnoobs && pwd
-bash: cannot set terminal process group (34): Inappropriate ioctl for device
+bash: cannot set terminal process group (36): Inappropriate ioctl for device
 bash: no job control in this shell
 /tmp/projects/fossnoobs
-→ exit 0 in 9ms
+→ exit 0 in 13ms
 
 ### [08] Query the database (step)
 $ zoxide query --list
 /tmp/notes
 /tmp/projects/fossnoobs
 → exit 0 in 4ms
+
+### [09] Create a sample z history file (step)
+$ bash -c mkdir -p /tmp/from-z && printf "/tmp/from-z|42|1764633600\n" > /tmp/z-data
+
+→ exit 0 in 8ms
+
+### [10] Show import help (try)
+$ zoxide import --help
+zoxide-import 0.10.0
+Ajeet D'Souza <98ajeet@gmail.com>
+https://github.com/ajeetdsouza/zoxide
+
+Import entries from another application
+
+Usage:
+  zoxide import [OPTIONS] <COMMAND>
+
+Commands:
+  atuin     Import from atuin
+  autojump  Import from autojump
+  fasd      Import from fasd
+  z         Import from z
+  z.lua     Import from z.lua
+  zsh-z     Import from zsh-z
+
+Options:
+      --merge    Merge into existing database
+  -h, --help     Print help
+  -V, --version  Print version
+
+Environment variables:
+  _ZO_DATA_DIR          Path for zoxide data files
+  _ZO_ECHO              Print the matched directory before navigating to it when set to 1
+  _ZO_EXCLUDE_DIRS      List of directory globs to be excluded
+  _ZO_FZF_OPTS          Custom flags to pass to fzf
+  _ZO_MAXAGE            Maximum total age after which entries start getting deleted
+  _ZO_RESOLVE_SYMLINKS  Resolve symlinks when storing paths
+→ exit 0 in 4ms
+
+### [11] Import from z with the guide's --from syntax (try)
+$ zoxide import --from=z /tmp/z-data --merge
+error: unexpected argument '--from' found
+
+Usage: zoxide import [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+→ exit 2 in 4ms
+
+### [12] Import from z with the new subcommand syntax (fix)
+$ zoxide import z /tmp/z-data --merge
+error: unexpected argument '/tmp/z-data' found
+
+Usage: zoxide import z [OPTIONS]
+
+For more information, try '--help'.
+→ exit 2 in 4ms
