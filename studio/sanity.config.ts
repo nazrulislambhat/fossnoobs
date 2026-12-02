@@ -9,7 +9,7 @@ import { structure } from "./structure";
 export default defineConfig({
   name: "fossnoobs",
   title: "FossNoobs",
-  projectId: process.env.SANITY_STUDIO_PROJECT_ID!,
+  projectId: process.env.SANITY_STUDIO_PROJECT_ID || "4ax1ewfz",
   dataset: process.env.SANITY_STUDIO_DATASET || "production",
   plugins: [structureTool({ structure }), codeInput(), table(), visionTool()],
   schema: { types: schemaTypes },

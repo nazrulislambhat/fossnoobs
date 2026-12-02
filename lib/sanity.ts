@@ -4,13 +4,13 @@ import { createImageUrlBuilder } from "@sanity/image-url";
 
 /**
  * Content source.
- * - SANITY_PROJECT_ID set: posts and pages come from Sanity (published documents only).
+ * - Default: posts and pages come from the FossNoobs Sanity project (published documents only).
  * - SANITY_FIXTURE=<file.json>: read the same shape from a local export (for offline builds).
- * - Neither: fall back to the MDX files in content/.
+ * - CONTENT_SOURCE=files: use the MDX files in content/ instead.
  */
-const projectId = process.env.SANITY_PROJECT_ID;
+const projectId = process.env.CONTENT_SOURCE === "files" ? undefined : process.env.SANITY_PROJECT_ID || "4ax1ewfz";
 const dataset = process.env.SANITY_DATASET || "production";
-const fixture = process.env.SANITY_FIXTURE;
+const fixture = process.env.CONTENT_SOURCE === "files" ? undefined : process.env.SANITY_FIXTURE;
 
 export const sanityEnabled = Boolean(projectId || fixture);
 

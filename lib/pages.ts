@@ -31,10 +31,14 @@ let all: Promise<SitePage[]> | null = null;
 
 export function getPages(): Promise<SitePage[]> {
   all ??= (async () => {
-    if (!sanityEnabled) return filePages();
+    const files = filePages();
+    if (!sanityEnabled) return files;
+    // A page published in Sanity replaces the file of the same slug; the rest still come from content/pages.
     type Doc = Omit<SitePage, "body"> & { body?: Extract<Body, { kind: "pt" }>["blocks"] };
     const docs = await fetchSanity<Doc[]>("pages", PAGES_QUERY);
-    return docs.map((d) => ({ ...d, description: d.description ?? "", eyebrow: d.eyebrow ?? "", body: { kind: "pt" as const, blocks: d.body ?? [] } }));
+    const fromSanity = docs.map((d) => ({ ...d, description: d.description ?? "", eyebrow: d.eyebrow ?? "", body: { kind: "pt" as const, blocks: d.body ?? [] } }));
+    const slugs = new Set(fromSanity.map((p) => p.slug));
+    return [...fromSanity, ...files.filter((p) => !slugs.has(p.slug))];
   })();
   return all;
 }
