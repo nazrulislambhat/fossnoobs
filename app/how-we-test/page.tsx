@@ -11,7 +11,7 @@ const steps = [
   { n: "01", title: "Clean systems", body: "Before a guide is published, its commands run in fresh Fedora, Ubuntu, Debian and Arch containers. Nothing is carried over between runs." },
   { n: "02", title: "Public logs", body: "Every command, its output and its exit code are saved, and the guide links to them so you can check our work." },
   { n: "03", title: "Errors stay in", body: "If a step fails on a distro, the guide shows the error and the fix that worked, so you're not left stuck." },
-  { n: "04", title: "Human review", body: "The StackNothing team reviews every post before it goes live, tested or not." },
+  { n: "04", title: "Human review", body: "The FossNoobs team reviews every post before it goes live, tested or not." },
 ];
 
 export default function HowWeTest() {

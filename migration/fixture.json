@@ -17,33 +17,33 @@
       "body": [
         {
           "_type": "block",
-          "_key": "0fb913fce466",
+          "_key": "628d4fde8225",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "347a577cc976",
+              "_key": "3142113c7e1a",
               "href": "https://system76.com/pop"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "04d51c8f76b5",
+              "_key": "5c36c07cd822",
               "text": "System76 released ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "12716f6258e3",
+              "_key": "724a6edee0bc",
               "text": "Pop!_OS 26.04 LTS",
               "marks": [
-                "347a577cc976"
+                "3142113c7e1a"
               ]
             },
             {
               "_type": "span",
-              "_key": "b0e7dd2ef746",
+              "_key": "af35a0bd97f1",
               "text": " on 24 November 2026. It's the first long-term support version of Pop!_OS built on Ubuntu 26.04 LTS, and it ships System76's own COSMIC desktop, now at Epoch 1.12.",
               "marks": []
             }
@@ -51,13 +51,13 @@
         },
         {
           "_type": "block",
-          "_key": "932277608ec9",
+          "_key": "27bb49eb6e62",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "c474742a392f",
+              "_key": "f8f444e4ed10",
               "text": "If you're installing Pop!_OS for the first time, the main question is which of the four downloads to choose. That's covered first, then what's new.",
               "marks": []
             }
@@ -65,13 +65,13 @@
         },
         {
           "_type": "block",
-          "_key": "77e8dec1d45f",
+          "_key": "fab9e49e4b96",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "5a652d7f8814",
+              "_key": "21e4903a8b04",
               "text": "Which download do you need?",
               "marks": []
             }
@@ -79,13 +79,13 @@
         },
         {
           "_type": "block",
-          "_key": "8641b66d6813",
+          "_key": "2719bb586ce5",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "21cc7ea19234",
+              "_key": "8f6fcf6c917a",
               "text": "There isn't one Pop!_OS 26.04 file but four, and each matches a kind of computer:",
               "marks": []
             }
@@ -93,20 +93,20 @@
         },
         {
           "_type": "figure",
-          "_key": "a5f7002d192d",
+          "_key": "3bd5c067653c",
           "src": "/images/pop-os-26-04-lts-released/downloads.png",
           "alt": "A chart with four rows. Intel or AMD graphics, or an Nvidia card from the GTX 10 series or older: Intel/AMD download. Nvidia GTX 16 series or newer: Nvidia download, with the driver already installed. An ARM computer: ARM download. A System76 Thelio Astra: ARM with Nvidia download.",
           "caption": "Pick the row that matches your computer. Not sure? Start with Intel/AMD."
         },
         {
           "_type": "block",
-          "_key": "b8e87e5f791e",
+          "_key": "b1eb6070cdbb",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e1a1430cb110",
+              "_key": "465d5f16cdcf",
               "text": "Intel/AMD.",
               "marks": [
                 "strong"
@@ -114,7 +114,7 @@
             },
             {
               "_type": "span",
-              "_key": "421f7f2812ec",
+              "_key": "99ee8f94fbf3",
               "text": " For most laptops and desktops that use Intel or AMD graphics. Use this one too if you have an older Nvidia card from the GTX 10 series or earlier.",
               "marks": []
             }
@@ -124,13 +124,13 @@
         },
         {
           "_type": "block",
-          "_key": "84391cafeff4",
+          "_key": "d33d97161a6f",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "51a38adc80d2",
+              "_key": "8aa33ac99a1b",
               "text": "Nvidia.",
               "marks": [
                 "strong"
@@ -138,7 +138,7 @@
             },
             {
               "_type": "span",
-              "_key": "727b429253e3",
+              "_key": "64896052b102",
               "text": " For Nvidia GTX 16 series cards and newer. The proprietary Nvidia driver comes already installed, so games and graphics work from the first boot.",
               "marks": []
             }
@@ -148,13 +148,13 @@
         },
         {
           "_type": "block",
-          "_key": "fc750c966a99",
+          "_key": "791082052258",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "367dbe8ab230",
+              "_key": "b8b67df6d960",
               "text": "ARM.",
               "marks": [
                 "strong"
@@ -162,7 +162,7 @@
             },
             {
               "_type": "span",
-              "_key": "fd23108164b1",
+              "_key": "80e3f99fd92f",
               "text": " For computers with ARM processors rather than Intel or AMD.",
               "marks": []
             }
@@ -172,13 +172,13 @@
         },
         {
           "_type": "block",
-          "_key": "56bb8ecb1362",
+          "_key": "59334eabe4dd",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "7d0aac4c1835",
+              "_key": "2ae64dc1da38",
               "text": "ARM with Nvidia.",
               "marks": [
                 "strong"
@@ -186,7 +186,7 @@
             },
             {
               "_type": "span",
-              "_key": "5c0a4d18c7c1",
+              "_key": "0832cb0cb539",
               "text": " For System76's Thelio Astra, an ARM workstation with Nvidia graphics.",
               "marks": []
             }
@@ -196,13 +196,13 @@
         },
         {
           "_type": "block",
-          "_key": "ccb180ceb34c",
+          "_key": "5846e94e90a4",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "6e7a9288ba5b",
+              "_key": "5afb33abef0e",
               "text": "How to check your graphics card:",
               "marks": [
                 "strong"
@@ -210,7 +210,7 @@
             },
             {
               "_type": "span",
-              "_key": "29336aea568d",
+              "_key": "7037c7c80102",
               "text": " on Windows, open Task Manager, go to the Performance tab and look at \"GPU\". If it says Intel or AMD, or you're not sure, take the Intel/AMD download.",
               "marks": []
             }
@@ -218,19 +218,19 @@
         },
         {
           "_type": "block",
-          "_key": "5a386efbaf93",
+          "_key": "ca67ead61636",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "d13dc3b3e4e5",
+              "_key": "769e3985dadb",
               "text": "System76 recommends at least ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "3f342469c47d",
+              "_key": "d42d500c26b0",
               "text": "4 GB of memory and 16 GB of disk space",
               "marks": [
                 "strong"
@@ -238,7 +238,7 @@
             },
             {
               "_type": "span",
-              "_key": "27146a51627c",
+              "_key": "25c36f67cf79",
               "text": ". You'll also need to turn off Secure Boot in your computer's firmware settings before installing.",
               "marks": []
             }
@@ -246,13 +246,13 @@
         },
         {
           "_type": "block",
-          "_key": "ae1bd405dee8",
+          "_key": "590b56ed00bd",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "98e031a67fd0",
+              "_key": "4115fedf98e5",
               "text": "What's new in 26.04",
               "marks": []
             }
@@ -260,13 +260,13 @@
         },
         {
           "_type": "block",
-          "_key": "e44a1040f0cc",
+          "_key": "59c2e83250e4",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "5d68ba4a9c95",
+              "_key": "8acff8b0ebe8",
               "text": "Much of what's new arrived on Pop!_OS 24.04 through updates over the past year, because COSMIC updates on its own schedule. If you install 26.04 fresh, you get all of it:",
               "marks": []
             }
@@ -274,13 +274,13 @@
         },
         {
           "_type": "block",
-          "_key": "dbd3e9bea6fa",
+          "_key": "120eb1cca261",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "1c8b814b0a9d",
+              "_key": "ff2f1441d12c",
               "text": "Constellations.",
               "marks": [
                 "strong"
@@ -288,7 +288,7 @@
             },
             {
               "_type": "span",
-              "_key": "84ba278c8067",
+              "_key": "9c5c828c7e0b",
               "text": " One-click theme packs that change the wallpaper, accent colours, icons, fonts and layout together. You can tweak one, save it and share it. The Frosted Glass effect works with any of them.",
               "marks": []
             }
@@ -298,13 +298,13 @@
         },
         {
           "_type": "block",
-          "_key": "cc088a198dcb",
+          "_key": "df5c78735a11",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e8ec67d0947c",
+              "_key": "4132cbed31c1",
               "text": "Drawing tablets.",
               "marks": [
                 "strong"
@@ -312,7 +312,7 @@
             },
             {
               "_type": "span",
-              "_key": "30e87827d576",
+              "_key": "19eddf0a06bc",
               "text": " Wacom-style tablets now work properly, with tilt and pressure settings, which matters for photo editing, illustration and CAD.",
               "marks": []
             }
@@ -322,13 +322,13 @@
         },
         {
           "_type": "block",
-          "_key": "879d8bb2a4d5",
+          "_key": "0a32961d4451",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "1eafad5ab2a1",
+              "_key": "0c4b21ab7eef",
               "text": "On-screen keyboard.",
               "marks": [
                 "strong"
@@ -336,7 +336,7 @@
             },
             {
               "_type": "span",
-              "_key": "089ea67e3317",
+              "_key": "3b295d28882a",
               "text": " It works with touch and with a gamepad, so Pop!_OS is usable on a TV.",
               "marks": []
             }
@@ -346,13 +346,13 @@
         },
         {
           "_type": "block",
-          "_key": "5adc6431d1ef",
+          "_key": "4269f27494e2",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "637039f8860e",
+              "_key": "62ebc3bf42a9",
               "text": "Automatic updates.",
               "marks": [
                 "strong"
@@ -360,7 +360,7 @@
             },
             {
               "_type": "span",
-              "_key": "723aa6ca672d",
+              "_key": "9c1e548acd42",
               "text": " Optional, and you can choose the day and time they install.",
               "marks": []
             }
@@ -370,13 +370,13 @@
         },
         {
           "_type": "block",
-          "_key": "9931892cbfcf",
+          "_key": "3a823a9fd014",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "4f1426daa846",
+              "_key": "561c0cdf7bf0",
               "text": "New apps.",
               "marks": [
                 "strong"
@@ -384,7 +384,7 @@
             },
             {
               "_type": "span",
-              "_key": "78545e8b3443",
+              "_key": "edee73a1d38d",
               "text": " A redesigned COSMIC Store, plus COSMIC's own image viewer and system monitor.",
               "marks": []
             }
@@ -394,13 +394,13 @@
         },
         {
           "_type": "block",
-          "_key": "4bf5cbed0c1a",
+          "_key": "ef43fcb3a12f",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "2093c9f9c1ed",
+              "_key": "bfa171eaed8d",
               "text": "Remote desktop",
               "marks": [
                 "strong"
@@ -408,7 +408,7 @@
             },
             {
               "_type": "span",
-              "_key": "2050d544c67b",
+              "_key": "f88729b0ec81",
               "text": ", built in.",
               "marks": []
             }
@@ -418,13 +418,13 @@
         },
         {
           "_type": "block",
-          "_key": "388ecf3bf9ee",
+          "_key": "3ea150e3607e",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "4cfa43a4e045",
+              "_key": "5ece5b862724",
               "text": "Accessibility.",
               "marks": [
                 "strong"
@@ -432,7 +432,7 @@
             },
             {
               "_type": "span",
-              "_key": "79b3c3fdf0a2",
+              "_key": "f920bc2408b0",
               "text": " Shake the mouse to find the pointer, larger pointers and better screen magnification.",
               "marks": []
             }
@@ -442,13 +442,13 @@
         },
         {
           "_type": "block",
-          "_key": "e58594673a6c",
+          "_key": "8ee50f9c3d15",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "90a1df40492c",
+              "_key": "8f8c0f3bfbce",
               "text": "Gaming and hybrid laptops.",
               "marks": [
                 "strong"
@@ -456,7 +456,7 @@
             },
             {
               "_type": "span",
-              "_key": "f646d8fbe7c8",
+              "_key": "f8f2f544245d",
               "text": " Better fullscreen handling and smarter automatic selection between a laptop's built-in graphics and its Nvidia card.",
               "marks": []
             }
@@ -466,13 +466,13 @@
         },
         {
           "_type": "block",
-          "_key": "f2ea09ed9b54",
+          "_key": "0088a1fb64ff",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "06ea6954f7d1",
+              "_key": "2ab7dc2648b3",
               "text": "Under the hood, it runs Linux 7.2 and Mesa 26.2.",
               "marks": []
             }
@@ -480,13 +480,13 @@
         },
         {
           "_type": "block",
-          "_key": "bf9810bcca23",
+          "_key": "973268438470",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "8e9b1cebee3f",
+              "_key": "d36002e27826",
               "text": "Already on Pop!_OS 24.04?",
               "marks": []
             }
@@ -494,13 +494,13 @@
         },
         {
           "_type": "block",
-          "_key": "ee08cedf992b",
+          "_key": "752f4f6c6d0c",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "bb57af87c52d",
+              "_key": "b469cc888ccc",
               "text": "You don't need to do anything yet. Upgrades from 24.04 to 26.04 aren't switched on; System76 says they'll arrive in December. Until then, the only way to get 26.04 is a fresh install. System76 also recommends a fresh install if you want the full 26.04 setup.",
               "marks": []
             }
@@ -508,13 +508,13 @@
         },
         {
           "_type": "block",
-          "_key": "a93a1663c5d4",
+          "_key": "bfbf9a0728da",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "a60a2ceed447",
+              "_key": "bb9c5def64bf",
               "text": "24.04 is still supported, so there's no rush. When the upgrade does appear, back up your files first and check that any extra software sources you've added have 26.04 versions.",
               "marks": []
             }
@@ -522,13 +522,13 @@
         },
         {
           "_type": "block",
-          "_key": "8397ba5d2370",
+          "_key": "0f3235df2c1b",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "6af30a1e3698",
+              "_key": "3f89cbd4d3e2",
               "text": "Should you install it?",
               "marks": []
             }
@@ -536,33 +536,33 @@
         },
         {
           "_type": "block",
-          "_key": "e0344e805ef7",
+          "_key": "7302a3a259cf",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "98248840e8fd",
+              "_key": "de5d15905205",
               "href": "/category/start-here/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "7e2c1b4a6e35",
+              "_key": "2d5a75f58666",
               "text": "If you game, have an Nvidia laptop, or simply like how COSMIC looks, yes: 26.04 is the version to start on, and it's a long-term release with years of updates ahead. COSMIC is still a young desktop, so expect the odd rough edge. If you're brand new to Linux and not sure which distro to pick, our ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "d5c3b030af70",
+              "_key": "bfb3337c3321",
               "text": "first-distro guide",
               "marks": [
-                "98248840e8fd"
+                "de5d15905205"
               ]
             },
             {
               "_type": "span",
-              "_key": "d4ed1c41ebf4",
+              "_key": "6b0fff0e0049",
               "text": " has the short answer.",
               "marks": []
             }
@@ -590,33 +590,33 @@
       "body": [
         {
           "_type": "block",
-          "_key": "bf84e07dc70a",
+          "_key": "41f15f1398de",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "a6402dfed0fa",
+              "_key": "f9fe9fbd8d6d",
               "href": "https://github.com/ajeetdsouza/zoxide"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "c841917870d8",
+              "_key": "b103c53dcaba",
               "text": "zoxide",
               "marks": [
-                "a6402dfed0fa"
+                "f9fe9fbd8d6d"
               ]
             },
             {
               "_type": "span",
-              "_key": "19449945997c",
+              "_key": "8836f8b7303a",
               "text": " is the \"smarter ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "5514d8d7414c",
+              "_key": "b94b157ce58d",
               "text": "cd",
               "marks": [
                 "code"
@@ -624,13 +624,13 @@
             },
             {
               "_type": "span",
-              "_key": "1fc3d364e4db",
+              "_key": "ca5e22f6aafe",
               "text": "\": it remembers the directories you visit and lets you jump back with ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "5bd2a1bd7193",
+              "_key": "9823d665b7d4",
               "text": "z",
               "marks": [
                 "code"
@@ -638,13 +638,13 @@
             },
             {
               "_type": "span",
-              "_key": "65580ca77587",
+              "_key": "a1e907bfef0c",
               "text": " and a fragment of the name. Its setup has three steps that every guide repeats: install it from your distro's repos, add one line to your shell config, and optionally import your history from an older tool like ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "027dca107292",
+              "_key": "e0b5bc78fc3c",
               "text": "z",
               "marks": [
                 "code"
@@ -652,7 +652,7 @@
             },
             {
               "_type": "span",
-              "_key": "aa184ca8e9ab",
+              "_key": "b63065241b4a",
               "text": " or autojump.",
               "marks": []
             }
@@ -660,13 +660,13 @@
         },
         {
           "_type": "block",
-          "_key": "e4a0c77ffd8a",
+          "_key": "aac68cac9d3d",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "dbdff0e797f3",
+              "_key": "bd38ada76be9",
               "text": "We ran those steps in clean containers of Fedora 45, Ubuntu 26.04, Debian 13 and Arch on 2 December 2026. The first two steps work everywhere. The import step fails on Arch, because Arch ships a newer zoxide that changed the command.",
               "marks": []
             }
@@ -674,13 +674,13 @@
         },
         {
           "_type": "block",
-          "_key": "57261bbcfcb5",
+          "_key": "2c9ce20faeb1",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "4f22a0d3ec69",
+              "_key": "c6bff133b5fe",
               "text": "Four distros, four zoxide versions",
               "marks": []
             }
@@ -688,13 +688,13 @@
         },
         {
           "_type": "block",
-          "_key": "62c03e9bcfa3",
+          "_key": "3f3b2b58631e",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "308432ee7533",
+              "_key": "9c2ebfe2e6a9",
               "text": "Every distro installed zoxide from its default repos with no extra repositories, but no two installed the same version:",
               "marks": []
             }
@@ -702,11 +702,11 @@
         },
         {
           "_type": "table",
-          "_key": "2cd56b12054e",
+          "_key": "88433679d4fa",
           "rows": [
             {
               "_type": "tableRow",
-              "_key": "69c2f96bb684",
+              "_key": "32a1273c91c0",
               "cells": [
                 "Distro",
                 "Package manager",
@@ -715,7 +715,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "ca409752b814",
+              "_key": "f2f108cbc41b",
               "cells": [
                 "Arch (rolling)",
                 "`pacman -S zoxide`",
@@ -724,7 +724,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "1b9fb696521a",
+              "_key": "a154bcb69ec2",
               "cells": [
                 "Fedora 45",
                 "`dnf install zoxide`",
@@ -733,7 +733,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "a6b7467dcac1",
+              "_key": "63f60211b349",
               "cells": [
                 "Ubuntu 26.04",
                 "`apt install zoxide`",
@@ -742,7 +742,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "bababc2eec4c",
+              "_key": "8d8abedbf3b8",
               "cells": [
                 "Debian 13",
                 "`apt install zoxide`",
@@ -753,26 +753,26 @@
         },
         {
           "_type": "figure",
-          "_key": "226b1b8eb7ee",
+          "_key": "b8aaf2bad8b9",
           "src": "/images/zoxide-retest/versions.png",
           "alt": "Four terminals running zoxide --version: Arch prints zoxide 0.10.0, Fedora 45 prints 0.9.9, Ubuntu 26.04 prints 0.9.8, Debian 13 prints 0.9.7.",
           "caption": "zoxide --version on each distro, from the test run"
         },
         {
           "_type": "block",
-          "_key": "78e620f27de9",
+          "_key": "0c38216c0182",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "235f2626480c",
+              "_key": "b5d625bc6ec5",
               "text": "That spread matters more than usual, because 0.10.0 changed how ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "245fb5724238",
+              "_key": "a292b6929b49",
               "text": "zoxide import",
               "marks": [
                 "code"
@@ -780,7 +780,7 @@
             },
             {
               "_type": "span",
-              "_key": "61d63a6ecf88",
+              "_key": "c88814a8e3ae",
               "text": " works.",
               "marks": []
             }
@@ -788,13 +788,13 @@
         },
         {
           "_type": "block",
-          "_key": "480e1c574a46",
+          "_key": "ddc4c8ea355c",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "2124daa34921",
+              "_key": "952c6261ee24",
               "text": "Step 1 and 2: install and hook into bash",
               "marks": []
             }
@@ -802,13 +802,13 @@
         },
         {
           "_type": "block",
-          "_key": "c64a8f9d1624",
+          "_key": "874b63a7f673",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "12c8d3b32d82",
+              "_key": "5523ace3626b",
               "text": "The install and the shell hook worked as written on all four:",
               "marks": []
             }
@@ -816,25 +816,25 @@
         },
         {
           "_type": "terminal",
-          "_key": "a51d9457545d",
+          "_key": "c737d91ddb0c",
           "language": "bash",
           "code": "$ sudo apt install zoxide          # or dnf / pacman\n$ zoxide --version\nzoxide 0.9.7\n$ echo 'eval \"$(zoxide init bash)\"' >> ~/.bashrc"
         },
         {
           "_type": "block",
-          "_key": "a14bb1326166",
+          "_key": "7c9a0db9a464",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "51b12d9e5a03",
+              "_key": "efdf53ff45b0",
               "text": "We then visited two directories and jumped back to one from ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "a9139aa4c7f5",
+              "_key": "cfe38ec9bdd1",
               "text": "/",
               "marks": [
                 "code"
@@ -842,7 +842,7 @@
             },
             {
               "_type": "span",
-              "_key": "c05ff3ade2cb",
+              "_key": "352be4d3b1fb",
               "text": " in a fresh interactive shell:",
               "marks": []
             }
@@ -850,19 +850,19 @@
         },
         {
           "_type": "terminal",
-          "_key": "2ae4a80a96a6",
+          "_key": "adfa66812b6e",
           "language": "bash",
           "code": "$ zoxide add /tmp/projects/fossnoobs\n$ zoxide add /tmp/notes\n$ cd / && z fossnoobs && pwd\n/tmp/projects/fossnoobs"
         },
         {
           "_type": "block",
-          "_key": "6f69c30efee6",
+          "_key": "3aaab9d4fdc0",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "b089dc341fea",
+              "_key": "f484675a285c",
               "text": "Same result on every distro. If you only need the basics, any guide you find will get you there.",
               "marks": []
             }
@@ -870,13 +870,13 @@
         },
         {
           "_type": "block",
-          "_key": "f4af7e74d47d",
+          "_key": "eac2356fbf9f",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "49e34396adea",
+              "_key": "92aff59f99b5",
               "text": "Step 3: importing your old history",
               "marks": []
             }
@@ -884,19 +884,19 @@
         },
         {
           "_type": "block",
-          "_key": "fe15338974ac",
+          "_key": "762f05917e67",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "6826473213b3",
+              "_key": "de09cf009ffe",
               "text": "This is where guides go stale. Most still show the import with a ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "299f9107d6e2",
+              "_key": "81a4df3143b1",
               "text": "--from",
               "marks": [
                 "code"
@@ -904,7 +904,7 @@
             },
             {
               "_type": "span",
-              "_key": "6da5929614e3",
+              "_key": "b6ba00b1a21c",
               "text": " flag:",
               "marks": []
             }
@@ -912,19 +912,19 @@
         },
         {
           "_type": "terminal",
-          "_key": "0fa2033f8ded",
+          "_key": "e0db38e43f6e",
           "language": "bash",
           "code": "$ zoxide import --from=z ~/.z --merge"
         },
         {
           "_type": "block",
-          "_key": "0c7231255efe",
+          "_key": "107d563b48ff",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "10c29a7ee2ab",
+              "_key": "db1bf05b615b",
               "text": "On Fedora, Ubuntu and Debian (zoxide 0.9.x) that command worked. On Arch it failed:",
               "marks": []
             }
@@ -932,31 +932,31 @@
         },
         {
           "_type": "terminal",
-          "_key": "d297c2965006",
+          "_key": "1f5821627582",
           "language": "bash",
           "code": "$ zoxide import --from=z /tmp/z-data --merge\nerror: unexpected argument '--from' found\n\nUsage: zoxide import [OPTIONS] <COMMAND>\n✕ exit code 2"
         },
         {
           "_type": "block",
-          "_key": "ecabc95441d8",
+          "_key": "f99080935aa0",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "9ab98580cd79",
+              "_key": "e9d3cb21205e",
               "href": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833550727"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "10c57aa3fdc4",
+              "_key": "358155b89fb1",
               "text": "zoxide 0.10.0 replaced the flag with a subcommand per tool (",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "90177f490147",
+              "_key": "0b68023e631b",
               "text": "atuin",
               "marks": [
                 "code"
@@ -964,13 +964,13 @@
             },
             {
               "_type": "span",
-              "_key": "7939fce591e4",
+              "_key": "5cd83812d248",
               "text": ", ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "cbb4d2b2d434",
+              "_key": "ddede88b75c4",
               "text": "autojump",
               "marks": [
                 "code"
@@ -978,13 +978,13 @@
             },
             {
               "_type": "span",
-              "_key": "d928a4b4abfa",
+              "_key": "5ffe21a494e9",
               "text": ", ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "76ea2a344413",
+              "_key": "aa180842fadf",
               "text": "fasd",
               "marks": [
                 "code"
@@ -992,13 +992,13 @@
             },
             {
               "_type": "span",
-              "_key": "0c2fd243c86c",
+              "_key": "bec4ffd90bbb",
               "text": ", ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "9728a6c0dc2c",
+              "_key": "80fc0dc7b3be",
               "text": "z",
               "marks": [
                 "code"
@@ -1006,13 +1006,13 @@
             },
             {
               "_type": "span",
-              "_key": "7de2fbe0c59d",
+              "_key": "e87524981b11",
               "text": ", ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "77c6faeb0e0a",
+              "_key": "e55a9d4047c2",
               "text": "z.lua",
               "marks": [
                 "code"
@@ -1020,13 +1020,13 @@
             },
             {
               "_type": "span",
-              "_key": "afb54c2c392a",
+              "_key": "51d26b43ff0b",
               "text": ", ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "bf6389ea3666",
+              "_key": "e8489837dfb8",
               "text": "zsh-z",
               "marks": [
                 "code"
@@ -1034,21 +1034,21 @@
             },
             {
               "_type": "span",
-              "_key": "1e219a15f277",
+              "_key": "34660555be53",
               "text": "). Swapping in the subcommand is not enough either, because the new form no longer takes a file path (",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "7ce5eaeb653c",
+              "_key": "e424858c7bf8",
               "text": "log of that run",
               "marks": [
-                "9ab98580cd79"
+                "e9d3cb21205e"
               ]
             },
             {
               "_type": "span",
-              "_key": "4afd257a4021",
+              "_key": "a71773e81983",
               "text": "):",
               "marks": []
             }
@@ -1056,29 +1056,29 @@
         },
         {
           "_type": "terminal",
-          "_key": "0dcc44d09543",
+          "_key": "53fbd427c6f4",
           "language": "bash",
           "code": "$ zoxide import --merge z /tmp/z-data\nerror: unexpected argument '/tmp/z-data' found\n\nUsage: zoxide import z [OPTIONS]\n✕ exit code 2"
         },
         {
           "_type": "fix",
-          "_key": "13faf0b6a12f",
+          "_key": "498fb9b38d26",
           "content": [
             {
               "_type": "block",
-              "_key": "7bb97d9d9257",
+              "_key": "10512231f2b1",
               "style": "normal",
               "markDefs": [],
               "children": [
                 {
                   "_type": "span",
-                  "_key": "158b85cf352f",
+                  "_key": "4689c153eed5",
                   "text": "On zoxide 0.10.0, zoxide finds the other tool's data file in its default location by itself. Make sure your z history is at ",
                   "marks": []
                 },
                 {
                   "_type": "span",
-                  "_key": "43c8b1b47c43",
+                  "_key": "710eb87d992c",
                   "text": "~/.z",
                   "marks": [
                     "code"
@@ -1086,13 +1086,13 @@
                 },
                 {
                   "_type": "span",
-                  "_key": "eb924d6ce2a9",
+                  "_key": "7697b38f9ec1",
                   "text": " (z's default), put ",
                   "marks": []
                 },
                 {
                   "_type": "span",
-                  "_key": "1fef4314520e",
+                  "_key": "0066c6b1b01c",
                   "text": "--merge",
                   "marks": [
                     "code"
@@ -1100,7 +1100,7 @@
                 },
                 {
                   "_type": "span",
-                  "_key": "1ab994af7430",
+                  "_key": "52c5badfe599",
                   "text": " before the subcommand, and leave the path off:",
                   "marks": []
                 }
@@ -1108,25 +1108,25 @@
             },
             {
               "_type": "terminal",
-              "_key": "51852694f363",
+              "_key": "218d9b2a9075",
               "language": "bash",
               "code": "$ zoxide import --merge z"
             },
             {
               "_type": "block",
-              "_key": "7522094ade97",
+              "_key": "b5ca94da3252",
               "style": "normal",
               "markDefs": [],
               "children": [
                 {
                   "_type": "span",
-                  "_key": "11c0d78dcf55",
+                  "_key": "63a36cf053f1",
                   "text": "This worked on Arch, and the imported directory showed up in ",
                   "marks": []
                 },
                 {
                   "_type": "span",
-                  "_key": "ef57dc1089ce",
+                  "_key": "420851b4e4ba",
                   "text": "zoxide query --list",
                   "marks": [
                     "code"
@@ -1134,7 +1134,7 @@
                 },
                 {
                   "_type": "span",
-                  "_key": "22cd35613fea",
+                  "_key": "af2c1e2cd476",
                   "text": ":",
                   "marks": []
                 }
@@ -1142,7 +1142,7 @@
             },
             {
               "_type": "figure",
-              "_key": "d6881d6bdd04",
+              "_key": "fa1306b6aa23",
               "src": "/images/zoxide-retest/arch-import.png",
               "alt": "Arch terminal: zoxide import --from=z fails with error: unexpected argument '--from' found, exit 2. Then cp /tmp/z-data ~/.z && zoxide import --merge z exits 0, and zoxide query --list shows /tmp/from-z.",
               "caption": "Arch Linux: the guide's command fails, the new one works"
@@ -1151,19 +1151,19 @@
         },
         {
           "_type": "block",
-          "_key": "41c5e024cca1",
+          "_key": "c14d354eef4c",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e6ac12014505",
+              "_key": "ad7c3c4fb62a",
               "text": "The same pattern applies to the other tools: ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "f0806601b87a",
+              "_key": "0cea040a6cd9",
               "text": "zoxide import --merge autojump",
               "marks": [
                 "code"
@@ -1171,13 +1171,13 @@
             },
             {
               "_type": "span",
-              "_key": "d517b192bfaf",
+              "_key": "5e0991cfe093",
               "text": ", ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "fe22ed5dc1c6",
+              "_key": "bdc38f02a329",
               "text": "zoxide import --merge fasd",
               "marks": [
                 "code"
@@ -1185,7 +1185,7 @@
             },
             {
               "_type": "span",
-              "_key": "53a27d01dd8c",
+              "_key": "5afc6a32271e",
               "text": ", and so on. Version 0.10.0 also added import from atuin.",
               "marks": []
             }
@@ -1193,13 +1193,13 @@
         },
         {
           "_type": "block",
-          "_key": "f3007d1c39c5",
+          "_key": "b62e0f555cf9",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "a3018c0bafaa",
+              "_key": "b50c36d90b16",
               "text": "Which command should you use?",
               "marks": []
             }
@@ -1207,19 +1207,19 @@
         },
         {
           "_type": "block",
-          "_key": "d7dff003d191",
+          "_key": "1045cb9d9a85",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "ba5a4ae2a784",
+              "_key": "a6a503662a29",
               "text": "Check your version first with ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "e8df0b5e0d51",
+              "_key": "169c1c7b77a3",
               "text": "zoxide --version",
               "marks": [
                 "code"
@@ -1227,7 +1227,7 @@
             },
             {
               "_type": "span",
-              "_key": "39b6021ae7cf",
+              "_key": "d3294256513d",
               "text": ":",
               "marks": []
             }
@@ -1235,13 +1235,13 @@
         },
         {
           "_type": "block",
-          "_key": "336133c1e21e",
+          "_key": "4595ca187043",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "b8719bc231f2",
+              "_key": "3d45eddbff12",
               "text": "0.9.x",
               "marks": [
                 "strong"
@@ -1249,13 +1249,13 @@
             },
             {
               "_type": "span",
-              "_key": "2f2db304c8a7",
+              "_key": "ccc410e0948a",
               "text": " (Debian 13, Ubuntu 26.04, Fedora 45 today): ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "c910cf8fe713",
+              "_key": "a19ff34c3f85",
               "text": "zoxide import --from=z ~/.z --merge",
               "marks": [
                 "code"
@@ -1267,13 +1267,13 @@
         },
         {
           "_type": "block",
-          "_key": "125ed81a679b",
+          "_key": "c3a84432f71a",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "1c8171dc3355",
+              "_key": "f1136e9941b9",
               "text": "0.10.0 and later",
               "marks": [
                 "strong"
@@ -1281,13 +1281,13 @@
             },
             {
               "_type": "span",
-              "_key": "a6b285b02f3a",
+              "_key": "9066d8e5af23",
               "text": " (Arch today, other distros as they update): ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "05fa26db3b10",
+              "_key": "6fe64c6983ba",
               "text": "zoxide import --merge z",
               "marks": [
                 "code"
@@ -1299,13 +1299,13 @@
         },
         {
           "_type": "block",
-          "_key": "9f769e878ee4",
+          "_key": "d7a62953ca75",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "c0da8cf28f63",
+              "_key": "19df74686f2f",
               "text": "When your distro moves to 0.10.0, the old command will stop working, so a guide that works on your machine today can break after an upgrade. We will re-run this test as the other distros update.",
               "marks": []
             }
@@ -1313,13 +1313,13 @@
         },
         {
           "_type": "block",
-          "_key": "a3c32afe561f",
+          "_key": "c07ed36e23bb",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e3a4f6a7b9b9",
+              "_key": "0d9ece6ed0ee",
               "text": "Verdict",
               "marks": []
             }
@@ -1327,13 +1327,13 @@
         },
         {
           "_type": "block",
-          "_key": "d0381f1b6f54",
+          "_key": "d0f369fe403b",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "67d8eda92b34",
+              "_key": "a639b2bac4f0",
               "text": "zoxide's install and everyday use are solid on all four distros. The one thing to watch is the history import: on Arch, use the new subcommand syntax shown above.",
               "marks": []
             }
@@ -1381,19 +1381,19 @@
       "body": [
         {
           "_type": "block",
-          "_key": "66cf9752dd83",
+          "_key": "ab108c697473",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "f4bf78131d4d",
+              "_key": "49c8e71555dd",
               "text": "FossNoobs is a Linux blog for everyone, from people installing Linux for the first time to people who have run it for years. Our motto is ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "8520749ff507",
+              "_key": "427db6da51fe",
               "text": "From Noob to Root",
               "marks": [
                 "strong"
@@ -1401,7 +1401,7 @@
             },
             {
               "_type": "span",
-              "_key": "4b56c38ca023",
+              "_key": "5031932e72fd",
               "text": ": whatever your level, there should be something here for your next step.",
               "marks": []
             }
@@ -1409,13 +1409,13 @@
         },
         {
           "_type": "block",
-          "_key": "70bdd2c84112",
+          "_key": "562035fcd10a",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "290cac3eb6e6",
+              "_key": "93f0bdc13637",
               "text": "What we publish",
               "marks": []
             }
@@ -1423,13 +1423,13 @@
         },
         {
           "_type": "block",
-          "_key": "2a300b065815",
+          "_key": "fa775b7b5d7a",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "361b56421349",
+              "_key": "c89ac2724068",
               "text": "Start Here:",
               "marks": [
                 "strong"
@@ -1437,7 +1437,7 @@
             },
             {
               "_type": "span",
-              "_key": "ba0321c566d4",
+              "_key": "6359156c66d1",
               "text": " switching from Windows or macOS, choosing a first distro, and getting comfortable with the terminal.",
               "marks": []
             }
@@ -1447,13 +1447,13 @@
         },
         {
           "_type": "block",
-          "_key": "6d8d08916e83",
+          "_key": "1affa41b2fe4",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "cb295b076a3d",
+              "_key": "68915ea7b2ed",
               "text": "News:",
               "marks": [
                 "strong"
@@ -1461,7 +1461,7 @@
             },
             {
               "_type": "span",
-              "_key": "e8ac74f8c83d",
+              "_key": "8c8fb12e38b9",
               "text": " distro releases, kernel and desktop updates, and what they mean for you.",
               "marks": []
             }
@@ -1471,13 +1471,13 @@
         },
         {
           "_type": "block",
-          "_key": "0ade846e6b2c",
+          "_key": "6e977197be73",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "3c53367b8b6c",
+              "_key": "101fd52ddbe1",
               "text": "Guides:",
               "marks": [
                 "strong"
@@ -1485,7 +1485,7 @@
             },
             {
               "_type": "span",
-              "_key": "7c4548f83e2f",
+              "_key": "49f180ac4cd8",
               "text": " how-tos for every level.",
               "marks": []
             }
@@ -1495,13 +1495,13 @@
         },
         {
           "_type": "block",
-          "_key": "155cbc932627",
+          "_key": "5fbae0aa6ced",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "9b59f3966ee5",
+              "_key": "f8ae8315ed64",
               "text": "Distros:",
               "marks": [
                 "strong"
@@ -1509,7 +1509,7 @@
             },
             {
               "_type": "span",
-              "_key": "80b876919dfe",
+              "_key": "fd54d98c29fb",
               "text": " reviews and comparisons to help you pick, and switch.",
               "marks": []
             }
@@ -1519,13 +1519,13 @@
         },
         {
           "_type": "block",
-          "_key": "f9eebb32a5dd",
+          "_key": "4262799c3655",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "5c647d4b34c8",
+              "_key": "21fed4f265be",
               "text": "Apps:",
               "marks": [
                 "strong"
@@ -1533,7 +1533,7 @@
             },
             {
               "_type": "span",
-              "_key": "ccdcb8fe05ab",
+              "_key": "97219b268e1d",
               "text": " open-source apps worth installing, and alternatives to the software you use now.",
               "marks": []
             }
@@ -1543,13 +1543,13 @@
         },
         {
           "_type": "block",
-          "_key": "2f9684f167d5",
+          "_key": "2bb636e796fd",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "2aaecb1cca03",
+              "_key": "f546604ccccc",
               "text": "Deep Dives:",
               "marks": [
                 "strong"
@@ -1557,7 +1557,7 @@
             },
             {
               "_type": "span",
-              "_key": "f10937255507",
+              "_key": "85e8f6a48ad0",
               "text": " how Linux actually works, for when you want to go further.",
               "marks": []
             }
@@ -1567,19 +1567,19 @@
         },
         {
           "_type": "block",
-          "_key": "64cbda1229b3",
+          "_key": "76263f6238bc",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "41eb83865818",
+              "_key": "28391a08f7c0",
               "text": "Every post is marked ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "3c66a563909d",
+              "_key": "37abb040eabd",
               "text": "Beginner",
               "marks": [
                 "strong"
@@ -1587,13 +1587,13 @@
             },
             {
               "_type": "span",
-              "_key": "8814081e3ee8",
+              "_key": "d4307ea9eaff",
               "text": ", ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "1996a0ea9e2f",
+              "_key": "55dd7d72e1d5",
               "text": "Intermediate",
               "marks": [
                 "strong"
@@ -1601,13 +1601,13 @@
             },
             {
               "_type": "span",
-              "_key": "53696ff8939e",
+              "_key": "0cbb245985a0",
               "text": " or ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "9c9f62410019",
+              "_key": "4ddfc689e1c2",
               "text": "Advanced",
               "marks": [
                 "strong"
@@ -1615,7 +1615,7 @@
             },
             {
               "_type": "span",
-              "_key": "cc7d6fd43178",
+              "_key": "b2c402d18058",
               "text": ", so you always know whether it's for you.",
               "marks": []
             }
@@ -1623,13 +1623,13 @@
         },
         {
           "_type": "block",
-          "_key": "f145c847a3ef",
+          "_key": "770f43b20537",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "bfdad31c9980",
+              "_key": "d0b05591c331",
               "text": "Guides you can trust",
               "marks": []
             }
@@ -1637,33 +1637,33 @@
         },
         {
           "_type": "block",
-          "_key": "26d14dec385c",
+          "_key": "d22df0a1898f",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "974702f12c9c",
+              "_key": "ff7e0c0503d9",
               "href": "/how-we-test/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "23e7132fac70",
+              "_key": "79ce24f0daff",
               "text": "Linux guides go out of date fast: packages change, commands get renamed, and a tutorial that worked last year quietly breaks. So every guide on FossNoobs that asks you to run commands is tested first in clean Fedora, Ubuntu, Debian and Arch systems, and shows the date it was tested. Read ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "a9f658d55996",
+              "_key": "361e647fb8ab",
               "text": "how we test",
               "marks": [
-                "974702f12c9c"
+                "ff7e0c0503d9"
               ]
             },
             {
               "_type": "span",
-              "_key": "44a36bd2ea6c",
+              "_key": "4cf384e5dab8",
               "text": " for the details.",
               "marks": []
             }
@@ -1671,13 +1671,13 @@
         },
         {
           "_type": "block",
-          "_key": "8fd85eec94cb",
+          "_key": "faf81c554012",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "835e4af08df4",
+              "_key": "158c8fc3a2fe",
               "text": "Who is behind it",
               "marks": []
             }
@@ -1685,52 +1685,33 @@
         },
         {
           "_type": "block",
-          "_key": "39a82aeba413",
+          "_key": "87f89d0d617d",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "29f1bce979cf",
-              "href": "https://stacknothing.com"
-            },
-            {
-              "_type": "link",
-              "_key": "9d7bb7f1c980",
+              "_key": "85c5261b4179",
               "href": "/editorial-policy/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "6888993c0463",
-              "text": "FossNoobs is a publication run by ",
+              "_key": "eaf0c7084cd8",
+              "text": "FossNoobs is an independent Linux publication based in India. The FossNoobs team writes, tests and reviews every post. Our ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "1507c725e7a0",
-              "text": "StackNothing",
-              "marks": [
-                "29f1bce979cf"
-              ]
-            },
-            {
-              "_type": "span",
-              "_key": "5cabbe181f6d",
-              "text": ", a frontend performance and accessibility consultancy based in India. The StackNothing team writes, tests and reviews every post. Our ",
-              "marks": []
-            },
-            {
-              "_type": "span",
-              "_key": "fb605aa606b9",
+              "_key": "1eb04276d3fd",
               "text": "editorial policy",
               "marks": [
-                "9d7bb7f1c980"
+                "85c5261b4179"
               ]
             },
             {
               "_type": "span",
-              "_key": "6138e767e7ec",
+              "_key": "f573749c2079",
               "text": " explains how.",
               "marks": []
             }
@@ -1738,13 +1719,13 @@
         },
         {
           "_type": "block",
-          "_key": "855a892edeba",
+          "_key": "85ceca34bbc6",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "ec6d68314b5d",
+              "_key": "ca9d019d39c8",
               "text": "Get in touch",
               "marks": []
             }
@@ -1752,52 +1733,52 @@
         },
         {
           "_type": "block",
-          "_key": "0551ffe30b6d",
+          "_key": "edfa54ab9036",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "5316459a3f65",
+              "_key": "aed7a634651b",
               "href": "mailto:hello@fossnoobs.com"
             },
             {
               "_type": "link",
-              "_key": "8d604dd827cb",
+              "_key": "5f48fc5aa314",
               "href": "/contact/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "cedacc2762bd",
+              "_key": "d388fa1a7240",
               "text": "Found a mistake, want us to cover something, or have a question? Email ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "5e59b3ed5fbc",
+              "_key": "f3b7f993048e",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "5316459a3f65"
+                "aed7a634651b"
               ]
             },
             {
               "_type": "span",
-              "_key": "28d7c59499f9",
+              "_key": "ee286786c2b5",
               "text": " or see the ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "71ae84a6db1b",
+              "_key": "79af685dbd58",
               "text": "contact page",
               "marks": [
-                "8d604dd827cb"
+                "5f48fc5aa314"
               ]
             },
             {
               "_type": "span",
-              "_key": "2808e64df161",
+              "_key": "6bd0b0f9231e",
               "text": ".",
               "marks": []
             }
@@ -1814,33 +1795,33 @@
       "body": [
         {
           "_type": "block",
-          "_key": "c2ebbdce5b7d",
+          "_key": "f0a6d4ca8ec4",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "3ad95fc84d86",
+              "_key": "1bf45cb84858",
               "href": "https://www.w3.org/TR/WCAG21/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "f457f11ebcb1",
+              "_key": "e863c02270cb",
               "text": "We want everyone to be able to read FossNoobs. The site aims to meet the ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "a7a60180a60b",
+              "_key": "8c4f9787dda5",
               "text": "Web Content Accessibility Guidelines (WCAG) 2.1",
               "marks": [
-                "3ad95fc84d86"
+                "1bf45cb84858"
               ]
             },
             {
               "_type": "span",
-              "_key": "56a795e5bd87",
+              "_key": "b9625a085df3",
               "text": " at level AA.",
               "marks": []
             }
@@ -1848,13 +1829,13 @@
         },
         {
           "_type": "block",
-          "_key": "90342556d718",
+          "_key": "9f38edabdc77",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "d4524a43e69f",
+              "_key": "48d4c846f41e",
               "text": "What we do",
               "marks": []
             }
@@ -1862,13 +1843,13 @@
         },
         {
           "_type": "block",
-          "_key": "6c467a8b739a",
+          "_key": "b8fc773fa8f3",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "a79e77b22f99",
+              "_key": "fbe4c05b2a4c",
               "text": "Text and controls meet AA colour contrast. We changed some brand colours to pass, such as using a darker orange for links.",
               "marks": []
             }
@@ -1878,13 +1859,13 @@
         },
         {
           "_type": "block",
-          "_key": "be845959954e",
+          "_key": "0e725446009c",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "62b99328bb9e",
+              "_key": "8dea2bbc2451",
               "text": "Every page works with a keyboard, shows a visible focus outline, and has a \"Skip to content\" link.",
               "marks": []
             }
@@ -1894,13 +1875,13 @@
         },
         {
           "_type": "block",
-          "_key": "dbfb3fb8ecdb",
+          "_key": "62f9110ccc10",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "92d0dff573a7",
+              "_key": "138b04d241a0",
               "text": "Pages use real headings, lists and tables so screen readers can navigate them.",
               "marks": []
             }
@@ -1910,13 +1891,13 @@
         },
         {
           "_type": "block",
-          "_key": "e33aa75f61a8",
+          "_key": "9d15638885a7",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "50905dacf320",
+              "_key": "e0a7c6aafa15",
               "text": "Every terminal screenshot has a written description of what it shows, and the important commands and errors are also in the text, where you can copy them.",
               "marks": []
             }
@@ -1926,13 +1907,13 @@
         },
         {
           "_type": "block",
-          "_key": "d88624a175cf",
+          "_key": "131a29f1c781",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "f3c427ed2b01",
+              "_key": "33fa5d1f9121",
               "text": "Animations are short, and they turn off when your device is set to reduce motion.",
               "marks": []
             }
@@ -1942,13 +1923,13 @@
         },
         {
           "_type": "block",
-          "_key": "fbd3a3c7a377",
+          "_key": "18e923ca999b",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "65740a198c6c",
+              "_key": "61cc587b6173",
               "text": "Report a problem",
               "marks": []
             }
@@ -1956,33 +1937,33 @@
         },
         {
           "_type": "block",
-          "_key": "564ac31700cc",
+          "_key": "9ba9c2b5e026",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "8d6ccb4660c7",
+              "_key": "e8bd0805d90e",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "a3ee9f87164b",
+              "_key": "7cf4c1711dc3",
               "text": "If anything on the site is hard to use, we want to know. Email ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "686d0381fb52",
+              "_key": "38791c432697",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "8d6ccb4660c7"
+                "e8bd0805d90e"
               ]
             },
             {
               "_type": "span",
-              "_key": "4485f6e6af95",
+              "_key": "ad7e9fa5fb1f",
               "text": " with the subject line \"Accessibility\", the page link, and what went wrong.",
               "marks": []
             }
@@ -1999,13 +1980,13 @@
       "body": [
         {
           "_type": "block",
-          "_key": "eca5c2451bde",
+          "_key": "a915f17f8657",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "12bcde371d55",
+              "_key": "cfb05ace70ec",
               "text": "FossNoobs readers range from people trying Linux for the first time to developers and sysadmins who use it every day. They trust us because our guides are tested and our reviews are honest, so our first rule is that money never changes what we write.",
               "marks": []
             }
@@ -2013,13 +1994,13 @@
         },
         {
           "_type": "block",
-          "_key": "2a2614a64ed6",
+          "_key": "f26b83940288",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e5d05259d8c2",
+              "_key": "ccfde4a79098",
               "text": "Ways to sponsor",
               "marks": []
             }
@@ -2027,13 +2008,13 @@
         },
         {
           "_type": "block",
-          "_key": "c78efb3568ee",
+          "_key": "6195bca4eef9",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "9070e842cfca",
+              "_key": "1984b83a28d1",
               "text": "Section sponsorship:",
               "marks": [
                 "strong"
@@ -2041,7 +2022,7 @@
             },
             {
               "_type": "span",
-              "_key": "def6bdeb2dce",
+              "_key": "3bd91af0aae7",
               "text": " your name and one line on a section such as Guides or News for a month, shown on each post and its social clips.",
               "marks": []
             }
@@ -2051,13 +2032,13 @@
         },
         {
           "_type": "block",
-          "_key": "20ae0caa490b",
+          "_key": "73469aa5adcb",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "73403f2c35cc",
+              "_key": "b86fc9f0b3b6",
               "text": "Social clips:",
               "marks": [
                 "strong"
@@ -2065,7 +2046,7 @@
             },
             {
               "_type": "span",
-              "_key": "5e94c94649f0",
+              "_key": "772b20500f98",
               "text": " a clearly labelled mention in our short videos on YouTube, Instagram and X.",
               "marks": []
             }
@@ -2075,13 +2056,13 @@
         },
         {
           "_type": "block",
-          "_key": "ca46c2b04ab3",
+          "_key": "f3e9ad55a7ce",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "a35c8b3b43ef",
+              "_key": "0082533a9f47",
               "text": "Display ads:",
               "marks": [
                 "strong"
@@ -2089,7 +2070,7 @@
             },
             {
               "_type": "span",
-              "_key": "98e2ff52a82c",
+              "_key": "c751527ce1ec",
               "text": " standard ad placements on the site, when we turn them on.",
               "marks": []
             }
@@ -2099,13 +2080,13 @@
         },
         {
           "_type": "block",
-          "_key": "4dbcd30262aa",
+          "_key": "3e769b6c0ecc",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "cd491f0c7fd8",
+              "_key": "9baa042868a9",
               "text": "We are a new publication. Ask us for current traffic and audience numbers; we share real figures from our analytics, never estimates.",
               "marks": []
             }
@@ -2113,13 +2094,13 @@
         },
         {
           "_type": "block",
-          "_key": "77d08f58803b",
+          "_key": "9d0414c12f57",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "5cc500d03332",
+              "_key": "477812bb52bc",
               "text": "The rules",
               "marks": []
             }
@@ -2127,13 +2108,13 @@
         },
         {
           "_type": "block",
-          "_key": "bf0adcc66917",
+          "_key": "6f72e6b81be0",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "218a795eca70",
+              "_key": "1e4e63b32e06",
               "text": "Sponsors never see a post before it is published and never change what we write, test or recommend.",
               "marks": []
             }
@@ -2143,13 +2124,13 @@
         },
         {
           "_type": "block",
-          "_key": "6c0814c517f0",
+          "_key": "3e08d2a98240",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "3945851240df",
+              "_key": "d33157e644b7",
               "text": "Every sponsored mention is labelled \"Sponsored\".",
               "marks": []
             }
@@ -2159,13 +2140,13 @@
         },
         {
           "_type": "block",
-          "_key": "efb36d4b82ee",
+          "_key": "b0240b113f6e",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "539b4f5a5273",
+              "_key": "ce64ac7282c0",
               "text": "We don't publish paid reviews. If we review or test your product, it gets the same treatment as everything else.",
               "marks": []
             }
@@ -2175,13 +2156,13 @@
         },
         {
           "_type": "block",
-          "_key": "48d4f740a53f",
+          "_key": "b94627843a90",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "289f683255d6",
+              "_key": "bbc1cd94e2b9",
               "text": "We decline sponsors whose products we would not recommend to our readers.",
               "marks": []
             }
@@ -2191,13 +2172,13 @@
         },
         {
           "_type": "block",
-          "_key": "9799cab8e6a9",
+          "_key": "a63f26e0851e",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e991157b8cc1",
+              "_key": "8abd527930c8",
               "text": "Get started",
               "marks": []
             }
@@ -2205,33 +2186,33 @@
         },
         {
           "_type": "block",
-          "_key": "45b1f0dde3c1",
+          "_key": "4519fffac5be",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "c0a358d039e8",
+              "_key": "47497f6eaf60",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "93e8aab5523d",
+              "_key": "4754640cff9c",
               "text": "Email ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "53b72d6a9664",
+              "_key": "23734493b026",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "c0a358d039e8"
+                "47497f6eaf60"
               ]
             },
             {
               "_type": "span",
-              "_key": "a06d619cefca",
+              "_key": "3cb7a21126c7",
               "text": " with the subject line \"Advertising\", your product, and the dates you have in mind.",
               "marks": []
             }
@@ -2248,33 +2229,33 @@
       "body": [
         {
           "_type": "block",
-          "_key": "2b7c2153dd69",
+          "_key": "1056749c5be0",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "03d49be80a13",
+              "_key": "7f799493ab37",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "9d60648a77fc",
+              "_key": "d600fba6de6f",
               "text": "The fastest way to reach us is email: ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "b0e7703a740f",
+              "_key": "1a6badf313b0",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "03d49be80a13"
+                "7f799493ab37"
               ]
             },
             {
               "_type": "span",
-              "_key": "3af3c4b3933d",
+              "_key": "e992158a7a52",
               "text": ". A person reads every message.",
               "marks": []
             }
@@ -2282,13 +2263,13 @@
         },
         {
           "_type": "block",
-          "_key": "b30e1d7b9b51",
+          "_key": "4901dc28c8ae",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "0a9533c34106",
+              "_key": "6e35b409f159",
               "text": "To help us answer quickly, start the subject line with one of these:",
               "marks": []
             }
@@ -2296,11 +2277,11 @@
         },
         {
           "_type": "table",
-          "_key": "8c8a018a6a7b",
+          "_key": "c825ad870ba4",
           "rows": [
             {
               "_type": "tableRow",
-              "_key": "e487b2f32e1c",
+              "_key": "40a5beb95a4c",
               "cells": [
                 "Subject starts with",
                 "Use it for"
@@ -2308,7 +2289,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "525eb0103067",
+              "_key": "1a881b968783",
               "cells": [
                 "Correction",
                 "Something in a post is wrong or out of date. Include the post link and what you saw."
@@ -2316,7 +2297,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "9393fc2cbba2",
+              "_key": "9f60780a08c2",
               "cells": [
                 "Suggestion",
                 "A topic, app, distro or tutorial you want us to cover. Include any links and the distro you use."
@@ -2324,7 +2305,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "ad936e73a490",
+              "_key": "1d60db0d375f",
               "cells": [
                 "Advertising",
                 "Sponsoring FossNoobs. See advertise first."
@@ -2332,7 +2313,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "38556b00baa2",
+              "_key": "2048824423e9",
               "cells": [
                 "Partnership",
                 "Open-source projects, distros and companies. See partnerships."
@@ -2340,7 +2321,7 @@
             },
             {
               "_type": "tableRow",
-              "_key": "df1a5bc174a2",
+              "_key": "0cf03d2b14b4",
               "cells": [
                 "Privacy",
                 "Questions or requests about your personal data. See the privacy policy."
@@ -2350,13 +2331,13 @@
         },
         {
           "_type": "block",
-          "_key": "7dff2eb38893",
+          "_key": "7586c46753e6",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "f62e4c01a29c",
+              "_key": "53568e0fd667",
               "text": "We don't offer one-to-one tech support, but if your problem is common, it may become a guide.",
               "marks": []
             }
@@ -2364,13 +2345,13 @@
         },
         {
           "_type": "block",
-          "_key": "4426d80214de",
+          "_key": "4b69b21e166c",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "1c231da4af47",
+              "_key": "6de1f5c53d30",
               "text": "Social",
               "marks": []
             }
@@ -2378,71 +2359,71 @@
         },
         {
           "_type": "block",
-          "_key": "0989f8cf757a",
+          "_key": "2be60efc0dcb",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "a5516f4ef72a",
+              "_key": "26a4daab684c",
               "href": "https://x.com/fossnoobs"
             },
             {
               "_type": "link",
-              "_key": "e747bd378d4f",
+              "_key": "68249400e0c2",
               "href": "https://www.instagram.com/fossnoobs"
             },
             {
               "_type": "link",
-              "_key": "ea32a52229bf",
+              "_key": "dfee0b168647",
               "href": "https://www.youtube.com/@fossnoobs"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "09ae5d44f5c8",
+              "_key": "e5ad7c90837b",
               "text": "You can also find us as @fossnoobs on ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "4f1be911effa",
+              "_key": "02fe65dd2084",
               "text": "X",
               "marks": [
-                "a5516f4ef72a"
+                "26a4daab684c"
               ]
             },
             {
               "_type": "span",
-              "_key": "c2e549942bfa",
+              "_key": "2cf0576a4cca",
               "text": ", ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "9ead1287976c",
+              "_key": "d329fa9c8e48",
               "text": "Instagram",
               "marks": [
-                "e747bd378d4f"
+                "68249400e0c2"
               ]
             },
             {
               "_type": "span",
-              "_key": "40e6b4baab9c",
+              "_key": "954e6be1d321",
               "text": " and ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "802e539e1aef",
+              "_key": "cbd06256afb8",
               "text": "YouTube",
               "marks": [
-                "ea32a52229bf"
+                "dfee0b168647"
               ]
             },
             {
               "_type": "span",
-              "_key": "ebaa2b2e5344",
+              "_key": "6f249317b8d6",
               "text": ".",
               "marks": []
             }
@@ -2450,13 +2431,13 @@
         },
         {
           "_type": "block",
-          "_key": "e7ad7d57a5d5",
+          "_key": "d7dfacdfe61b",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "edb2efd306e1",
+              "_key": "8fcb97ea1ae7",
               "text": "Who you're contacting",
               "marks": []
             }
@@ -2464,34 +2445,14 @@
         },
         {
           "_type": "block",
-          "_key": "7702ef167fd6",
+          "_key": "fa42d48e05f2",
           "style": "normal",
-          "markDefs": [
-            {
-              "_type": "link",
-              "_key": "4351638055f4",
-              "href": "https://stacknothing.com"
-            }
-          ],
+          "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "be3f6b8f5ade",
-              "text": "FossNoobs is a publication run by ",
-              "marks": []
-            },
-            {
-              "_type": "span",
-              "_key": "a976cba5906d",
-              "text": "StackNothing",
-              "marks": [
-                "4351638055f4"
-              ]
-            },
-            {
-              "_type": "span",
-              "_key": "884b755d7591",
-              "text": ", based in India.",
+              "_key": "f532ea7600aa",
+              "text": "FossNoobs is an independent Linux publication based in India.",
               "marks": []
             }
           ]
@@ -2507,13 +2468,13 @@
       "body": [
         {
           "_type": "block",
-          "_key": "40838c9e8dd9",
+          "_key": "b1c3dee75b63",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "cc0c98397121",
+              "_key": "d550d0421918",
               "text": "FossNoobs sets no cookies today.",
               "marks": [
                 "strong"
@@ -2521,7 +2482,7 @@
             },
             {
               "_type": "span",
-              "_key": "b3a84bc1bd5f",
+              "_key": "1d37fef04765",
               "text": " The site has no accounts, no comments and no tracking scripts, so there is nothing to accept or decline.",
               "marks": []
             }
@@ -2529,13 +2490,13 @@
         },
         {
           "_type": "block",
-          "_key": "7b75f184b3fb",
+          "_key": "a943d223eb3b",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "2c6ddaccdcd8",
+              "_key": "222cbdf01b5a",
               "text": "Your browser may store a copy of our pages, fonts and images (its cache) to load the site faster. That isn't a cookie and contains no personal data.",
               "marks": []
             }
@@ -2543,13 +2504,13 @@
         },
         {
           "_type": "block",
-          "_key": "f6210ee986fb",
+          "_key": "e4f516d90925",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "c0fd4cd03600",
+              "_key": "6964d47cb06d",
               "text": "If this changes",
               "marks": []
             }
@@ -2557,13 +2518,13 @@
         },
         {
           "_type": "block",
-          "_key": "7ae2f5715beb",
+          "_key": "56d3fd694e6f",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "abaed1104b51",
+              "_key": "45ee695ed80b",
               "text": "If we add advertising (such as Google AdSense) or analytics that use cookies, we will:",
               "marks": []
             }
@@ -2571,13 +2532,13 @@
         },
         {
           "_type": "block",
-          "_key": "e06e530f7551",
+          "_key": "3eef75ad714c",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "0b9a255c842c",
+              "_key": "4b886cde6afa",
               "text": "update this page with a list of the cookies, who sets them and why;",
               "marks": []
             }
@@ -2587,13 +2548,13 @@
         },
         {
           "_type": "block",
-          "_key": "5de3194d3e87",
+          "_key": "984e3614c358",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "2707936272b7",
+              "_key": "82748c2d475d",
               "text": "ask for your consent where the law requires it, before any non-essential cookie is set;",
               "marks": []
             }
@@ -2603,13 +2564,13 @@
         },
         {
           "_type": "block",
-          "_key": "bdc311f2ca72",
+          "_key": "e4add5aaf6ad",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "41b386a91d0a",
+              "_key": "b8adc41bd05a",
               "text": "let you change your choice at any time.",
               "marks": []
             }
@@ -2619,52 +2580,52 @@
         },
         {
           "_type": "block",
-          "_key": "115189e07f6f",
+          "_key": "9027e68a2f6e",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "5e8da7befbdd",
+              "_key": "d081e804518d",
               "href": "/privacy/"
             },
             {
               "_type": "link",
-              "_key": "ec9c4060064c",
+              "_key": "ca7a91b05704",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "328b10a4df64",
+              "_key": "7d4bfbc74536",
               "text": "See the ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "640f67ab428b",
+              "_key": "66bb6cfc8ed1",
               "text": "privacy policy",
               "marks": [
-                "5e8da7befbdd"
+                "d081e804518d"
               ]
             },
             {
               "_type": "span",
-              "_key": "b4e837da28b5",
+              "_key": "f5706c8d761b",
               "text": " for how we handle personal data. Questions: ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "12e524f90ef8",
+              "_key": "b4426ce655b6",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "ec9c4060064c"
+                "ca7a91b05704"
               ]
             },
             {
               "_type": "span",
-              "_key": "3b8020da9e57",
+              "_key": "e071ad4f132f",
               "text": ".",
               "marks": []
             }
@@ -2681,13 +2642,13 @@
       "body": [
         {
           "_type": "block",
-          "_key": "d8aa9aecf4f7",
+          "_key": "79a0ec05e128",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "c6599a163283",
+              "_key": "64177c5efcb0",
               "text": "FossNoobs is free to read. To pay for it, we may earn money in three ways. Each one is clearly labelled, and none of them changes what we write or recommend.",
               "marks": []
             }
@@ -2695,13 +2656,13 @@
         },
         {
           "_type": "block",
-          "_key": "d2598e2e8150",
+          "_key": "78ed28fabfbb",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "3491e5e1252b",
+              "_key": "5a357a6218bc",
               "text": "Display ads.",
               "marks": [
                 "strong"
@@ -2709,7 +2670,7 @@
             },
             {
               "_type": "span",
-              "_key": "b2d2cb6653cc",
+              "_key": "7e88a765dffa",
               "text": " We may show ads from networks such as Google AdSense. Advertisers don't choose or see our content.",
               "marks": []
             }
@@ -2719,19 +2680,19 @@
         },
         {
           "_type": "block",
-          "_key": "c1f3bd753c0d",
+          "_key": "308b19dbef8f",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "bbf221a50598",
+              "_key": "530f14e2b347",
               "href": "/advertise/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "fbd2585c18fe",
+              "_key": "0c36dde3c106",
               "text": "Sponsorships.",
               "marks": [
                 "strong"
@@ -2739,21 +2700,21 @@
             },
             {
               "_type": "span",
-              "_key": "df62e10f9bdf",
+              "_key": "56ad454bf62c",
               "text": " A sponsor may support a series or a social clip. Sponsored mentions are labelled \"Sponsored\", and sponsors never see posts before publication. See ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "4e368c77b883",
+              "_key": "4c32adecc3bf",
               "text": "advertise",
               "marks": [
-                "bbf221a50598"
+                "530f14e2b347"
               ]
             },
             {
               "_type": "span",
-              "_key": "98d32b363499",
+              "_key": "1d2735fea101",
               "text": ".",
               "marks": []
             }
@@ -2763,13 +2724,13 @@
         },
         {
           "_type": "block",
-          "_key": "e97a98281505",
+          "_key": "657c53a544ce",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "85d4aab3e573",
+              "_key": "ac846bf0f1e3",
               "text": "Affiliate links.",
               "marks": [
                 "strong"
@@ -2777,7 +2738,7 @@
             },
             {
               "_type": "span",
-              "_key": "f6c980817a1e",
+              "_key": "b44edb30e4fd",
               "text": " Some links to products or services may earn us a commission if you buy, at no extra cost to you. Posts with affiliate links say so at the top.",
               "marks": []
             }
@@ -2787,13 +2748,13 @@
         },
         {
           "_type": "block",
-          "_key": "519f832fdb7a",
+          "_key": "851a40e39a1a",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "2bf855d36974",
+              "_key": "e71cc9d06e2b",
               "text": "Today, FossNoobs has no ads, sponsors or affiliate links. This page will list any that we add.",
               "marks": []
             }
@@ -2801,13 +2762,13 @@
         },
         {
           "_type": "block",
-          "_key": "6596bc2443ea",
+          "_key": "6f31cb69db05",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "5cc3e871d44b",
+              "_key": "06be681c2cd3",
               "text": "Free software, review copies or early access we receive are mentioned in the post that uses them.",
               "marks": []
             }
@@ -2824,13 +2785,13 @@
       "body": [
         {
           "_type": "block",
-          "_key": "bf2f5d11fd35",
+          "_key": "ae7adce3f05b",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e7c14cf83990",
+              "_key": "52c50c9aa036",
               "text": "Our readers need to trust that a result is real. This page explains how we make sure it is.",
               "marks": []
             }
@@ -2838,13 +2799,13 @@
         },
         {
           "_type": "block",
-          "_key": "42bfb7df3728",
+          "_key": "bbddeb307a79",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "ea65205fc5ac",
+              "_key": "90f2e74432aa",
               "text": "What we publish",
               "marks": []
             }
@@ -2852,13 +2813,13 @@
         },
         {
           "_type": "block",
-          "_key": "a7e1162ce3dc",
+          "_key": "ee42b22b1ce7",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "cac5667e61f5",
+              "_key": "0e5c1ae0131e",
               "text": "FossNoobs covers Linux for every level: news, guides, distro reviews, app recommendations and deep dives. Every post is labelled Beginner, Intermediate or Advanced.",
               "marks": []
             }
@@ -2866,13 +2827,13 @@
         },
         {
           "_type": "block",
-          "_key": "259fde8c81b1",
+          "_key": "9d3138def088",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "73ba314da8d3",
+              "_key": "1a6f6108c091",
               "text": "Guides are tested",
               "marks": []
             }
@@ -2880,33 +2841,33 @@
         },
         {
           "_type": "block",
-          "_key": "927da37c8333",
+          "_key": "9f591d5f5a60",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "20980401c923",
+              "_key": "ec70d0d41be7",
               "href": "/how-we-test/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "7361ec8b40e6",
+              "_key": "643de07f5f68",
               "text": "Every guide that asks you to run commands is tested first in clean Fedora, Ubuntu, Debian and Arch containers. The test records every command, its output and its exit code, and the guide links to those logs. Read ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "55cee809b10b",
+              "_key": "3e0975d76a48",
               "text": "how we test",
               "marks": [
-                "20980401c923"
+                "ec70d0d41be7"
               ]
             },
             {
               "_type": "span",
-              "_key": "40207299477a",
+              "_key": "d2cb9a034603",
               "text": " for the details. News, reviews and explainers are checked against official sources instead.",
               "marks": []
             }
@@ -2914,13 +2875,13 @@
         },
         {
           "_type": "block",
-          "_key": "bbd8ec52a91f",
+          "_key": "2432b0cb6b26",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "1860a081eab9",
+              "_key": "841e97949a77",
               "text": "How posts are written",
               "marks": []
             }
@@ -2928,27 +2889,27 @@
         },
         {
           "_type": "block",
-          "_key": "3f19cddecd2a",
+          "_key": "00a572f2fb8f",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e73df3b0ea1e",
-              "text": "We use AI tools to help research, write test scripts and draft posts. They speed up the work; they don't decide what we recommend. Every command, version number and error in a guide is checked against the test logs, facts in news and reviews are checked against official sources, and the StackNothing team reviews every post before it is published.",
+              "_key": "7f09f1cefcad",
+              "text": "We use AI tools to help research, write test scripts and draft posts. They speed up the work; they don't decide what we recommend. Every command, version number and error in a guide is checked against the test logs, facts in news and reviews are checked against official sources, and the FossNoobs team reviews every post before it is published.",
               "marks": []
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "86efd891d935",
+          "_key": "ca1ecdcb80e4",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "ddaf1866e472",
+              "_key": "aa3e902e125f",
               "text": "Independence",
               "marks": []
             }
@@ -2956,33 +2917,33 @@
         },
         {
           "_type": "block",
-          "_key": "a675d6dd20ad",
+          "_key": "61c78c6cb3b6",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "809bbf797890",
+              "_key": "f4797be7ad73",
               "href": "/disclosure/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "7eb3a3b3a12c",
+              "_key": "04eb635fbb0a",
               "text": "Advertisers, sponsors and partners never see posts before publication and never change what we write, test or recommend. See our ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "0c50d6a60eb9",
+              "_key": "435e9d0429a1",
               "text": "disclosure",
               "marks": [
-                "809bbf797890"
+                "f4797be7ad73"
               ]
             },
             {
               "_type": "span",
-              "_key": "b524f41533fa",
+              "_key": "e45843d2861a",
               "text": ".",
               "marks": []
             }
@@ -2990,13 +2951,13 @@
         },
         {
           "_type": "block",
-          "_key": "8ac00cfda4b4",
+          "_key": "c94a1d8c26a5",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "bf538d828af3",
+              "_key": "ab2e1c5fa4d4",
               "text": "Sources",
               "marks": []
             }
@@ -3004,13 +2965,13 @@
         },
         {
           "_type": "block",
-          "_key": "6da9a5a55285",
+          "_key": "fab646721f63",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "37261c8a0463",
+              "_key": "b1d74b00e778",
               "text": "When we explain why something changed, we link to the original source: release notes, changelogs, official documentation or the project's repository.",
               "marks": []
             }
@@ -3018,13 +2979,13 @@
         },
         {
           "_type": "block",
-          "_key": "570e94882a9f",
+          "_key": "bbc224444f3a",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "6ab006647cb2",
+              "_key": "b60b13ed6631",
               "text": "Corrections",
               "marks": []
             }
@@ -3032,33 +2993,33 @@
         },
         {
           "_type": "block",
-          "_key": "7a87f9f615a4",
+          "_key": "390f962bef6a",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "2467a2337128",
+              "_key": "86901e95aee5",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "da9e6f58d1cb",
+              "_key": "985ebed9216a",
               "text": "If we get something wrong, we fix it and add a dated note at the end of the post saying what changed. We don't silently rewrite results. To report a mistake, email ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "b76c9dfc65e2",
+              "_key": "996e7bea3bcb",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "2467a2337128"
+                "86901e95aee5"
               ]
             },
             {
               "_type": "span",
-              "_key": "a5529324e47e",
+              "_key": "9d8b9089c65f",
               "text": " with the subject line \"Correction\".",
               "marks": []
             }
@@ -3066,13 +3027,13 @@
         },
         {
           "_type": "block",
-          "_key": "e8c3692b7ab4",
+          "_key": "ce6ac8a96373",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "af66592ae7a3",
+              "_key": "509b53803f24",
               "text": "Keeping posts current",
               "marks": []
             }
@@ -3080,13 +3041,13 @@
         },
         {
           "_type": "block",
-          "_key": "ef3aa7d5dd4c",
+          "_key": "0da855a32f65",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "7512e796eb3f",
+              "_key": "03818f7750bb",
               "text": "Software changes. When a distro ships a new version of something a guide covers, we re-run the test and update the guide with the new date and results. Old results stay in the post's history on GitHub.",
               "marks": []
             }
@@ -3094,13 +3055,13 @@
         },
         {
           "_type": "block",
-          "_key": "5502887bb014",
+          "_key": "2b76959719e1",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "89ef80a24d85",
+              "_key": "4c776216b4a0",
               "text": "What we don't test",
               "marks": []
             }
@@ -3108,13 +3069,13 @@
         },
         {
           "_type": "block",
-          "_key": "1f6d1c611172",
+          "_key": "34337f0ceb42",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "d7d81a4f0e08",
+              "_key": "b5dcb096e16c",
               "text": "Containers can't honestly test hardware, GPU drivers, gaming, kernel modules or full desktop environments. When we mention those, we say \"reported, not tested\".",
               "marks": []
             }
@@ -3131,13 +3092,13 @@
       "body": [
         {
           "_type": "block",
-          "_key": "7fe1fa1f47ba",
+          "_key": "2b27ed4fbf76",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "f039ef2f7cca",
+              "_key": "3669e423c2a7",
               "text": "We work with open-source projects, distributions and companies when it helps readers get accurate, tested information. None of these partnerships are paid placements, and none of them change our results.",
               "marks": []
             }
@@ -3145,13 +3106,13 @@
         },
         {
           "_type": "block",
-          "_key": "cdfc452e61c7",
+          "_key": "671d50ad89d2",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "0b8cd5d5415e",
+              "_key": "cbb0a6926b1e",
               "text": "For open-source projects",
               "marks": []
             }
@@ -3159,13 +3120,13 @@
         },
         {
           "_type": "block",
-          "_key": "f19111716b6b",
+          "_key": "e6b58e916684",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "5f02322cff8b",
+              "_key": "3b0798b36b4d",
               "text": "Tell us about breaking changes.",
               "marks": [
                 "strong"
@@ -3173,7 +3134,7 @@
             },
             {
               "_type": "span",
-              "_key": "69a0c1ca9d18",
+              "_key": "38436aba6c8d",
               "text": " If a release renames a flag or changes a command, let us know and we'll update and re-test our guides.",
               "marks": []
             }
@@ -3183,13 +3144,13 @@
         },
         {
           "_type": "block",
-          "_key": "c9b4c4e8d907",
+          "_key": "bd637acbcf47",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "db1be4c48d9b",
+              "_key": "30b252df0ff5",
               "text": "Report a mistake.",
               "marks": [
                 "strong"
@@ -3197,7 +3158,7 @@
             },
             {
               "_type": "span",
-              "_key": "a3cccb2e0f75",
+              "_key": "0e9cd64dd0ea",
               "text": " If a post gets your project wrong, email us and we'll fix it and note the correction.",
               "marks": []
             }
@@ -3207,19 +3168,19 @@
         },
         {
           "_type": "block",
-          "_key": "d7fb443bc7f0",
+          "_key": "86450d2b404e",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "c5a4e3505867",
+              "_key": "2e96003be5b2",
               "href": "https://github.com/nazrulislambhat/fossnoobs"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "59025991a8ed",
+              "_key": "74b7320bbb8f",
               "text": "See exactly what we ran.",
               "marks": [
                 "strong"
@@ -3227,21 +3188,21 @@
             },
             {
               "_type": "span",
-              "_key": "095de1aa3e43",
+              "_key": "b93e8287ec31",
               "text": " Our lab scripts and results are public on ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "287a5150948a",
+              "_key": "59555a4970a9",
               "text": "GitHub",
               "marks": [
-                "c5a4e3505867"
+                "2e96003be5b2"
               ]
             },
             {
               "_type": "span",
-              "_key": "3c2a95e71565",
+              "_key": "9d1bbee09e55",
               "text": ", so you can check a result or suggest a better test.",
               "marks": []
             }
@@ -3251,13 +3212,13 @@
         },
         {
           "_type": "block",
-          "_key": "16901c0b6a98",
+          "_key": "df959b68cbd6",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e01350b31716",
+              "_key": "589d1679ef6d",
               "text": "For distributions",
               "marks": []
             }
@@ -3265,13 +3226,13 @@
         },
         {
           "_type": "block",
-          "_key": "029845752335",
+          "_key": "e88fdae97e54",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "259dab3a4488",
+              "_key": "9804a395640d",
               "text": "Release notice:",
               "marks": [
                 "strong"
@@ -3279,7 +3240,7 @@
             },
             {
               "_type": "span",
-              "_key": "278f73ea4bc2",
+              "_key": "3350a8af3aa7",
               "text": " send us release dates and images ahead of time so we can cover your release in News and review it in Distros.",
               "marks": []
             }
@@ -3289,13 +3250,13 @@
         },
         {
           "_type": "block",
-          "_key": "12e2730dd819",
+          "_key": "284f48c2eabf",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "cd9a26f7f8fd",
+              "_key": "95a47ebdd8b3",
               "text": "Test images:",
               "marks": [
                 "strong"
@@ -3303,7 +3264,7 @@
             },
             {
               "_type": "span",
-              "_key": "98c78c26208e",
+              "_key": "e502ba933570",
               "text": " if your distribution has an official container image, we can add it to the systems our guides are tested on.",
               "marks": []
             }
@@ -3313,13 +3274,13 @@
         },
         {
           "_type": "block",
-          "_key": "4a3b646dc22e",
+          "_key": "c63297190784",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "3f043c9e92b1",
+              "_key": "9f691359d74a",
               "text": "For companies",
               "marks": []
             }
@@ -3327,13 +3288,13 @@
         },
         {
           "_type": "block",
-          "_key": "7c16d30eec14",
+          "_key": "ccbb9cadaff7",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "1e5dbadcd2fe",
+              "_key": "faf5f686d144",
               "text": "Content syndication:",
               "marks": [
                 "strong"
@@ -3341,7 +3302,7 @@
             },
             {
               "_type": "span",
-              "_key": "18b1a0447dc0",
+              "_key": "685f07b13ad0",
               "text": " you may republish a FossNoobs post with credit and a link back to the original. Ask us first for anything beyond a short quote.",
               "marks": []
             }
@@ -3351,19 +3312,19 @@
         },
         {
           "_type": "block",
-          "_key": "6ab3364ca28c",
+          "_key": "8af8e2a6f6de",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "b7f7b7876513",
+              "_key": "73a505afe1f8",
               "href": "/advertise/"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "b27c2dbfac20",
+              "_key": "aef4f4706457",
               "text": "Advertising",
               "marks": [
                 "strong"
@@ -3371,21 +3332,21 @@
             },
             {
               "_type": "span",
-              "_key": "96eeca8b90be",
+              "_key": "0dc1e7488c11",
               "text": " is separate from partnerships. See ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "9251e81a837c",
+              "_key": "c4f60505bff9",
               "text": "advertise",
               "marks": [
-                "b7f7b7876513"
+                "73a505afe1f8"
               ]
             },
             {
               "_type": "span",
-              "_key": "a9ad954aac40",
+              "_key": "c915248c9369",
               "text": ".",
               "marks": []
             }
@@ -3395,33 +3356,33 @@
         },
         {
           "_type": "block",
-          "_key": "f82cf2a660d7",
+          "_key": "a84a8b3f1b69",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "e533362a5e09",
+              "_key": "a59afd118b10",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "c78739df9fc4",
+              "_key": "8c8550bfa154",
               "text": "Email ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "e4e8eccea9cc",
+              "_key": "46a0801fa788",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "e533362a5e09"
+                "a59afd118b10"
               ]
             },
             {
               "_type": "span",
-              "_key": "c63242d03a9f",
+              "_key": "8819079fe891",
               "text": " with the subject line \"Partnership\".",
               "marks": []
             }
@@ -3438,47 +3399,27 @@
       "body": [
         {
           "_type": "block",
-          "_key": "9c0257058f76",
+          "_key": "6280b81911fe",
           "style": "normal",
-          "markDefs": [
-            {
-              "_type": "link",
-              "_key": "7e3bf8157fb1",
-              "href": "https://stacknothing.com"
-            }
-          ],
+          "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "99546bfd4d74",
-              "text": "This policy explains what personal data fossnoobs.com (\"FossNoobs\", \"we\") collects and how we use it. FossNoobs is a publication run by ",
-              "marks": []
-            },
-            {
-              "_type": "span",
-              "_key": "43e797953a0c",
-              "text": "StackNothing",
-              "marks": [
-                "7e3bf8157fb1"
-              ]
-            },
-            {
-              "_type": "span",
-              "_key": "2a233b94d7a3",
-              "text": ", based in India, which is responsible for your data. We follow India's Digital Personal Data Protection Act, 2023, and we aim to treat visitors from other countries to the same standard.",
+              "_key": "87b844a14398",
+              "text": "This policy explains what personal data fossnoobs.com (\"FossNoobs\", \"we\") collects and how we use it. FossNoobs is an independent publication based in India, which is responsible for your data. We follow India's Digital Personal Data Protection Act, 2023, and we aim to treat visitors from other countries to the same standard.",
               "marks": []
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "700d09f616d5",
+          "_key": "7915ee07b695",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "32956c31a7e1",
+              "_key": "2615d4fe348a",
               "text": "The short version",
               "marks": []
             }
@@ -3486,13 +3427,13 @@
         },
         {
           "_type": "block",
-          "_key": "6686b1de9803",
+          "_key": "83aa7dbeb765",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "86fb0132e946",
+              "_key": "597e97dc6877",
               "text": "We don't ask you to create an account and we don't sell personal data.",
               "marks": []
             }
@@ -3502,13 +3443,13 @@
         },
         {
           "_type": "block",
-          "_key": "c0cce1dc8af1",
+          "_key": "d115e69e9532",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "5262f138cbe1",
+              "_key": "cbe375bba1ab",
               "text": "The site sets no cookies and runs no tracking scripts today.",
               "marks": []
             }
@@ -3518,13 +3459,13 @@
         },
         {
           "_type": "block",
-          "_key": "4461f5b05d87",
+          "_key": "358fa254a6ed",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "bbe0723d8e96",
+              "_key": "28b0819e2e22",
               "text": "If you email us, we use your email only to reply.",
               "marks": []
             }
@@ -3534,13 +3475,13 @@
         },
         {
           "_type": "block",
-          "_key": "309cd02de5a6",
+          "_key": "38501e8858dd",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "a5dde48bd2d7",
+              "_key": "5a22a590d098",
               "text": "If we add advertising or analytics, we will update this page first.",
               "marks": []
             }
@@ -3550,13 +3491,13 @@
         },
         {
           "_type": "block",
-          "_key": "b8267d4915f9",
+          "_key": "5b93ead6ea8a",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "9a687e183788",
+              "_key": "1825d032baca",
               "text": "What we collect",
               "marks": []
             }
@@ -3564,13 +3505,13 @@
         },
         {
           "_type": "block",
-          "_key": "5601fb730a14",
+          "_key": "0bfa95274fb0",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "35de61f3f7e0",
+              "_key": "f9d390fd4282",
               "text": "When you visit the site.",
               "marks": [
                 "strong"
@@ -3578,7 +3519,7 @@
             },
             {
               "_type": "span",
-              "_key": "1ab8412ebcbc",
+              "_key": "289ba2aa6d01",
               "text": " The site is hosted on Cloudflare. To deliver pages and protect the site from attacks, Cloudflare processes technical data such as your IP address, browser type, the page requested and the time. We use this only in aggregate form (for example, how many people read a post) and to keep the site secure. Our fonts and images are served from fossnoobs.com itself, so loading a page does not contact Google Fonts or other third parties.",
               "marks": []
             }
@@ -3586,13 +3527,13 @@
         },
         {
           "_type": "block",
-          "_key": "92538beb42e3",
+          "_key": "652c565a05ed",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "0dcf4e531cc6",
+              "_key": "7b5b4eba7399",
               "text": "When you email us.",
               "marks": [
                 "strong"
@@ -3600,7 +3541,7 @@
             },
             {
               "_type": "span",
-              "_key": "c7bb03ee0696",
+              "_key": "f04ce0585c37",
               "text": " We receive your email address, name if you include it, and your message. We use them to reply and to act on your request, such as a correction.",
               "marks": []
             }
@@ -3608,13 +3549,13 @@
         },
         {
           "_type": "block",
-          "_key": "574226baa9f4",
+          "_key": "3eff174e5ac0",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "00584a2a9986",
+              "_key": "fda36448def8",
               "text": "When you follow a link.",
               "marks": [
                 "strong"
@@ -3622,7 +3563,7 @@
             },
             {
               "_type": "span",
-              "_key": "a628c75a2e4b",
+              "_key": "9bd086de8dda",
               "text": " Links to YouTube, X, Instagram, GitHub and other sites take you to services with their own privacy policies.",
               "marks": []
             }
@@ -3630,13 +3571,13 @@
         },
         {
           "_type": "block",
-          "_key": "e72196a476d2",
+          "_key": "5a95a9481494",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "4950ef5b0eca",
+              "_key": "86fd0196e614",
               "text": "Advertising and analytics",
               "marks": []
             }
@@ -3644,33 +3585,33 @@
         },
         {
           "_type": "block",
-          "_key": "2acde023cc5a",
+          "_key": "27498b7a3a18",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "124d573360a2",
+              "_key": "1b4492802dc8",
               "href": "https://adssettings.google.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "8fbf6b0d1ba6",
+              "_key": "787f3204a324",
               "text": "FossNoobs does not show ads yet. If we enable Google AdSense or a similar service, those providers may use cookies and similar technologies to show and measure ads, including personalised ads based on your visits to this and other websites. Before that happens we will update this policy and, where the law requires it, ask for your consent. You will be able to opt out of personalised Google ads at ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "a9c330d9d5aa",
+              "_key": "997eb307355d",
               "text": "Google's Ads Settings",
               "marks": [
-                "124d573360a2"
+                "1b4492802dc8"
               ]
             },
             {
               "_type": "span",
-              "_key": "c00dd5b8a074",
+              "_key": "3a75b4b97bac",
               "text": ".",
               "marks": []
             }
@@ -3678,13 +3619,13 @@
         },
         {
           "_type": "block",
-          "_key": "42bdf0501b6b",
+          "_key": "038cc192560b",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "ac87bdfc5efa",
+              "_key": "a6a6cca58159",
               "text": "How long we keep data",
               "marks": []
             }
@@ -3692,13 +3633,13 @@
         },
         {
           "_type": "block",
-          "_key": "a0e1446f3906",
+          "_key": "e7a257e37037",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "2019c0c7c48e",
+              "_key": "2327d208ff68",
               "text": "Emails are kept for as long as we need them to handle your request and for a reasonable time afterwards for our records, then deleted. Hosting logs are kept by Cloudflare under its own retention rules.",
               "marks": []
             }
@@ -3706,13 +3647,13 @@
         },
         {
           "_type": "block",
-          "_key": "a742b1ded6a3",
+          "_key": "a6dd4bf374dd",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "891dbb2f47ed",
+              "_key": "42211eaf6fd1",
               "text": "Your rights",
               "marks": []
             }
@@ -3720,13 +3661,13 @@
         },
         {
           "_type": "block",
-          "_key": "0bd1abd53ff0",
+          "_key": "e306e3b2baf7",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "2ba1014e2c61",
+              "_key": "cb05d901f196",
               "text": "You can ask us to:",
               "marks": []
             }
@@ -3734,13 +3675,13 @@
         },
         {
           "_type": "block",
-          "_key": "465e70adadda",
+          "_key": "4a626db65888",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "450a25747c22",
+              "_key": "3532320b88df",
               "text": "tell you what personal data we hold about you;",
               "marks": []
             }
@@ -3750,13 +3691,13 @@
         },
         {
           "_type": "block",
-          "_key": "060e66b4fa2f",
+          "_key": "1f556bbb5e25",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "33f4bb57fc51",
+              "_key": "0135be0e0eaf",
               "text": "correct or update it;",
               "marks": []
             }
@@ -3766,13 +3707,13 @@
         },
         {
           "_type": "block",
-          "_key": "82e4353bc8cc",
+          "_key": "b2d8f4765ea6",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "1eebd24d770f",
+              "_key": "bf8d8b5c952f",
               "text": "delete it;",
               "marks": []
             }
@@ -3782,13 +3723,13 @@
         },
         {
           "_type": "block",
-          "_key": "72cf41732e3a",
+          "_key": "b01706e23a95",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "99b8ebc45803",
+              "_key": "1fb35721ff89",
               "text": "withdraw any consent you have given.",
               "marks": []
             }
@@ -3798,33 +3739,33 @@
         },
         {
           "_type": "block",
-          "_key": "a446c105be4a",
+          "_key": "4f9d9dfefc8d",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "15994cf76848",
+              "_key": "6eac30c4edec",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "4017efb6f135",
+              "_key": "558cfd92eb67",
               "text": "Email ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "5a9971e7ae78",
+              "_key": "80a93b10a5ec",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "15994cf76848"
+                "6eac30c4edec"
               ]
             },
             {
               "_type": "span",
-              "_key": "1a5dac2c341b",
+              "_key": "c70e1bec5340",
               "text": " with the subject line \"Privacy\". We will answer within 30 days. If you are not satisfied with our answer, you can complain to the Data Protection Board of India, or to the data protection authority where you live.",
               "marks": []
             }
@@ -3832,13 +3773,13 @@
         },
         {
           "_type": "block",
-          "_key": "5f3966306121",
+          "_key": "4ddef12b1d4f",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "261db971cdd5",
+              "_key": "6c4388240666",
               "text": "Grievance contact",
               "marks": []
             }
@@ -3846,33 +3787,33 @@
         },
         {
           "_type": "block",
-          "_key": "c452dceb2a19",
+          "_key": "50e6dd8b656e",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "f22c731101e9",
+              "_key": "5a2cd3b4e7d2",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "f97c6a8a2b3e",
-              "text": "StackNothing, India. Email: ",
+              "_key": "eb8b9b234c5e",
+              "text": "FossNoobs, India. Email: ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "8bf0dc614111",
+              "_key": "379651be65b1",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "f22c731101e9"
+                "5a2cd3b4e7d2"
               ]
             },
             {
               "_type": "span",
-              "_key": "edc74d62d286",
+              "_key": "8077a986ad9a",
               "text": ".",
               "marks": []
             }
@@ -3880,13 +3821,13 @@
         },
         {
           "_type": "block",
-          "_key": "d84225b4437e",
+          "_key": "f926aecd8683",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "ab204c85b5e1",
+              "_key": "f66845ed6ce4",
               "text": "Children",
               "marks": []
             }
@@ -3894,13 +3835,13 @@
         },
         {
           "_type": "block",
-          "_key": "5f37604eaab2",
+          "_key": "11ac70e58eaa",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "ad9d9be8a52e",
+              "_key": "0853cd15b4b6",
               "text": "FossNoobs is meant for adults. We don't knowingly collect personal data from anyone under 18.",
               "marks": []
             }
@@ -3908,13 +3849,13 @@
         },
         {
           "_type": "block",
-          "_key": "b5cd7b71094c",
+          "_key": "d0651c9bd91b",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "5c5e8790dab8",
+              "_key": "e2ccfad0fdaa",
               "text": "Changes",
               "marks": []
             }
@@ -3922,13 +3863,13 @@
         },
         {
           "_type": "block",
-          "_key": "576dc86a9893",
+          "_key": "e6a858ba8a97",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "eb44cb4b7a59",
+              "_key": "b7c7bc94953a",
               "text": "If we change this policy, we will update the date at the top of this page. For significant changes, we will also say so on the site.",
               "marks": []
             }
@@ -3945,47 +3886,27 @@
       "body": [
         {
           "_type": "block",
-          "_key": "7b21f94a7ecf",
+          "_key": "d3707aa25873",
           "style": "normal",
-          "markDefs": [
-            {
-              "_type": "link",
-              "_key": "69c4adb534c4",
-              "href": "https://stacknothing.com"
-            }
-          ],
+          "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "37aa889d23d9",
-              "text": "These terms apply to your use of fossnoobs.com (\"FossNoobs\"), a publication run by ",
-              "marks": []
-            },
-            {
-              "_type": "span",
-              "_key": "d2cb5df3093f",
-              "text": "StackNothing",
-              "marks": [
-                "69c4adb534c4"
-              ]
-            },
-            {
-              "_type": "span",
-              "_key": "890328941ed3",
-              "text": ", based in India (\"we\", \"us\"). By using the site, you agree to them.",
+              "_key": "1141900bdd98",
+              "text": "These terms apply to your use of fossnoobs.com (\"FossNoobs\"), an independent publication based in India (\"we\", \"us\"). By using the site, you agree to them.",
               "marks": []
             }
           ]
         },
         {
           "_type": "block",
-          "_key": "405ca7db651f",
+          "_key": "da92fbe68e17",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "099157c1a381",
+              "_key": "50ee2a83e2d8",
               "text": "Run commands at your own risk",
               "marks": []
             }
@@ -3993,13 +3914,13 @@
         },
         {
           "_type": "block",
-          "_key": "2ff94facc43d",
+          "_key": "abb8857fb3c2",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "b07d93aef8a0",
+              "_key": "9f920b31a4e0",
               "text": "Our guides show commands and their results from clean test systems on a stated date. Your system may differ: other versions, other packages, other settings. Read commands before you run them, back up anything important, and don't run commands as root on a system you can't afford to break. We are not responsible for damage, data loss or downtime caused by following anything on this site.",
               "marks": []
             }
@@ -4007,13 +3928,13 @@
         },
         {
           "_type": "block",
-          "_key": "4e117ca6112d",
+          "_key": "56883e02d34b",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "79f681104a66",
+              "_key": "080769207e81",
               "text": "Test results",
               "marks": []
             }
@@ -4021,33 +3942,33 @@
         },
         {
           "_type": "block",
-          "_key": "d036fe0e1597",
+          "_key": "933841ae0781",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "12f59f586468",
+              "_key": "f5185db414a1",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "21050ac58fa8",
+              "_key": "7e7a082764f1",
               "text": "A tested guide's result (works, works with a fix, broken) describes what happened in our test systems on the date shown in the guide. Software changes, so results can go out of date. If you see a result that no longer holds, please tell us at ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "cc3de9a75004",
+              "_key": "d6728570726a",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "12f59f586468"
+                "f5185db414a1"
               ]
             },
             {
               "_type": "span",
-              "_key": "bcb02bf31168",
+              "_key": "9dde2b8d0ec9",
               "text": ".",
               "marks": []
             }
@@ -4055,13 +3976,13 @@
         },
         {
           "_type": "block",
-          "_key": "53b220e2cc18",
+          "_key": "172d7c52a1f1",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "350467838086",
+              "_key": "6f631f78488e",
               "text": "Using our content",
               "marks": []
             }
@@ -4069,13 +3990,13 @@
         },
         {
           "_type": "block",
-          "_key": "74bb5ac9b6f9",
+          "_key": "0cf0e4ca1eac",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "ef0f864d6d01",
+              "_key": "b5a55eab4a4d",
               "text": "Commands and code snippets",
               "marks": [
                 "strong"
@@ -4083,7 +4004,7 @@
             },
             {
               "_type": "span",
-              "_key": "25bcb57a2ce8",
+              "_key": "ee83c3c339aa",
               "text": " in our posts may be copied and used freely, including in commercial work.",
               "marks": []
             }
@@ -4093,13 +4014,13 @@
         },
         {
           "_type": "block",
-          "_key": "6797128d0266",
+          "_key": "9a268a12daae",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "389fc4811c55",
+              "_key": "f537cc8b466f",
               "text": "Articles, images and videos",
               "marks": [
                 "strong"
@@ -4107,8 +4028,8 @@
             },
             {
               "_type": "span",
-              "_key": "94ad635815be",
-              "text": " are © StackNothing. You may quote short passages with a link to the original post. To republish more than that, ask us first.",
+              "_key": "a0bb3d8e2314",
+              "text": " are © FossNoobs. You may quote short passages with a link to the original post. To republish more than that, ask us first.",
               "marks": []
             }
           ],
@@ -4117,19 +4038,19 @@
         },
         {
           "_type": "block",
-          "_key": "bb72a24f92da",
+          "_key": "10fa5a622d5e",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "709c17237495",
+              "_key": "8bf4a0065992",
               "href": "https://github.com/nazrulislambhat/fossnoobs"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "b5a444db1699",
+              "_key": "b062df95cd0f",
               "text": "Our test scripts and lab results",
               "marks": [
                 "strong"
@@ -4137,21 +4058,21 @@
             },
             {
               "_type": "span",
-              "_key": "853ef2ae27c2",
+              "_key": "c5181e369318",
               "text": " are public on ",
               "marks": []
             },
             {
               "_type": "span",
-              "_key": "0e149db59fbb",
+              "_key": "b95edc7a4313",
               "text": "GitHub",
               "marks": [
-                "709c17237495"
+                "8bf4a0065992"
               ]
             },
             {
               "_type": "span",
-              "_key": "2d60beb996f9",
+              "_key": "6bb0bff0a6d8",
               "text": ". Ask us before reusing them beyond personal use.",
               "marks": []
             }
@@ -4161,13 +4082,13 @@
         },
         {
           "_type": "block",
-          "_key": "a2783e879291",
+          "_key": "a38a87c1ecef",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "f679f8e08ce2",
+              "_key": "0be605a6f02b",
               "text": "Things you must not do",
               "marks": []
             }
@@ -4175,13 +4096,13 @@
         },
         {
           "_type": "block",
-          "_key": "b1748caa185b",
+          "_key": "ab286808344e",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "a0d96f5d74c8",
+              "_key": "741fd2e7af69",
               "text": "Don't use the site to break the law, attack or overload our servers, or scrape it in a way that harms its performance. Don't present our content as your own.",
               "marks": []
             }
@@ -4189,13 +4110,13 @@
         },
         {
           "_type": "block",
-          "_key": "ee692fa81340",
+          "_key": "ba86fee1d5a7",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "f002fd57abb9",
+              "_key": "7738f0e695be",
               "text": "Links to other sites",
               "marks": []
             }
@@ -4203,13 +4124,13 @@
         },
         {
           "_type": "block",
-          "_key": "579e134294ba",
+          "_key": "526689b11412",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "1ee04fef7617",
+              "_key": "6b1b6b347bab",
               "text": "We link to other websites and projects. We don't control them and are not responsible for their content or practices.",
               "marks": []
             }
@@ -4217,13 +4138,13 @@
         },
         {
           "_type": "block",
-          "_key": "f04567811ca4",
+          "_key": "53cc8cb95656",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "c16e6f7b517c",
+              "_key": "42f274bba438",
               "text": "No warranty",
               "marks": []
             }
@@ -4231,13 +4152,13 @@
         },
         {
           "_type": "block",
-          "_key": "fc0d423aedd9",
+          "_key": "b66619e697cc",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "47030a59a00e",
+              "_key": "fe99cf7d9ef0",
               "text": "The site and its content are provided \"as is\", without warranties of any kind, to the extent the law allows.",
               "marks": []
             }
@@ -4245,13 +4166,13 @@
         },
         {
           "_type": "block",
-          "_key": "430be92b3481",
+          "_key": "d1d03518b0a5",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "45ab34bc3fcb",
+              "_key": "467b854c8744",
               "text": "Limitation of liability",
               "marks": []
             }
@@ -4259,13 +4180,13 @@
         },
         {
           "_type": "block",
-          "_key": "635fb533b72d",
+          "_key": "41d1dff391ba",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "d1595ed42b2a",
+              "_key": "9a143392cfa9",
               "text": "To the extent the law allows, we are not liable for any indirect or consequential loss arising from your use of the site. Nothing in these terms limits liability that cannot be limited by law.",
               "marks": []
             }
@@ -4273,13 +4194,13 @@
         },
         {
           "_type": "block",
-          "_key": "bc262ddc98a3",
+          "_key": "93734d0aa131",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "9422e7706725",
+              "_key": "4e5b38c86a40",
               "text": "Changes",
               "marks": []
             }
@@ -4287,13 +4208,13 @@
         },
         {
           "_type": "block",
-          "_key": "fec7974a9260",
+          "_key": "0ee5b4674f21",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "096720439e80",
+              "_key": "cfadd04d38e1",
               "text": "We may update these terms. The date at the top shows the latest version; continuing to use the site means you accept it.",
               "marks": []
             }
@@ -4301,13 +4222,13 @@
         },
         {
           "_type": "block",
-          "_key": "efb8729cedf7",
+          "_key": "6d09a367ace7",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "e4c344d64e31",
+              "_key": "2210280bfdcb",
               "text": "Law and disputes",
               "marks": []
             }
@@ -4315,13 +4236,13 @@
         },
         {
           "_type": "block",
-          "_key": "ac50fc9a0c98",
+          "_key": "ef209ee88917",
           "style": "normal",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "27246734fb5a",
+              "_key": "fd7d45d4a167",
               "text": "These terms are governed by the laws of India. The courts of Bengaluru, Karnataka have jurisdiction over any dispute.",
               "marks": []
             }
@@ -4329,13 +4250,13 @@
         },
         {
           "_type": "block",
-          "_key": "5d4bdb01a616",
+          "_key": "c76b7d4f811f",
           "style": "h2",
           "markDefs": [],
           "children": [
             {
               "_type": "span",
-              "_key": "d272cecf1863",
+              "_key": "df8847c71bb8",
               "text": "Contact",
               "marks": []
             }
@@ -4343,22 +4264,22 @@
         },
         {
           "_type": "block",
-          "_key": "f64a45046497",
+          "_key": "a1d2df29885b",
           "style": "normal",
           "markDefs": [
             {
               "_type": "link",
-              "_key": "5cb1880d443e",
+              "_key": "609eb7483b88",
               "href": "mailto:hello@fossnoobs.com"
             }
           ],
           "children": [
             {
               "_type": "span",
-              "_key": "aa4c9c5be83b",
+              "_key": "bf1e397ef771",
               "text": "hello@fossnoobs.com",
               "marks": [
-                "5cb1880d443e"
+                "609eb7483b88"
               ]
             }
           ]

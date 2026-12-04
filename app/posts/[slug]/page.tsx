@@ -43,7 +43,7 @@ export default async function PostPage({ params }: Params) {
     description: post.deck,
     datePublished: post.date,
     author: { "@type": "Organization", name: site.nameInline, url: site.url },
-    reviewedBy: { "@type": "Organization", name: "StackNothing", url: site.ownerUrl },
+    reviewedBy: { "@type": "Organization", name: site.nameInline, url: site.url },
   };
 
   return (
@@ -104,7 +104,7 @@ export default async function PostPage({ params }: Params) {
         <aside className="border-t border-line bg-coffee px-5 py-10 text-white md:px-10 md:py-12" aria-label="Reviewer's note">
           <p className="label text-lime-text">Reviewer&apos;s note</p>
           <p className="mt-5 max-w-[60ch] font-serif text-h2 font-light">{post.reviewerNote}</p>
-          <p className="mt-5 label text-label-sm text-white/65">The StackNothing team</p>
+          <p className="mt-5 label text-label-sm text-white/65">The FossNoobs team</p>
         </aside>
       )}
 

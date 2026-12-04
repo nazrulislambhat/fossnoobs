@@ -5,9 +5,7 @@ export const site = {
   description:
     "Linux news, guides, distro reviews and open-source apps for every level, from your first install to the kernel.",
   url: "https://fossnoobs.com",
-  reviewer: "the StackNothing team",
-  owner: "StackNothing",
-  ownerUrl: "https://stacknothing.com",
+  reviewer: "the FossNoobs team",
   country: "India",
   email: "hello@fossnoobs.com",
   social: {

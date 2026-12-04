@@ -44,7 +44,7 @@ export const post = defineType({
     }),
     defineField({ name: "tags", type: "array", of: [{ type: "string" }], group: "story", options: { layout: "tags" } }),
     defineField({ name: "body", type: "body", group: "story", validation: (r) => r.required() }),
-    defineField({ name: "reviewerNote", title: "Note from the StackNothing team", type: "text", rows: 3, group: "story" }),
+    defineField({ name: "reviewerNote", title: "Note from the FossNoobs team", type: "text", rows: 3, group: "story" }),
     defineField({
       name: "hidden",
       title: "Hide from the site",

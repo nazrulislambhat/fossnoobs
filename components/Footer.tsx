@@ -80,7 +80,7 @@ export function Footer() {
       </div>
       <div className="site-frame">
         <div className="flex flex-col gap-4 border-t border-white/30 py-6 text-small text-white/65 md:flex-row md:items-center md:justify-between">
-          <span>© {year} {site.nameInline} is a publication run by <a href={site.ownerUrl} className="underline underline-offset-2 hover:text-orange">{site.owner}</a>.</span>
+          <span>© {year} {site.nameInline}. An independent Linux publication from {site.country}.</span>
           <nav aria-label="Legal">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {[["Privacy", "/privacy/"], ["Terms", "/terms/"], ["Cookies", "/cookies/"], ["Disclosure", "/disclosure/"], ["Editorial policy", "/editorial-policy/"], ["Accessibility", "/accessibility/"]].map(([l, h]) => (
