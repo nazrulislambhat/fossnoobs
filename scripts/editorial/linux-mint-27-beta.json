@@ -2,17 +2,32 @@
   "cover": {
     "section": "news",
     "level": "beginner",
-    "title": "Linux Mint 27 beta is out. <em>Should you try it?</em>"
+    "title": "Linux Mint 27 beta is out. <em>Should you try it?</em>",
+    "theme": "peach",
+    "layout": "stacked",
+    "pickedAt": "2026-12-03T09:11:47.115Z"
   },
   "shots": [
     {
       "name": "should-you",
       "title": "Linux Mint 27 beta: should you install it?",
       "rows": [
-        { "want": "Your only computer, used for work or school", "pick": "Wait" },
-        { "want": "A spare laptop or a virtual machine", "pick": "Try it" },
-        { "want": "You're on Mint 22.3 and happy", "pick": "Wait" },
-        { "want": "You want to report bugs before release", "pick": "Try it" }
+        {
+          "want": "Your only computer, used for work or school",
+          "pick": "Wait"
+        },
+        {
+          "want": "A spare laptop or a virtual machine",
+          "pick": "Try it"
+        },
+        {
+          "want": "You're on Mint 22.3 and happy",
+          "pick": "Wait"
+        },
+        {
+          "want": "You want to report bugs before release",
+          "pick": "Try it"
+        }
       ],
       "footer": "The final release is expected around Christmas."
     }

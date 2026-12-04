@@ -2,7 +2,10 @@
   "cover": {
     "section": "guides",
     "level": "intermediate",
-    "title": "Setting up zoxide in 2026: <em>one command changed on Arch.</em>"
+    "title": "Setting up zoxide in 2026: <em>one command changed on Arch.</em>",
+    "theme": "forest",
+    "layout": "hero",
+    "pickedAt": "2026-12-02T09:11:47.115Z"
   },
   "shots": []
 }
