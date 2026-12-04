@@ -7,6 +7,7 @@
 //   public/images/<slug>/cover.jpg     1920x1080 thumbnail and social image
 //   media/<slug>/cover-4k.png          3840x2160 master for social posts
 //   media/<slug>/instagram.jpg         2160x2700 (4:5) feed post for Instagram
+//   public/images/<slug>/instagram.jpg 1080x1350 copy at a public URL for Buffer
 //   public/images/<slug>/<shot>.png    in-article charts (2x)
 import fs from "node:fs";
 import path from "node:path";
@@ -33,71 +34,70 @@ body { font-family: Fustat, sans-serif; -webkit-font-smoothing: antialiased; col
 .mono { font-family: "Geist Mono", monospace; text-transform: uppercase; }
 `;
 
+// Thumbnails: title, section, level, the wordmark and a big penguin. Nothing else.
+const symbol = fs.readFileSync(path.join(root, "public/logo-symbol.svg"), "utf8").replace(/<title>.*?<\/title>/, "");
+const SECTIONS = { "start-here": "Start Here", news: "News", guides: "Guides", distros: "Distros", apps: "Apps", "deep-dives": "Deep Dives" };
+const LEVELS = { beginner: ["Beginner", 1], intermediate: ["Intermediate", 2], advanced: ["Advanced", 3] };
+
+function chips(c, size) {
+  const [label, n] = LEVELS[c.level] ?? [null, 0];
+  const dots = "●".repeat(n) + "○".repeat(3 - n);
+  return `<div class="chips" style="font-size:${size}px">
+    <span class="chip cat">${esc(SECTIONS[c.section] ?? c.section)}</span>
+    ${label ? `<span class="chip lvl"><span class="dots">${dots}</span>${label}</span>` : ""}
+  </div>`;
+}
+
+const thumbCss = `
+  .chips { display: flex; gap: 0.6em; font-family: "Geist Mono", monospace; text-transform: uppercase; letter-spacing: 0.02em; }
+  .chip { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.35em 0.7em; line-height: 1; }
+  .chip.cat { background: #ffd5ba; color: #0d0b08; }
+  .chip.lvl { border: 2px solid #0d0b08; color: #0d0b08; }
+  .chip .dots { letter-spacing: -0.12em; }
+  h1 { font-family: Newsreader, serif; font-weight: 300; letter-spacing: -0.015em; color: #0d0b08; }
+  h1 em { font-style: normal; color: #a04308; }
+  .frame { position: absolute; border: 2px solid #d5d1ca; pointer-events: none; }
+  .big svg { width: 100%; height: 100%; display: block; }
+`;
+
 function coverHtml(c) {
-  const cards = c.cards
-    .map(
-      (k, i) => `<div class="card ${k.pick ? "pick" : ""}">
-        <span class="n mono">0${i + 1}</span>
-        <span class="name">${esc(k.name)}</span>
-        <span class="note mono">${esc(k.note)}</span>
-      </div>`,
-    )
-    .join("");
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}
-    html, body { width: 1920px; height: 1080px; background: #f1efeb; overflow: hidden; }
-    .wrap { display: grid; grid-template-columns: 1fr 820px; gap: 90px; height: 100%; padding: 110px; }
-    .left { display: flex; flex-direction: column; }
-    .eyebrow { font-size: 26px; color: #595956; display: flex; align-items: center; gap: 16px; }
-    .sq { width: 22px; height: 22px; background: #fe6200; }
-    h1 { margin-top: 60px; font-family: Newsreader, serif; font-weight: 300; font-size: 104px; line-height: 1.06; letter-spacing: -0.01em; }
-    h1 em { font-style: normal; color: #a04308; }
-    .logo { margin-top: auto; height: 64px; }
-    .logo svg { height: 64px; width: auto; }
-    .right { display: flex; flex-direction: column; justify-content: center; gap: 16px; }
-    .card { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 20px; background: #fff; border: 1px solid #e3e2e1; padding: 26px 30px; }
-    .card .n { font-size: 20px; color: #595956; }
-    .card .name { font-family: Newsreader, serif; font-size: 46px; font-weight: 400; }
-    .card .note { font-size: 18px; color: #595956; text-align: right; }
-    .card.pick { background: #200b00; border-color: #200b00; color: #fff; }
-    .card.pick .n, .card.pick .note { color: #c9cc38; }
-  </style></head><body><div class="wrap">
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}${thumbCss}
+    html, body { width: 1920px; height: 1080px; background: #f1efeb; overflow: hidden; position: relative; }
+    .frame { inset: 48px; }
+    .left { position: absolute; left: 140px; top: 140px; bottom: 140px; width: 1060px; display: flex; flex-direction: column; }
+    h1 { margin-top: 56px; font-size: 112px; line-height: 1.04; }
+    .logo { margin-top: auto; height: 72px; }
+    .logo svg { height: 72px; width: auto; display: block; }
+    .big { position: absolute; right: 170px; top: 150px; width: 470px; height: 780px; }
+  </style></head><body>
+    <div class="frame"></div>
     <div class="left">
-      <div class="eyebrow mono"><span class="sq"></span>FossNoobs · ${esc(c.label)}</div>
+      ${chips(c, 30)}
       <h1>${c.title}</h1>
       <div class="logo">${logo}</div>
     </div>
-    <div class="right">${cards}</div>
-  </div></body></html>`;
+    <div class="big">${symbol}</div>
+  </body></html>`;
 }
 
 function instagramHtml(c) {
-  const cards = c.cards
-    .map((k, i) => `<div class="card ${k.pick ? "pick" : ""}"><span class="n mono">0${i + 1}</span><span class="name">${esc(k.name)}</span><span class="note mono">${esc(k.note)}</span></div>`)
-    .join("");
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}
-    html, body { width: 1080px; height: 1350px; background: #f1efeb; overflow: hidden; }
-    .wrap { display: flex; flex-direction: column; height: 100%; padding: 80px 72px 64px; }
-    .eyebrow { font-size: 22px; color: #595956; display: flex; align-items: center; gap: 14px; }
-    .sq { width: 18px; height: 18px; background: #fe6200; }
-    h1 { margin-top: 56px; font-family: Newsreader, serif; font-weight: 300; font-size: 108px; line-height: 1.06; letter-spacing: -0.01em; }
-    h1 em { font-style: normal; color: #a04308; }
-    .sub { margin-top: 40px; font-size: 30px; line-height: 1.4; color: #3a3835; max-width: 860px; }
-    .cards { margin-top: auto; display: grid; gap: 12px; }
-    .card { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 16px; background: #fff; border: 1px solid #e3e2e1; padding: 20px 24px; }
-    .card .n { font-size: 17px; color: #595956; }
-    .card .name { font-family: Newsreader, serif; font-size: 38px; }
-    .card .note { font-size: 15px; color: #595956; text-align: right; }
-    .card.pick { background: #200b00; border-color: #200b00; color: #fff; }
-    .card.pick .n, .card.pick .note { color: #c9cc38; }
-    .logo { margin-top: 44px; height: 48px; }
-    .logo svg { height: 48px; width: auto; }
-  </style></head><body><div class="wrap">
-    <div class="eyebrow mono"><span class="sq"></span>FossNoobs · ${esc(c.label)}</div>
-    <h1>${c.title}</h1>
-    ${c.sub ? `<p class="sub">${esc(c.sub)}</p>` : ""}
-    <div class="cards">${cards}</div>
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${css}${thumbCss}
+    html, body { width: 1080px; height: 1350px; background: #f1efeb; overflow: hidden; position: relative; }
+    .frame { inset: 32px; }
+    .top { position: absolute; left: 88px; right: 88px; top: 96px; }
+    h1 { margin-top: 48px; font-size: 96px; line-height: 1.05; }
+    .logo { position: absolute; left: 88px; bottom: 96px; height: 56px; }
+    .logo svg { height: 56px; width: auto; display: block; }
+    .big { position: absolute; right: 96px; bottom: 90px; width: 370px; height: 613px; }
+  </style></head><body>
+    <div class="frame"></div>
+    <div class="top">
+      ${chips(c, 24)}
+      <h1>${c.title}</h1>
+    </div>
     <div class="logo">${logo}</div>
-  </div></body></html>`;
+    <div class="big">${symbol}</div>
+  </body></html>`;
 }
 
 function chooserHtml(s) {
@@ -148,6 +148,8 @@ const cover = coverHtml(spec.cover);
 await render(cover, path.join(outWeb, "cover.jpg"), { width: 1920, height: 1080, scale: 1, type: "jpeg" });
 await render(cover, path.join(outMedia, "cover-4k.png"), { width: 1920, height: 1080, scale: 2, type: "png" });
 await render(instagramHtml(spec.cover), path.join(outMedia, "instagram.jpg"), { width: 1080, height: 1350, scale: 2, type: "jpeg" });
+// Public copy so Buffer can fetch it for Instagram.
+await render(instagramHtml(spec.cover), path.join(outWeb, "instagram.jpg"), { width: 1080, height: 1350, scale: 1, type: "jpeg" });
 for (const shot of spec.shots ?? []) {
   await render(chooserHtml(shot), path.join(outWeb, `${shot.name}.png`), { width: 1200, scale: 2, type: "png", element: ".grid" });
 }
