@@ -36,22 +36,53 @@ body { font-family: Fustat, sans-serif; -webkit-font-smoothing: antialiased; col
 
 // Thumbnails: title, section, level, the wordmark and a big penguin. Nothing else.
 const symbol = fs.readFileSync(path.join(root, "public/logo-symbol.svg"), "utf8").replace(/<title>.*?<\/title>/, "");
-const logoDark = fs.readFileSync(path.join(root, "public/logo-dark.svg"), "utf8");
-// Light penguin for the dark variant: the coffee body becomes paper.
-const symbolLight = symbol.replaceAll("#200B00", "#F1EFEB");
+const recolor = (svg, body, accent) => svg.replaceAll("#200B00", body).replaceAll("#F1EFEB", body).replaceAll("#FE6200", accent);
 
 /*
- * Variants. Rule: every 4th post (4th, 8th, 12th…) uses "alt"; the rest use "paper".
- * Set "variant" in the spec's cover; the daily task works it out from the post count in Sanity.
+ * Thumbnail looks are picked at random per post so the social feed doesn't look the same
+ * every day. A colour theme and a layout are chosen from the lists below, never repeating the
+ * previous post's theme or layout. The pick is saved back into scripts/editorial/<slug>.json
+ * (cover.theme, cover.layout) so re-rendering a post keeps its look. Set either field by hand
+ * to force a look. No blue backgrounds, on purpose.
  */
+const THEMES = {
+  paper:   { bg: "#f1efeb", ink: "#0d0b08", em: "#a04308", frame: "#d5d1ca", cat: ["#ffd5ba", "#0d0b08"], lvl: "#0d0b08", body: "#200B00", acc: "#FE6200", word: "#200B00" },
+  coffee:  { bg: "#200b00", ink: "#ffffff", em: "#fe6200", frame: "rgba(255,255,255,0.18)", cat: ["#ffd5ba", "#0d0b08"], lvl: "#ffffff", body: "#F1EFEB", acc: "#FE6200", word: "#F1EFEB" },
+  orange:  { bg: "#fe6200", ink: "#200b00", em: "#ffffff", frame: "rgba(32,11,0,0.25)", cat: ["#200b00", "#ffffff"], lvl: "#200b00", body: "#200B00", acc: "#F1EFEB", word: "#200B00", wordAcc: "#F1EFEB" },
+  peach:   { bg: "#ffd5ba", ink: "#200b00", em: "#a04308", frame: "rgba(32,11,0,0.2)", cat: ["#200b00", "#ffd5ba"], lvl: "#200b00", body: "#200B00", acc: "#FE6200", word: "#200B00" },
+  forest:  { bg: "#17392a", ink: "#f1efeb", em: "#ffb27a", frame: "rgba(255,255,255,0.18)", cat: ["#ffd5ba", "#0d0b08"], lvl: "#f1efeb", body: "#F1EFEB", acc: "#FE6200", word: "#F1EFEB" },
+  mustard: { bg: "#f4c542", ink: "#200b00", em: "#8a3300", frame: "rgba(32,11,0,0.22)", cat: ["#200b00", "#f4c542"], lvl: "#200b00", body: "#200B00", acc: "#E04E00", word: "#200B00", wordAcc: "#E04E00" },
+  plum:    { bg: "#3a1730", ink: "#fbf3ee", em: "#ff9a6b", frame: "rgba(255,255,255,0.18)", cat: ["#ffd5ba", "#0d0b08"], lvl: "#fbf3ee", body: "#FBF3EE", acc: "#FE6200", word: "#FBF3EE" },
+  sage:    { bg: "#dfe5d3", ink: "#1b2a1f", em: "#a04308", frame: "rgba(27,42,31,0.18)", cat: ["#1b2a1f", "#dfe5d3"], lvl: "#1b2a1f", body: "#1B2A1F", acc: "#FE6200", word: "#1B2A1F" },
+};
+const LAYOUTS = ["classic", "hero", "stacked"];
+
+// Old specs used "variant": "alt" (dark coffee) or "paper".
 function theme(c) {
-  return c.variant === "alt"
-    ? { bg: "#200b00", ink: "#ffffff", em: "#fe6200", frame: "rgba(255,255,255,0.18)", chipLvl: "#ffffff", wordmark: logoDark, penguin: symbolLight }
-    : { bg: "#f1efeb", ink: "#0d0b08", em: "#a04308", frame: "#d5d1ca", chipLvl: "#0d0b08", wordmark: logo, penguin: symbol };
+  const name = c.theme ?? (c.variant === "alt" ? "coffee" : "paper");
+  const t = THEMES[name] ?? THEMES.paper;
+  return { ...t, wordmark: recolor(logo, t.word, t.wordAcc ?? "#FE6200"), penguin: recolor(symbol, t.body, t.acc) };
 }
 function themeCss(t) {
   return `html, body { background: ${t.bg} !important; } h1 { color: ${t.ink} !important; } h1 em { color: ${t.em} !important; }
-    .frame { border-color: ${t.frame} !important; } .chip.lvl { border-color: ${t.chipLvl} !important; color: ${t.chipLvl} !important; }`;
+    .frame { border-color: ${t.frame} !important; } .chip.lvl { border-color: ${t.lvl} !important; color: ${t.lvl} !important; }
+    .chip.cat { background: ${t.cat[0]} !important; color: ${t.cat[1]} !important; }`;
+}
+
+// Seeded pick from the slug, skipping the previous post's theme and layout.
+function pickLook(slug) {
+  let h = 2166136261;
+  for (const ch of slug) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  const rand = () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) >>> 0) / 4294967296);
+  const dir = path.join(root, "scripts/editorial");
+  const prev = fs.readdirSync(dir)
+    .filter((f) => f.endsWith(".json") && f !== `${slug}.json`)
+    .map((f) => { const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); return { at: j.cover?.pickedAt ?? "", c: j.cover ?? {} }; })
+    .sort((a, b) => (a.at < b.at ? 1 : -1))[0]?.c ?? {};
+  const prevTheme = prev.theme ?? (prev.variant === "alt" ? "coffee" : "paper");
+  const themes = Object.keys(THEMES).filter((n) => n !== prevTheme);
+  const layouts = LAYOUTS.filter((n) => n !== prev.layout);
+  return { theme: themes[Math.floor(rand() * themes.length)], layout: layouts[Math.floor(rand() * layouts.length)] };
 }
 const SECTIONS = { "start-here": "Start Here", news: "News", guides: "Guides", distros: "Distros", apps: "Apps", "deep-dives": "Deep Dives" };
 const LEVELS = { beginner: ["Beginner", 1], intermediate: ["Intermediate", 2], advanced: ["Advanced", 3] };
@@ -87,8 +118,13 @@ function coverHtml(c) {
     .logo { margin-top: auto; height: 72px; }
     .logo svg { height: 72px; width: auto; display: block; }
     .big { position: absolute; right: 170px; top: 150px; width: 470px; height: 780px; }
+    .hero .left { width: 1240px; } .hero h1 { font-size: 124px; }
+    .hero .big { right: -60px; top: 330px; width: 520px; height: 860px; }
+    .stacked .left { top: 120px; bottom: 130px; width: 1180px; justify-content: flex-end; }
+    .stacked h1 { margin-top: 36px; font-size: 104px; } .stacked .logo { position: absolute; top: 0; margin: 0; }
+    .stacked .big { right: 150px; top: 120px; width: 300px; height: 497px; }
     ${themeCss(t)}
-  </style></head><body>
+  </style></head><body class="${c.layout ?? "classic"}">
     <div class="frame"></div>
     <div class="left">
       ${chips(c, 30)}
@@ -109,8 +145,11 @@ function instagramHtml(c) {
     .logo { position: absolute; left: 88px; bottom: 96px; height: 56px; }
     .logo svg { height: 56px; width: auto; display: block; }
     .big { position: absolute; right: 96px; bottom: 90px; width: 370px; height: 613px; }
+    .hero h1 { font-size: 104px; } .hero .big { right: -70px; bottom: -40px; width: 470px; height: 779px; }
+    .stacked .top { top: auto; bottom: 200px; } .stacked .big { left: 88px; right: auto; top: 96px; bottom: auto; width: 250px; height: 414px; }
+    .stacked .logo { left: auto; right: 88px; }
     ${themeCss(t)}
-  </style></head><body>
+  </style></head><body class="${c.layout ?? "classic"}">
     <div class="frame"></div>
     <div class="top">
       ${chips(c, 24)}
@@ -165,6 +204,14 @@ async function render(html, file, { width, height, scale, type, element }) {
   console.log("wrote", path.relative(root, file));
 }
 
+if (!spec.cover.theme || !spec.cover.layout) {
+  const look = pickLook(slug);
+  spec.cover.theme ??= look.theme;
+  spec.cover.layout ??= look.layout;
+  spec.cover.pickedAt = new Date().toISOString();
+  fs.writeFileSync(path.join(root, "scripts/editorial", `${slug}.json`), JSON.stringify(spec, null, 2) + "\n");
+  console.log("look:", spec.cover.theme, "/", spec.cover.layout);
+}
 const cover = coverHtml(spec.cover);
 await render(cover, path.join(outWeb, "cover.jpg"), { width: 1920, height: 1080, scale: 1, type: "jpeg" });
 await render(cover, path.join(outMedia, "cover-4k.png"), { width: 1920, height: 1080, scale: 2, type: "png" });
