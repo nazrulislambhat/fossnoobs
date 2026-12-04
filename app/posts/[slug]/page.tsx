@@ -51,13 +51,13 @@ export default async function PostPage({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="site-frame section-y">
-      <div className="panel mx-auto max-w-article">
+      <div className="panel w-full">
       <header className="px-5 py-10 md:px-10 md:py-12">
         <div className="flex flex-wrap gap-2">
           <CategoryTag slug={post.section} linked />
           <LevelTag level={post.level} />
         </div>
-        <h1 className="mt-6 font-serif text-h1 font-light">{post.title}</h1>
+        <h1 className="mt-6 max-w-[24ch] font-serif text-h1 font-light">{post.title}</h1>
         {post.deck && <p className="mt-5 max-w-[60ch] text-[1.125rem] text-ink-muted">{post.deck}</p>}
         <p className="mt-6 font-mono text-label-sm uppercase text-ink-muted">
           <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min · Reviewed by {site.reviewer}

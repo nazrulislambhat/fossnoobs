@@ -22,7 +22,7 @@ export default async function SitePageRoute({ params }: Params) {
   if (!p) notFound();
   return (
     <article className="site-frame section-y">
-      <div className="panel mx-auto max-w-article">
+      <div className="panel w-full">
       <header className="border-b border-line px-5 py-10 md:px-10 md:py-12">
         <p className="label text-ink-muted">{p.eyebrow}</p>
         <h1 className="mt-4 font-serif text-display font-light">{p.title}</h1>
