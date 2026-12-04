@@ -12,19 +12,25 @@ export function CoffeePanel({
 }: {
   id?: string;
   eyebrow: string;
-  line1: string;
-  line2: string;
+  line1?: string;
+  line2?: string;
   children?: React.ReactNode;
 }) {
   return (
     <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="band-flush bg-coffee text-white">
       <div className="site-frame section-y" data-reveal>
-        <p className="label text-lime-text">{eyebrow}</p>
-        <h2 id={id ? `${id}-title` : undefined} className="mt-6 font-serif text-display font-light">
-          {line1}
-          <br />
-          <span className="text-orange">{line2}</span>
-        </h2>
+        {line1 ? (
+          <>
+            <p className="label text-lime-text">{eyebrow}</p>
+            <h2 id={id ? `${id}-title` : undefined} className="mt-6 font-serif text-display font-light">
+              {line1}
+              <br />
+              <span className="text-orange">{line2}</span>
+            </h2>
+          </>
+        ) : (
+          <h2 id={id ? `${id}-title` : undefined} className="label text-lime-text">{eyebrow}</h2>
+        )}
         {children && <div className="mt-8">{children}</div>}
       </div>
     </section>
@@ -33,8 +39,8 @@ export function CoffeePanel({
 
 export function FollowPanel() {
   return (
-    <CoffeePanel id="follow" eyebrow="Follow FossNoobs" line1="From noob" line2="to root.">
-      <p className="max-w-[48ch] text-white/65">Short Linux tips, news and how-tos on YouTube, X and Instagram, and a heads-up when a new post goes live.</p>
+    <CoffeePanel id="follow" eyebrow="Follow FossNoobs">
+      <p className="-mt-2 max-w-[48ch] text-white/65">Short Linux tips, news and how-tos on YouTube, X and Instagram, and a heads-up when a new post goes live.</p>
       <ul className="mt-8 flex flex-wrap gap-3">
         <li><a className="btn-primary" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
         <li><a className="btn-on-dark" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>

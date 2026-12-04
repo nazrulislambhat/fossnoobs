@@ -13,18 +13,10 @@ export default async function Home() {
 
   return (
     <>
-      <section aria-labelledby="intro-title" className="site-frame section-y">
-        <p className="label text-ink-muted">FossNoobs · From noob to root</p>
-        <h1 id="intro-title" className="mt-4 max-w-[22ch] font-serif text-display font-light">
-          Linux for everyone, from your first install <span className="text-orange-deep">to the kernel.</span>
-        </h1>
-        <p className="mt-5 max-w-[60ch] text-[1.125rem] text-ink-muted">
-          News, guides, distro reviews and open-source apps, each marked Beginner, Intermediate or Advanced, so you always know where to start.
-        </p>
-      </section>
+      <h1 className="sr-only">FossNoobs: Linux news, guides, distro reviews and open-source apps</h1>
 
       {lead && (
-        <section aria-labelledby="latest-title" className="band">
+        <section aria-labelledby="latest-title" className="site-frame section-y">
           <h2 id="latest-title" className="section-title">Latest</h2>
           <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
             <FeaturedCard post={lead} />
