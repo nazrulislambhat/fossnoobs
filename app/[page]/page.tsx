@@ -1,3 +1,4 @@
+import { SocialSidebar } from "@/components/SocialSidebar";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Body } from "@/components/Body";
@@ -28,8 +29,11 @@ export default async function SitePageRoute({ params }: Params) {
         <h1 className="mt-4 font-serif text-display font-light">{p.title}</h1>
         <p className="mt-5 font-mono text-label-sm uppercase text-ink-muted">Last updated <time dateTime={p.updated}>{formatDate(p.updated)}</time></p>
       </header>
-      <div className="prose-fn max-w-none px-5 py-10 md:px-10 md:py-12 [&>*]:max-w-[70ch]">
-        <Body body={p.body} />
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="prose-fn max-w-none px-5 py-10 md:px-10 md:py-12 [&>*]:max-w-[70ch]">
+          <Body body={p.body} />
+        </div>
+        <SocialSidebar />
       </div>
       </div>
     </article>

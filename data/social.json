@@ -1,0 +1,46 @@
+{
+  "updatedAt": "2026-12-04",
+  "instagram": {
+    "handle": "fossnoobs",
+    "url": "https://www.instagram.com/fossnoobs",
+    "followers": null,
+    "posts": [
+      {
+        "image": "/images/linux-mint-27-beta/instagram.jpg",
+        "alt": "Linux Mint 27 beta is out. Should you try it?",
+        "href": "/posts/linux-mint-27-beta/",
+        "date": "2026-12-04"
+      },
+      {
+        "image": "/images/pop-os-26-04-lts-released/instagram.jpg",
+        "alt": "Pop!_OS 26.04 LTS is out. Which download is yours?",
+        "href": "/posts/pop-os-26-04-lts-released/",
+        "date": "2026-12-02"
+      }
+    ]
+  },
+  "x": {
+    "handle": "fossnoobs",
+    "url": "https://x.com/fossnoobs",
+    "followers": null,
+    "posts": [
+      {
+        "text": "Linux Mint 27 beta is out 🐧 First Mint on Ubuntu 26.04: full Wayland support, a new installer, and new Mint-made apps.\n\nShould you install it now, or wait for the Christmas release? 👇",
+        "href": "/posts/linux-mint-27-beta/",
+        "date": "2026-12-04"
+      },
+      {
+        "text": "Pop!_OS 26.04 LTS is out 🐧 Built on Ubuntu 26.04 with the COSMIC desktop.\n\nThere are 4 downloads: Intel/AMD, Nvidia, ARM, ARM + Nvidia. Here's how to pick yours, and what's new 👇",
+        "href": "/posts/pop-os-26-04-lts-released/",
+        "date": "2026-12-02"
+      }
+    ]
+  },
+  "youtube": {
+    "handle": "fossnoobs",
+    "url": "https://www.youtube.com/@fossnoobs",
+    "subscribers": null,
+    "blurb": "Short Linux tips, news and how-tos, from your first install to the terminal.",
+    "videos": []
+  }
+}

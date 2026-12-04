@@ -5,6 +5,7 @@ import { PostCard } from "@/components/PostCard";
 import { Thumb } from "@/components/Thumb";
 import { Body } from "@/components/Body";
 import { formatDate, getAllPosts, getPost } from "@/lib/posts";
+import { SocialSidebar } from "@/components/SocialSidebar";
 import { site } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -96,8 +97,11 @@ export default async function PostPage({ params }: Params) {
         </section>
       )}
 
-      <div className="prose-fn max-w-none px-5 py-10 md:px-10 md:py-12 [&>*]:max-w-[70ch]">
-        <Body body={post.body} />
+      <div className="grid lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div className="prose-fn max-w-none px-5 py-10 md:px-10 md:py-12 [&>*]:max-w-[70ch]">
+          <Body body={post.body} />
+        </div>
+        <SocialSidebar />
       </div>
 
       {post.reviewerNote && (
