@@ -23,7 +23,7 @@ export default async function CategoryPage({ params }: Params) {
   const posts = await getPostsByCategory(cat.slug);
 
   return (
-    <div className="site-frame py-14 md:py-20">
+    <div className="site-frame section-y">
       <header className="max-w-[48rem]">
         <p className="label text-ink-muted">Section</p>
         <h1 className="mt-4 font-serif text-display font-light">{cat.label}</h1>

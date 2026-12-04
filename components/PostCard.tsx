@@ -28,7 +28,7 @@ export function PostCard({ post }: { post: PostMeta }) {
       <div className="aspect-[16/10] overflow-hidden border-b border-line">
         <Thumb post={post} />
       </div>
-      <div className="flex flex-1 flex-col gap-3 p-5">
+      <div className="flex flex-1 flex-col gap-3 p-5 md:p-6">
         <Meta post={post} />
         <Title post={post} className="text-h3 line-clamp-2" />
         <div className="mt-auto flex items-center justify-between gap-3 pt-2">
@@ -50,7 +50,7 @@ export function FeaturedCard({ post }: { post: PostMeta }) {
       <div className="aspect-[16/10] overflow-hidden border-b border-line">
         <Thumb post={post} size="large" priority />
       </div>
-      <div className="flex flex-1 flex-col gap-4 p-6 md:p-8">
+      <div className="flex flex-1 flex-col gap-4 p-5 md:p-6">
         <Meta post={post} />
         <Title post={post} className="text-h2 md:text-[2rem]" />
         {post.deck && <p className="max-w-[60ch] text-ink-muted">{post.deck}</p>}
@@ -73,7 +73,7 @@ export function SideCard({ post }: { post: PostMeta }) {
       <div className="aspect-[16/10] overflow-hidden border-b border-line sm:border-b-0 sm:border-r">
         <Thumb post={post} size="small" />
       </div>
-      <div className="flex flex-col gap-3 p-5">
+      <div className="flex flex-col gap-3 p-5 md:p-6">
         <Title post={post} className="text-h3 line-clamp-3" />
         <Meta post={post} />
         <div><CategoryTag slug={post.section} /></div>

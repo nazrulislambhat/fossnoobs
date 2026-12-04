@@ -13,7 +13,7 @@ export default async function Home() {
 
   return (
     <>
-      <section aria-labelledby="intro-title" className="site-frame py-14 md:py-20">
+      <section aria-labelledby="intro-title" className="site-frame section-y">
         <p className="label text-ink-muted">FossNoobs · From noob to root</p>
         <h1 id="intro-title" className="mt-4 max-w-[22ch] font-serif text-display font-light">
           Linux for everyone, from your first install <span className="text-orange-deep">to the kernel.</span>
@@ -49,7 +49,7 @@ export default async function Home() {
         <h2 id="sections-title" className="section-title mb-8">Explore</h2>
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {categories.map((c) => (
-            <li key={c.slug} className="card flex flex-col p-6" data-reveal>
+            <li key={c.slug} className="card flex flex-col p-5 md:p-6" data-reveal>
               <h3 className="font-serif text-h2 font-light">
                 <Link href={`/category/${c.slug}/`} className="title-link after:absolute after:inset-0">{c.label}</Link>
               </h3>

@@ -50,9 +50,9 @@ export default async function PostPage({ params }: Params) {
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="px-3 py-4 sm:px-5 sm:py-10 md:px-10 md:py-14">
+      <div className="site-frame section-y">
       <div className="panel mx-auto max-w-article">
-      <header className="px-5 py-8 sm:px-6 sm:py-10 md:px-12 md:py-14">
+      <header className="px-5 py-10 md:px-10 md:py-12">
         <div className="flex flex-wrap gap-2">
           <CategoryTag slug={post.section} linked />
           <LevelTag level={post.level} />
@@ -71,7 +71,7 @@ export default async function PostPage({ params }: Params) {
       )}
 
       {post.testedOn.length > 0 && (
-        <section aria-label="Test results" className="mx-5 mt-8 border border-line bg-paper sm:mx-6 sm:mt-10 md:mx-12">
+        <section aria-label="Test results" className="mx-5 mt-10 border border-line bg-paper md:mx-10">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
             <p className="label text-label-sm">✓ Tested in the FossNoobs lab · {formatDate(post.date)}</p>
             {post.verdict && <VerdictTag verdict={post.verdict} />}
@@ -96,12 +96,12 @@ export default async function PostPage({ params }: Params) {
         </section>
       )}
 
-      <div className="prose-fn max-w-none px-5 py-10 sm:px-6 sm:py-12 md:px-12 md:py-14 [&>*]:max-w-[70ch]">
+      <div className="prose-fn max-w-none px-5 py-10 md:px-10 md:py-12 [&>*]:max-w-[70ch]">
         <Body body={post.body} />
       </div>
 
       {post.reviewerNote && (
-        <aside className="border-t border-line bg-coffee px-6 py-10 text-white md:px-12 md:py-14" aria-label="Reviewer's note">
+        <aside className="border-t border-line bg-coffee px-5 py-10 text-white md:px-10 md:py-12" aria-label="Reviewer's note">
           <p className="label text-lime-text">Reviewer&apos;s note</p>
           <p className="mt-5 max-w-[60ch] font-serif text-h2 font-light">{post.reviewerNote}</p>
           <p className="mt-5 label text-label-sm text-white/65">The StackNothing team</p>

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="site-frame py-14 md:py-20">
+    <div className="site-frame section-y">
       <div className="border border-line bg-coffee px-6 py-16 text-white md:p-16">
         <p className="font-mono text-label text-lime-text">$ cat page: No such file or directory</p>
         <h1 className="mt-6 font-serif text-display font-light">

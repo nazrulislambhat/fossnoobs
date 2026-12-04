@@ -36,6 +36,23 @@ body { font-family: Fustat, sans-serif; -webkit-font-smoothing: antialiased; col
 
 // Thumbnails: title, section, level, the wordmark and a big penguin. Nothing else.
 const symbol = fs.readFileSync(path.join(root, "public/logo-symbol.svg"), "utf8").replace(/<title>.*?<\/title>/, "");
+const logoDark = fs.readFileSync(path.join(root, "public/logo-dark.svg"), "utf8");
+// Light penguin for the dark variant: the coffee body becomes paper.
+const symbolLight = symbol.replaceAll("#200B00", "#F1EFEB");
+
+/*
+ * Variants. Rule: every 4th post (4th, 8th, 12th…) uses "alt"; the rest use "paper".
+ * Set "variant" in the spec's cover; the daily task works it out from the post count in Sanity.
+ */
+function theme(c) {
+  return c.variant === "alt"
+    ? { bg: "#200b00", ink: "#ffffff", em: "#fe6200", frame: "rgba(255,255,255,0.18)", chipLvl: "#ffffff", wordmark: logoDark, penguin: symbolLight }
+    : { bg: "#f1efeb", ink: "#0d0b08", em: "#a04308", frame: "#d5d1ca", chipLvl: "#0d0b08", wordmark: logo, penguin: symbol };
+}
+function themeCss(t) {
+  return `html, body { background: ${t.bg} !important; } h1 { color: ${t.ink} !important; } h1 em { color: ${t.em} !important; }
+    .frame { border-color: ${t.frame} !important; } .chip.lvl { border-color: ${t.chipLvl} !important; color: ${t.chipLvl} !important; }`;
+}
 const SECTIONS = { "start-here": "Start Here", news: "News", guides: "Guides", distros: "Distros", apps: "Apps", "deep-dives": "Deep Dives" };
 const LEVELS = { beginner: ["Beginner", 1], intermediate: ["Intermediate", 2], advanced: ["Advanced", 3] };
 
@@ -61,6 +78,7 @@ const thumbCss = `
 `;
 
 function coverHtml(c) {
+  const t = theme(c);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${css}${thumbCss}
     html, body { width: 1920px; height: 1080px; background: #f1efeb; overflow: hidden; position: relative; }
     .frame { inset: 48px; }
@@ -69,18 +87,20 @@ function coverHtml(c) {
     .logo { margin-top: auto; height: 72px; }
     .logo svg { height: 72px; width: auto; display: block; }
     .big { position: absolute; right: 170px; top: 150px; width: 470px; height: 780px; }
+    ${themeCss(t)}
   </style></head><body>
     <div class="frame"></div>
     <div class="left">
       ${chips(c, 30)}
       <h1>${c.title}</h1>
-      <div class="logo">${logo}</div>
+      <div class="logo">${t.wordmark}</div>
     </div>
-    <div class="big">${symbol}</div>
+    <div class="big">${t.penguin}</div>
   </body></html>`;
 }
 
 function instagramHtml(c) {
+  const t = theme(c);
   return `<!doctype html><html><head><meta charset="utf-8"><style>${css}${thumbCss}
     html, body { width: 1080px; height: 1350px; background: #f1efeb; overflow: hidden; position: relative; }
     .frame { inset: 32px; }
@@ -89,14 +109,15 @@ function instagramHtml(c) {
     .logo { position: absolute; left: 88px; bottom: 96px; height: 56px; }
     .logo svg { height: 56px; width: auto; display: block; }
     .big { position: absolute; right: 96px; bottom: 90px; width: 370px; height: 613px; }
+    ${themeCss(t)}
   </style></head><body>
     <div class="frame"></div>
     <div class="top">
       ${chips(c, 24)}
       <h1>${c.title}</h1>
     </div>
-    <div class="logo">${logo}</div>
-    <div class="big">${symbol}</div>
+    <div class="logo">${t.wordmark}</div>
+    <div class="big">${t.penguin}</div>
   </body></html>`;
 }
 

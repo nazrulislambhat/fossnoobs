@@ -18,7 +18,7 @@ export function CoffeePanel({
 }) {
   return (
     <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="band-flush bg-coffee text-white">
-      <div className="px-5 py-14 md:p-16" data-reveal>
+      <div className="site-frame section-y" data-reveal>
         <p className="label text-lime-text">{eyebrow}</p>
         <h2 id={id ? `${id}-title` : undefined} className="mt-6 font-serif text-display font-light">
           {line1}
@@ -48,7 +48,7 @@ export function Footer() {
   const year = new Date().getFullYear();
   return (
     <footer className="border-t border-white/15 bg-coffee text-white">
-      <div className="site-frame grid gap-12 py-16 md:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div className="site-frame section-y grid gap-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" aria-label={`${site.nameInline} home`}><Wordmark dark className="h-10" /></Link>
           <p className="mt-4 max-w-[36ch] text-small text-white/65">{site.description}</p>
