@@ -43,7 +43,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {latest && (
           <AnnouncementBar
             href={`/posts/${latest.slug}/`}
-            text={`New: ${latest.title}.`}
+            text={`New: ${latest.title}${/[.?!]$/.test(latest.title) ? "" : "."}`}
           />
         )}
         <Header />
