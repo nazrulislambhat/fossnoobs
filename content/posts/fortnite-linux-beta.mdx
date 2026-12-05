@@ -1,0 +1,54 @@
+---
+title: "Fortnite is now playable on Linux in beta: who can play, and what you need"
+deck: "Epic has opened a Linux beta of Fortnite, running through its new Linux launcher and a rebuilt anti-cheat. It works on several popular distros, but not on the Steam Deck, and it needs Secure Boot switched on."
+date: 2026-12-05
+section: news
+level: beginner
+tags: [fortnite, gaming, epic-games, easy-anti-cheat, proton, secure-boot]
+image: /images/fortnite-linux-beta/cover.jpg
+imageAlt: "FossNoobs cover: Fortnite is on Linux in beta. Can you play it? News, Beginner."
+reviewerNote: "Details were checked against GamingOnLinux, OMG! Ubuntu and Phoronix coverage of Epic's announcement, all published on 2 December 2026. We haven't run Fortnite in the FossNoobs lab."
+draft: true
+---
+
+Fortnite can now be played on Linux. Epic Games opened a [Linux beta](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) on 2 December 2026. You install it through the Epic Games Launcher, which now has a Linux version, and the game runs with a new version of Epic's anti-cheat built for Linux. There are limits for now. You need Secure Boot switched on, tournaments aren't supported yet, and the Steam Deck can't run it.
+
+Fortnite was one of the biggest games Linux players couldn't touch, so this is a real change, not just a bit of news for gaming fans.
+
+## What's new
+
+**A Linux launcher.** In October, Epic released a preview of its Epic Games Launcher that runs natively on Linux. That launcher is now how you get Fortnite. Install the game from it, and it sets up the anti-cheat for you.
+
+**It's the Windows game, run through Proton.** Epic hasn't made a separate Linux version of Fortnite. The Windows game runs through Proton, the compatibility layer that lets Windows games run on Linux. It's the same tool Steam uses for thousands of games.
+
+**A rebuilt anti-cheat.** The thing that kept Fortnite off Linux was Easy Anti-Cheat, Epic's system for catching cheaters. The new Linux version, which Epic calls Easy Anti-Cheat v2, doesn't install its own kernel module. A kernel module is a piece of code loaded into the core of the operating system. Instead, it relies on security features already in the standard Linux kernel, plus a background service that only runs while Fortnite is open.
+
+**Secure Boot is required.** The catch is that the new anti-cheat needs Secure Boot switched on, using a key Epic recognises. Secure Boot is a firmware setting that checks your computer only starts trusted software. Many Linux users switch it off when they first install, so you may need to turn it back on. OMG! Ubuntu reports that setup can also mean changing settings in your computer's firmware and making a small boot configuration change. Epic's player guide covers the details.
+
+## Which distros work?
+
+Epic says it has tested Fortnite with the new anti-cheat on **Bazzite, CachyOS, Fedora, Omarchy and Ubuntu**. Other distros that meet its requirements should also work, but those five are the ones Epic has checked. GamingOnLinux tried it on Fedora's KDE edition and reported that everything seemed to work.
+
+**Not the Steam Deck.** The Steam Deck and Valve's Steam Machine are left out. Epic says they don't support the Secure Boot features the anti-cheat relies on. Epic says it will support Valve's devices if Valve adds Secure Boot support and signs SteamOS, or helps find another way to handle anti-cheat on Linux. In Epic's words: "The ball is in Valve's court." GamingOnLinux advises Deck owners not to try workarounds on SteamOS themselves.
+
+**No tournaments yet.** Epic says tournaments have extra requirements that aren't supported yet, so competitive events are off the table during the beta.
+
+## Should you install it?
+
+<Shot
+  src="/images/fortnite-linux-beta/should-you.png"
+  alt="A chart with five rows. Fedora, Ubuntu, Bazzite, CachyOS or Omarchy on a desktop or laptop: try it. Another distro: check Epic's guide. Steam Deck or another SteamOS device: not yet. You want to play tournaments: not yet. You'd rather not touch firmware settings: wait."
+  caption="The beta works best on the five distros Epic has tested."
+/>
+
+If you play Fortnite and run one of the tested distros on a desktop or laptop, it's worth a go. You're no longer stuck with Windows or cloud streaming just for this one game. Expect a few rough edges, since this is a beta and things are still being ironed out.
+
+If you've never opened your computer's firmware settings, take it slowly. Turning on Secure Boot is usually straightforward, but read Epic's guide first, especially if you dual-boot with Windows or have changed boot settings before.
+
+If you're on a Steam Deck, there's nothing to do yet. That depends on Valve.
+
+## What it means for Linux gaming
+
+Anti-cheat has been the main reason big online multiplayer games skip Linux. Epic says it plans to offer the new Linux anti-cheat to other game developers once it's ready, and Fortnite is its first big test. If that works, more games that use Easy Anti-Cheat could follow.
+
+For now, the advice is simple. If you're on a tested distro and happy to switch on Secure Boot, try the beta. If not, wait and see how it develops over the next few months.

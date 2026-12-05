@@ -1,0 +1,39 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "beginner",
+    "title": "Fortnite is on Linux in beta. <em>Can you play it?</em>",
+    "theme": "mustard",
+    "layout": "hero",
+    "pickedAt": "2026-12-05T03:23:24.533Z"
+  },
+  "shots": [
+    {
+      "name": "should-you",
+      "title": "Fortnite on Linux: should you try the beta?",
+      "rows": [
+        {
+          "want": "Fedora, Ubuntu, Bazzite, CachyOS or Omarchy on a PC",
+          "pick": "Try it"
+        },
+        {
+          "want": "Another Linux distro",
+          "pick": "Check Epic's guide"
+        },
+        {
+          "want": "Steam Deck or another SteamOS device",
+          "pick": "Not yet"
+        },
+        {
+          "want": "You want to play tournaments",
+          "pick": "Not yet"
+        },
+        {
+          "want": "You'd rather not touch firmware settings",
+          "pick": "Wait"
+        }
+      ],
+      "footer": "Secure Boot must be switched on for the new anti-cheat."
+    }
+  ]
+}
