@@ -1,46 +1,65 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-06",
   "instagram": {
     "handle": "fossnoobs",
     "url": "https://www.instagram.com/fossnoobs",
-    "followers": null,
+    "followers": 0,
     "posts": [
+      {
+        "image": "/images/parrot-os-7-5-released/instagram.jpg",
+        "alt": "Parrot OS 7.5 is out with a new Hyprland edition",
+        "href": "/posts/parrot-os-7-5-released/",
+        "date": "2026-12-06"
+      },
+      {
+        "image": "/images/fortnite-linux-beta/instagram.jpg",
+        "alt": "Fortnite is now playable on Linux in beta",
+        "href": "/posts/fortnite-linux-beta/",
+        "date": "2026-12-06"
+      },
       {
         "image": "/images/linux-mint-27-beta/instagram.jpg",
         "alt": "Linux Mint 27 beta is out. Should you try it?",
         "href": "/posts/linux-mint-27-beta/",
-        "date": "2026-12-04"
+        "date": "2026-12-06"
       },
       {
         "image": "/images/pop-os-26-04-lts-released/instagram.jpg",
         "alt": "Pop!_OS 26.04 LTS is out. Which download is yours?",
         "href": "/posts/pop-os-26-04-lts-released/",
-        "date": "2026-12-02"
+        "date": "2026-12-06"
+      },
+      {
+        "image": "/images/zoxide-retest/instagram.jpg",
+        "alt": "Setting up zoxide in 2026",
+        "href": "/posts/zoxide-retest/",
+        "date": "2026-12-06"
       }
     ]
   },
   "x": {
     "handle": "fossnoobs",
     "url": "https://x.com/fossnoobs",
-    "followers": null,
+    "followers": 1,
     "posts": [
       {
-        "text": "Linux Mint 27 beta is out 🐧 First Mint on Ubuntu 26.04: full Wayland support, a new installer, and new Mint-made apps.\n\nShould you install it now, or wait for the Christmas release? 👇",
-        "href": "/posts/linux-mint-27-beta/",
-        "date": "2026-12-04"
+        "text": "Parrot OS 7.5 is out with an official Hyprland edition and Linux kernel 7.2.\nSee what's new, which edition suits you, and how 7.4 users upgrade without reinstalling.",
+        "href": "/posts/parrot-os-7-5-released/",
+        "date": "2026-12-06"
       },
       {
-        "text": "Pop!_OS 26.04 LTS is out 🐧 Built on Ubuntu 26.04 with the COSMIC desktop.\n\nThere are 4 downloads: Intel/AMD, Nvidia, ARM, ARM + Nvidia. Here's how to pick yours, and what's new 👇",
-        "href": "/posts/pop-os-26-04-lts-released/",
-        "date": "2026-12-02"
+        "text": "Fortnite is now playable on Linux in beta 🐧 via Epic's new Linux launcher and a rebuilt anti-cheat.\nFind out which distros work, why you need Secure Boot, and why the Steam Deck is left out.",
+        "href": "/posts/fortnite-linux-beta/",
+        "date": "2026-12-06"
       }
     ]
   },
   "youtube": {
     "handle": "fossnoobs",
     "url": "https://www.youtube.com/@fossnoobs",
-    "subscribers": null,
+    "subscribers": 4,
     "blurb": "Short Linux tips, news and how-tos, from your first install to the terminal.",
     "videos": []
-  }
+  },
+  "countsUpdated": "2026-12-06"
 }

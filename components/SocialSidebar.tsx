@@ -6,7 +6,7 @@ import { formatDate } from "@/lib/format";
  * Sidebar for articles and pages: Instagram, X and YouTube widgets.
  * Static on purpose: no third-party embed scripts (fast pages, no tracking, no consent banner).
  * Content comes from data/social.json, which the social poster task updates after each post.
- * Follower counts show only when set in that file.
+ * Follower counts come from data/social.json (countsUpdated); update them there.
  */
 
 type Video = { id: string; title: string; date?: string };
@@ -14,38 +14,100 @@ type Post = { image?: string; alt?: string; text?: string; href: string; date: s
 
 const fmt = (n: number) => new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 }).format(n);
 
-function Avatar({ size = 44 }: { size?: number }) {
+type Platform = "instagram" | "x" | "youtube";
+
+/* Platform logos in their own brand colours (inline SVG: no requests). */
+const PLATFORM: Record<Platform, { name: string; button: string; badge: React.ReactNode }> = {
+  instagram: {
+    name: "Instagram",
+    // Solid magenta for the button (white text passes AA); the full gradient is on the logo.
+    button: "bg-[#C13584] hover:bg-[#9e2b6c] border-transparent text-white",
+    badge: (
+      <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
+        <defs>
+          <radialGradient id="ig-grad" cx="0.3" cy="1.07" r="1.2">
+            <stop offset="0" stopColor="#FDF497" />
+            <stop offset="0.08" stopColor="#FDF497" />
+            <stop offset="0.45" stopColor="#FD5949" />
+            <stop offset="0.6" stopColor="#D6249F" />
+            <stop offset="0.9" stopColor="#285AEB" />
+          </radialGradient>
+        </defs>
+        <rect width="40" height="40" rx="10" fill="url(#ig-grad)" />
+        <rect x="9" y="9" width="22" height="22" rx="6.5" fill="none" stroke="#fff" strokeWidth="2.6" />
+        <circle cx="20" cy="20" r="5.4" fill="none" stroke="#fff" strokeWidth="2.6" />
+        <circle cx="26.6" cy="13.4" r="1.6" fill="#fff" />
+      </svg>
+    ),
+  },
+  x: {
+    name: "X",
+    button: "bg-black hover:bg-[#333] border-transparent text-white dark:bg-white dark:text-black dark:hover:bg-[#ddd]",
+    badge: (
+      <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#000" />
+        <path fill="#fff" d="M26.2 10h3.3l-7.2 8.2 8.5 11.2h-6.6l-5.2-6.8-5.9 6.8H9.8l7.7-8.8L9.4 10h6.8l4.7 6.2zm-1.2 17.4h1.8L15.1 11.9h-2z" />
+      </svg>
+    ),
+  },
+  youtube: {
+    name: "YouTube",
+    // YouTube red darkened slightly so white button text passes AA.
+    button: "bg-[#CC0000] hover:bg-[#a30000] border-transparent text-white",
+    badge: (
+      <svg viewBox="0 0 40 40" className="h-10 w-10" aria-hidden="true">
+        <rect width="40" height="40" rx="10" fill="#FF0000" />
+        <path fill="#fff" d="M16 13.5v13l11-6.5z" />
+      </svg>
+    ),
+  },
+};
+
+/** Widget header: platform logo, name and handle, then the follower count. */
+function Profile({ platform, handle, url, count, countLabel, cta }: { platform: Platform; handle: string; url: string; count: number | null; countLabel: string; cta: string }) {
+  const p = PLATFORM[platform];
   return (
-    <span className="flex shrink-0 items-center justify-center rounded-control border border-border bg-accent-soft" style={{ width: size, height: size }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo-symbol.svg" alt="" className="h-[60%] w-auto" />
-    </span>
+    <div className="grid gap-4">
+      <div className="flex items-center gap-3">
+        <a href={url} target="_blank" rel="me noopener" className="shrink-0 rounded-[10px]" aria-label={`FossNoobs on ${p.name}`}>{p.badge}</a>
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold leading-tight">{p.name}</p>
+          <p className="truncate text-caption text-fg-muted">@{handle}</p>
+        </div>
+        {count != null && (
+          <p className="text-right leading-none">
+            {count > 0 ? (
+              <>
+                <span className="block font-display text-h3 font-semibold text-fg">{fmt(count)}</span>
+                <span className="text-caption text-fg-muted">{count === 1 ? countLabel.replace(/s$/, "") : countLabel}</span>
+              </>
+            ) : (
+              <span className="text-caption text-fg-muted">New account</span>
+            )}
+          </p>
+        )}
+      </div>
+      <a href={url} target="_blank" rel="me noopener" className={`btn btn-sm w-full ${p.button}`} aria-label={`${cta} FossNoobs on ${p.name}`}>
+        {count === 0 ? `Be our first ${platform === "youtube" ? "subscriber" : "follower"}` : `${cta} @${handle}`}
+      </a>
+    </div>
   );
 }
 
-function Profile({ platform, handle, url, count, countLabel, cta }: { platform: string; handle: string; url: string; count: number | null; countLabel: string; cta: string }) {
+/** FossNoobs avatar (the penguin head), used on post previews. */
+function Avatar({ size = 24 }: { size?: number }) {
   return (
-    <div className="flex items-center gap-3">
-      <Avatar />
-      <div className="min-w-0 flex-1">
-        <p className="font-medium leading-tight">FossNoobs</p>
-        <p className="truncate text-caption text-fg-muted">
-          @{handle}
-          {count != null && <> · <span className="text-fg">{fmt(count)}</span> {countLabel}</>}
-        </p>
-      </div>
-      <a href={url} target="_blank" rel="me noopener" className="btn-primary btn-sm shrink-0" aria-label={`${cta} FossNoobs on ${platform}`}>
-        {cta}
-      </a>
-    </div>
+    <span className="flex shrink-0 items-center justify-center rounded-full bg-coffee" style={{ width: size, height: size }}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/icon-192.png" alt="" className="h-full w-full rounded-full" />
+    </span>
   );
 }
 
 function Widget({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section aria-label={title} className="rounded-card border border-border bg-surface p-5">
-      <h2 className="label text-fg-muted">{title}</h2>
-      <div className="mt-5">{children}</div>
+      {children}
     </section>
   );
 }
@@ -61,7 +123,7 @@ export function SocialSidebar() {
   return (
     <aside aria-label="FossNoobs on social media" className="grid content-start gap-6">
       <Widget title="Instagram">
-        <Profile platform="Instagram" handle={ig.handle} url={ig.url} count={ig.followers} countLabel="followers" cta="Follow" />
+        <Profile platform="instagram" handle={ig.handle} url={ig.url} count={ig.followers} countLabel="followers" cta="Follow" />
         {igPosts.length > 0 && (
           <ul className="mt-5 grid grid-cols-3 gap-1.5">
             {igPosts.map((p) => (
@@ -77,7 +139,7 @@ export function SocialSidebar() {
       </Widget>
 
       <Widget title="X">
-        <Profile platform="X" handle={x.handle} url={x.url} count={x.followers} countLabel="followers" cta="Follow" />
+        <Profile platform="x" handle={x.handle} url={x.url} count={x.followers} countLabel="followers" cta="Follow" />
         {xPosts.length > 0 && (
           <ul className="mt-5 grid gap-3">
             {xPosts.map((p) => (
@@ -99,7 +161,7 @@ export function SocialSidebar() {
       </Widget>
 
       <Widget title="YouTube">
-        <Profile platform="YouTube" handle={yt.handle} url={`${yt.url}?sub_confirmation=1`} count={yt.subscribers} countLabel="subscribers" cta="Subscribe" />
+        <Profile platform="youtube" handle={yt.handle} url={`${yt.url}?sub_confirmation=1`} count={yt.subscribers} countLabel="subscribers" cta="Subscribe" />
         {videos.length > 0 ? (
           <ul className="mt-5 grid gap-3">
             {videos.slice(0, 2).map((v) => (
