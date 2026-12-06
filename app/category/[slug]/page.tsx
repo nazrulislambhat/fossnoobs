@@ -24,6 +24,11 @@ export default async function CategoryPage({ params }: Params) {
 
   return (
     <div className="site-frame section-y">
+      {/* Section banner: the section's abstract art (decorative), so every section has a visual, posts or not. */}
+      <div className="mb-10 aspect-[16/7] overflow-hidden border border-line bg-white md:aspect-[21/6]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/images/sections/${cat.slug}.jpg`} alt="" width={1920} height={1080} fetchPriority="high" className="h-full w-full object-cover" />
+      </div>
       <header className="max-w-[48rem]">
         <p className="label text-ink-muted">Section</p>
         <h1 className="mt-4 heading text-display">{cat.label}</h1>

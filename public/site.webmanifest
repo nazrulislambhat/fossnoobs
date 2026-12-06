@@ -1,7 +1,7 @@
 {
   "name": "FossNoobs",
   "short_name": "FossNoobs",
-  "description": "From Noob to Root. Linux news, guides, distros and apps for every level.",
+  "description": "Linux news, tested guides, distro picks and open-source apps for every level.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F1EFEB",
@@ -18,8 +18,19 @@
       "type": "image/png"
     },
     {
+      "src": "/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    },
+    {
       "src": "/icon-maskable-512.png",
       "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-maskable-1024.png",
+      "sizes": "1024x1024",
       "type": "image/png",
       "purpose": "maskable"
     }
