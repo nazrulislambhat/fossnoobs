@@ -31,9 +31,27 @@ const css = `
 fs.writeFileSync(path.join(pub, "logo-light.svg"), logoSvg({ theme: "light" }));
 fs.writeFileSync(path.join(pub, "logo-dark.svg"), logoSvg({ theme: "dark" }));
 fs.writeFileSync(path.join(pub, "logo-symbol.svg"), symbolSvg());
+fs.writeFileSync(path.join(pub, "favicon.svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><title>FossNoobs</title><rect width="64" height="64" rx="12" fill="${COLORS.ink}"/><g transform="translate(9.2 5.9) scale(1.03)">${symbolPaths({ body: COLORS.paper })}</g></svg>`);
 console.log("wrote public/logo-light.svg, logo-dark.svg, logo-symbol.svg");
 
 /* ---------- Building blocks ---------- */
+// Icon in the thumbnail style: abstract art ground + the penguin on a rounded plate.
+// `art: false` drops the art (used at favicon sizes, where it would only be noise).
+function artIconSvg(px, { palette = "coffee", motif = "pills", plate = COLORS.ink, body = COLORS.paper, accent = COLORS.orange, plateShare = 0.6, share = 0.42, art = true, seed = "fossnoobs-icon" } = {}) {
+  const ground = art ? artSvg({ width: px, height: px, palette, motif, seed }).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") : "";
+  const p = px * plateShare, o = (px - p) / 2;
+  const h = px * share, s = h / 53, x = px / 2 - 22 * s, y = px / 2 - 34.5 * s;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${px} ${px}">${ground}<rect x="${o}" y="${o}" width="${p}" height="${p}" rx="${p * 0.14}" fill="${plate}"/><g transform="translate(${x} ${y}) scale(${s})">${symbolPaths({ body, accent })}</g></svg>`;
+}
+const ICON = { palette: "coffee", motif: "pills" };
+const ALT_ORANGE = { palette: "orange", motif: "diamonds", plate: COLORS.ink };
+const ALT_PEACH = { palette: "peach", motif: "pills", plate: COLORS.paper, body: COLORS.ink };
+
+// Pure-art banner (thumbnail format: no text, no logo).
+function artBannerHtml(w, h, motif, seed) {
+  return page(artSvg({ width: w, height: h, palette: "coffee", motif, seed }), "svg { display: block; }");
+}
+
 // Square icon: paper penguin on coffee. `size` = symbol height as a share of the canvas.
 function iconSvg(px, { share = 0.6, bg = COLORS.ink, body = COLORS.paper, accent = COLORS.orange } = {}) {
   const h = px * share;
@@ -78,23 +96,23 @@ async function shot(html, file, w, h, { scale = 1, type = "png", omitBackground 
 }
 const svgPage = (svg, bg = "transparent") => page(svg, `body { background: ${bg}; } svg { display: block; }`);
 
-// App and favicon icons.
-for (const [file, px, share] of [
-  ["apple-touch-icon.png", 180, 0.62],
-  ["icon-192.png", 192, 0.62],
-  ["icon-512.png", 512, 0.62],
-  ["icon-1024.png", 1024, 0.62],
-  ["icon-maskable-512.png", 512, 0.46],
-  ["icon-maskable-1024.png", 1024, 0.46],
-  ["favicon-48.png", 48, 0.7],
-  ["favicon-32.png", 32, 0.72],
-  ["favicon-16.png", 16, 0.78],
-]) await shot(svgPage(iconSvg(px, { share })), path.join(pub, file), px, px);
+// App icons: art + plate. Favicons: plate only (art is noise at 16-48px).
+for (const [file, px, opts] of [
+  ["apple-touch-icon.png", 180, { ...ICON }],
+  ["icon-192.png", 192, { ...ICON }],
+  ["icon-512.png", 512, { ...ICON }],
+  ["icon-1024.png", 1024, { ...ICON }],
+  ["icon-maskable-512.png", 512, { ...ICON, plateShare: 0.5, share: 0.34 }],
+  ["icon-maskable-1024.png", 1024, { ...ICON, plateShare: 0.5, share: 0.34 }],
+  ["favicon-48.png", 48, { art: false, plateShare: 1, share: 0.74 }],
+  ["favicon-32.png", 32, { art: false, plateShare: 1, share: 0.76 }],
+  ["favicon-16.png", 16, { art: false, plateShare: 1, share: 0.8 }],
+]) await shot(svgPage(artIconSvg(px, opts)), path.join(pub, file), px, px);
 
-// Profile pictures (4K-class, 2048px; platforms crop to a circle, so the mark stays inside 70%).
-await shot(svgPage(iconSvg(1024, { share: 0.56 })), path.join(kit, "profile-coffee-2048.png"), 1024, 1024, { scale: 2 });
-await shot(svgPage(iconSvg(1024, { share: 0.56, bg: COLORS.orange, body: COLORS.ink, accent: COLORS.paper })), path.join(kit, "profile-orange-2048.png"), 1024, 1024, { scale: 2 });
-await shot(svgPage(iconSvg(1024, { share: 0.56, bg: COLORS.paper, body: COLORS.ink, accent: COLORS.orange })), path.join(kit, "profile-paper-2048.png"), 1024, 1024, { scale: 2 });
+// Profile pictures (2048px). Platforms crop to a circle; the plate stays inside it.
+await shot(svgPage(artIconSvg(1024, { ...ICON })), path.join(kit, "profile-coffee-2048.png"), 1024, 1024, { scale: 2 });
+await shot(svgPage(artIconSvg(1024, { ...ALT_ORANGE })), path.join(kit, "profile-orange-2048.png"), 1024, 1024, { scale: 2 });
+await shot(svgPage(artIconSvg(1024, { ...ALT_PEACH })), path.join(kit, "profile-peach-2048.png"), 1024, 1024, { scale: 2 });
 
 // Logo PNGs (transparent, 3840px wide) and the symbol (2048px tall).
 const logoPng = (theme) => svgPage(logoSvg({ theme }).replace(/width="[\d.]+" height="64"/, `width="1920" height="${(1920 / LOGO_WIDTH) * 64}"`));
@@ -106,19 +124,26 @@ await shot(svgPage(symbolSvg().replace('width="44" height="64"', 'width="704" he
 await shot(bannerHtml({ w: 1500, h: 500, motif: "globe", seed: "x-header", logoH: 54, pad: 40,
   headline: "Linux, explained<br><em>from noob to root.</em>", sub: "news · tested guides · distro picks · daily",
   textBox: "left: 96px; top: 70px; width: 720px; height: 300px" }).replace("h1 {", "h1 { font-size: 52px;").replace("p {", "p { font-size: 17px;"),
-  path.join(kit, "x-header-3000x1000.png"), 1500, 500, { scale: 2 });
+  path.join(kit, "x-header-with-logo-3000x1000.png"), 1500, 500, { scale: 2 });
 
 // YouTube banner: 2560x1440 is YouTube's size; text sits in the 1546x423 safe area. Also a 3840x2160 master.
 const yt = bannerHtml({ w: 2560, h: 1440, motif: "pills", seed: "yt-banner", logoH: 120, pad: 70, align: "center",
   headline: "Linux, explained <em>from noob to root.</em>", sub: "news · tested guides · distro picks · new videos weekly",
   textBox: "left: 507px; top: 508px; width: 1546px; height: 423px" }).replace("h1 {", "h1 { font-size: 86px; white-space: nowrap;").replace("p {", "p { font-size: 32px;");
-await shot(yt, path.join(kit, "youtube-banner-2560x1440.png"), 2560, 1440);
-await shot(yt, path.join(kit, "youtube-banner-3840x2160.png"), 2560, 1440, { scale: 1.5 });
+await shot(yt, path.join(kit, "youtube-banner-with-logo-2560x1440.png"), 2560, 1440);
 
-// Default social image (Open Graph / X card): 1200x630 spec, rendered at 2400x1260.
+
+// Default social image with the logo (kept as an extra; the site uses the pure-art one below).
 await shot(bannerHtml({ w: 1200, h: 630, motif: "dots", seed: "og-default", logoH: 44, pad: 34,
   headline: "Linux news, tested guides and distro picks <em>for every level.</em>", sub: "fossnoobs.com",
   textBox: "left: 72px; top: 0; width: 640px; height: 630px" }).replace("h1 {", "h1 { font-size: 50px;").replace("p {", "p { font-size: 18px;"),
-  path.join(pub, "og-default.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
+  path.join(kit, "og-with-logo-2400x1260.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
+
+// Thumbnail-format headers and default social image: pure abstract art, no text.
+await shot(artBannerHtml(1500, 500, "pills", "x-header"), path.join(kit, "x-header-3000x1000.png"), 1500, 500, { scale: 2 });
+await shot(artBannerHtml(2560, 1440, "globe", "yt-banner"), path.join(kit, "youtube-banner-2560x1440.png"), 2560, 1440);
+await shot(artBannerHtml(2560, 1440, "globe", "yt-banner"), path.join(kit, "youtube-banner-3840x2160.png"), 2560, 1440, { scale: 1.5 });
+await shot(artBannerHtml(1200, 630, "dots", "og-default"), path.join(pub, "og-default.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
+await shot(artBannerHtml(1920, 1080, "dots", "og-default"), path.join(kit, "og-default-3840x2160.jpg"), 1920, 1080, { scale: 2, type: "jpeg" });
 
 await browser.close();
