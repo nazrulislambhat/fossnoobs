@@ -39,9 +39,12 @@ fs.writeFileSync(path.join(pub, "safari-pinned-tab.svg"),
 console.log("wrote public/logo-light.svg, logo-dark.svg, logo-symbol.svg, favicon.svg, safari-pinned-tab.svg");
 
 /* ---------- Square icon: the mark centred on a solid ground ---------- */
-function iconSvg(px, { bg = COLORS.ink, head = COLORS.paper, beak = COLORS.orange, eye, share = 0.62, radius = 0 } = {}) {
+// The head (circle at 24,24 in the mark) is centred; the beak sticks out to the right.
+// `center: "mark"` centres the whole mark instead (used for tiny favicons, where it fits better).
+function iconSvg(px, { bg = COLORS.ink, head = COLORS.paper, beak = COLORS.orange, eye, share = 0.62, radius = 0, center = "head" } = {}) {
   const w = px * share, s = w / MARK.w;
-  const x = (px - w) / 2, y = (px - MARK.h * s) / 2;
+  const x = center === "head" ? px / 2 - 24 * s : (px - w) / 2;
+  const y = center === "head" ? px / 2 - 24 * s : (px - MARK.h * s) / 2;
   const ground = radius ? `<rect width="${px}" height="${px}" rx="${px * radius}" fill="${bg}"/>` : `<rect width="${px}" height="${px}" fill="${bg}"/>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${px} ${px}">${ground}<g transform="translate(${x} ${y}) scale(${s})">${markPaths({ head, beak, eye: eye ?? bg })}</g></svg>`;
 }
@@ -86,7 +89,7 @@ const svgPage = (svg) => page(svg, "body { background: transparent; }");
 for (const [file, px, share] of [["apple-touch-icon.png", 180, 0.62], ["icon-192.png", 192, 0.62], ["icon-512.png", 512, 0.62], ["icon-1024.png", 1024, 0.62], ["icon-maskable-512.png", 512, 0.5], ["icon-maskable-1024.png", 1024, 0.5]])
   await shot(svgPage(iconSvg(px, { share })), path.join(pub, file), px, px);
 // favicon.ico layers: rounded coffee tile so it reads on light and dark tabs.
-for (const px of [16, 32, 48]) await shot(svgPage(iconSvg(px, { share: 0.78, radius: 0.2 })), path.join(kit, `favicon-${px}.png`), px, px, { transparent: true });
+for (const px of [16, 32, 48]) await shot(svgPage(iconSvg(px, { share: 0.78, radius: 0.2, center: "mark" })), path.join(kit, `favicon-${px}.png`), px, px, { transparent: true });
 
 // Profile pictures, 2048px. Platforms crop to a circle; the mark sits well inside it.
 for (const [name, opts] of Object.entries(PROFILES))
