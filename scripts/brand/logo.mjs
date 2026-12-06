@@ -1,5 +1,5 @@
-// FossNoobs logo lockup: penguin-F symbol + "fossnoobs" wordmark (Geist Mono SemiBold, outlined)
-// + an orange terminal cursor. Pure SVG strings; colours are parameters.
+// FossNoobs logo: the penguin-head mark + "foss" (ink) "noobs" (orange) wordmark in Inter ExtraBold.
+// Pure SVG strings built from code; colours are parameters.
 import fs from "node:fs";
 import path from "node:path";
 
@@ -8,40 +8,42 @@ const W = JSON.parse(fs.readFileSync(path.join(here, "wordmark.json"), "utf8"));
 
 export const COLORS = { ink: "#200B00", paper: "#F1EFEB", orange: "#FE6200" };
 
-/** The penguin-F symbol, drawn in a 44x64 box. */
-export function symbolPaths({ body = COLORS.ink, accent = COLORS.orange, eye } = {}) {
-  // Eye is a hole in the body by default (evenodd); pass `eye` to fill it instead.
-  return `<path d="M4 60V16a8 8 0 0 1 16 0v44zM15.9 15a2.4 2.4 0 1 0 -4.8 0a2.4 2.4 0 1 0 4.8 0z" fill="${body}" fill-rule="evenodd"/>` +
-    (eye ? `<circle cx="13.5" cy="15" r="2.4" fill="${eye}"/>` : "") +
-    `<path d="M20 30h12a4 4 0 0 1 0 8H20z" fill="${body}"/>` +
-    `<path d="M20 10l20 3.5v5L20 22z" fill="${accent}"/>` +
-    `<path d="M16 57h8a2 2 0 0 1 0 4h-8a2 2 0 0 1 0-4z" fill="${accent}"/>`;
+/*
+ * Mark, in a 60x48 box: a round head (r 24), a beak pointing right, one eye.
+ * head = head colour, beak = beak colour, eye = eye colour (usually the background).
+ */
+export const MARK = { w: 60, h: 48 };
+export function markPaths({ head = COLORS.ink, beak = COLORS.orange, eye = COLORS.paper } = {}) {
+  return `<circle cx="24" cy="24" r="24" fill="${head}"/>` +
+    `<path d="M43 16.5 L60 24 L43 31.5 Z" fill="${beak}"/>` +
+    `<circle cx="31" cy="16.5" r="3.8" fill="${eye}"/>`;
+}
+export function markSvg(opts = {}) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MARK.w} ${MARK.h}" width="${MARK.w}" height="${MARK.h}" role="img" aria-label="FossNoobs"><title>FossNoobs</title>${markPaths(opts)}</svg>`;
 }
 
-export function symbolSvg(opts = {}) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 64" width="44" height="64" role="img" aria-label="FossNoobs"><title>FossNoobs</title>${symbolPaths(opts)}</svg>`;
+/* Lockup geometry: mark 48 high, wordmark ascender 30 high, baseline at 37. */
+const ASC = 30;
+const k = ASC / W.ascender;
+const BASE = 37;
+const TEXT_X = MARK.w + 12;
+export const LOGO = { w: Math.ceil(TEXT_X + W.width * k + 1), h: 48 };
+
+export function wordmarkPaths({ foss = COLORS.ink, noobs = COLORS.orange } = {}) {
+  const t = `translate(${TEXT_X} ${BASE}) scale(${k.toFixed(6)})`;
+  return `<path transform="${t}" d="${W.foss.d}" fill="${foss}"/><path transform="${t}" d="${W.noobs.d}" fill="${noobs}"/>`;
 }
 
-/** Wordmark geometry in the 64-unit-high logo box. */
-const CAP = 34;                     // ascender height in logo units
-const k = CAP / W.ascender;         // font units -> logo units
-const BASE = 50;                    // baseline y
-const TEXT_X = 58;                  // symbol (44) + gap (14)
-const textW = W.width * k;
-const cursorW = W.advance * k * 0.62;
-const cursorX = TEXT_X + textW + 3;
-export const LOGO_WIDTH = Math.ceil(cursorX + cursorW + 2);
-
-export function wordmarkPaths({ text = COLORS.ink, cursor = COLORS.orange, style = "block" } = {}) {
-  const t = `<path transform="translate(${TEXT_X} ${BASE}) scale(${k.toFixed(6)})" d="${W.d}" fill="${text}"/>`;
-  const c = style === "underscore"
-    ? `<rect x="${cursorX.toFixed(2)}" y="${BASE - 4}" width="${cursorW.toFixed(2)}" height="4.5" fill="${cursor}"/>`
-    : `<rect x="${cursorX.toFixed(2)}" y="${(BASE - W.xHeight * k).toFixed(2)}" width="${cursorW.toFixed(2)}" height="${(W.xHeight * k).toFixed(2)}" fill="${cursor}"/>`;
-  return t + c;
-}
-
-/** Full lockup. theme "light" = dark ink for light backgrounds; "dark" = paper for dark backgrounds. */
-export function logoSvg({ theme = "light", style = "block", title = true } = {}) {
+/** Full lockup. theme "light" = for light backgrounds, "dark" = for dark backgrounds. */
+export function logoSvg({ theme = "light", title = true } = {}) {
   const ink = theme === "dark" ? COLORS.paper : COLORS.ink;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LOGO_WIDTH} 64" width="${LOGO_WIDTH}" height="64" role="img" aria-label="FossNoobs">${title ? "<title>FossNoobs</title>" : ""}${symbolPaths({ body: ink })}${wordmarkPaths({ text: ink, style })}</svg>`;
+  const bg = theme === "dark" ? COLORS.ink : COLORS.paper;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LOGO.w} ${LOGO.h}" width="${LOGO.w}" height="${LOGO.h}" role="img" aria-label="FossNoobs">${title ? "<title>FossNoobs</title>" : ""}${markPaths({ head: ink, eye: bg })}${wordmarkPaths({ foss: ink })}</svg>`;
+}
+
+/** Wordmark only (no mark). */
+export function wordmarkSvg({ theme = "light" } = {}) {
+  const ink = theme === "dark" ? COLORS.paper : COLORS.ink;
+  const w = Math.ceil(W.width * k + 1);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${TEXT_X} 0 ${w} ${LOGO.h}" width="${w}" height="${LOGO.h}" role="img" aria-label="FossNoobs"><title>FossNoobs</title>${wordmarkPaths({ foss: ink })}</svg>`;
 }
