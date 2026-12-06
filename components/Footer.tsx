@@ -1,100 +1,98 @@
 import Link from "next/link";
 import { Wordmark } from "./Header";
+import { ArrowRight, ArrowUpRight, socialLinks } from "./Icons";
 import { categories, site } from "@/lib/site";
 
-/** Coffee panel with a two-line serif headline, second line orange. */
-export function CoffeePanel({
-  id,
-  eyebrow,
-  line1,
-  line2,
-  children,
-}: {
-  id?: string;
-  eyebrow: string;
-  line1?: string;
-  line2?: string;
-  children?: React.ReactNode;
-}) {
+const about: [string, string][] = [
+  ["About", "/about/"],
+  ["How we test", "/how-we-test/"],
+  ["Editorial policy", "/editorial-policy/"],
+  ["Contact", "/contact/"],
+  ["Advertise", "/advertise/"],
+  ["Partnerships", "/partnerships/"],
+];
+
+const legal: [string, string][] = [
+  ["Privacy", "/privacy/"],
+  ["Terms", "/terms/"],
+  ["Cookies", "/cookies/"],
+  ["Disclosure", "/disclosure/"],
+  ["Accessibility", "/accessibility/"],
+];
+
+function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={id ? `${id}-title` : undefined} className="band-flush bg-coffee text-white">
-      <div className="site-frame section-y" data-reveal>
-        {line1 ? (
-          <>
-            <p className="label text-lime-text">{eyebrow}</p>
-            <h2 id={id ? `${id}-title` : undefined} className="mt-6 font-serif text-display font-light">
-              {line1}
-              <br />
-              <span className="text-orange">{line2}</span>
-            </h2>
-          </>
-        ) : (
-          <h2 id={id ? `${id}-title` : undefined} className="label text-lime-text">{eyebrow}</h2>
-        )}
-        {children && <div className="mt-8">{children}</div>}
-      </div>
-    </section>
+    <nav aria-label={title}>
+      <p className="label text-label-sm text-lime-text">{title}</p>
+      <ul className="mt-5 space-y-3 text-small">{children}</ul>
+    </nav>
   );
 }
 
-export function FollowPanel() {
-  return (
-    <CoffeePanel id="follow" eyebrow="Follow FossNoobs">
-      <p className="-mt-2 max-w-[48ch] text-white/65">Short Linux tips, news and how-tos on YouTube, X and Instagram, and a heads-up when a new post goes live.</p>
-      <ul className="mt-8 flex flex-wrap gap-3">
-        <li><a className="btn-primary" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
-        <li><a className="btn-on-dark" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
-        <li><a className="btn-on-dark" href={site.social.instagram} rel="me noopener" target="_blank">Instagram ↗</a></li>
-      </ul>
-    </CoffeePanel>
-  );
-}
+const linkCls = "text-white/70 transition-colors hover:text-orange";
 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-white/15 bg-coffee text-white">
-      <div className="site-frame section-y grid gap-12 md:grid-cols-[2fr_1fr_1fr_1fr]">
+    <footer className="relative overflow-hidden bg-coffee text-white">
+      {/* Top: brand and follow buttons. */}
+      <div className="site-frame grid gap-8 border-b border-white/15 py-12 md:py-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div>
-          <Link href="/" aria-label={`${site.nameInline} home`}><Wordmark dark className="h-10" /></Link>
-          <p className="mt-4 max-w-[36ch] text-small text-white/65">{site.description}</p>
+          <Link href="/" aria-label={`${site.nameInline} home`} className="inline-block"><Wordmark dark className="h-10" /></Link>
+          <p className="heading mt-6 max-w-[26ch] text-h2">Linux for everyone, explained without the jargon.</p>
         </div>
-        <nav aria-label="Sections">
-          <p className="label text-lime-text">Sections</p>
-          <ul className="mt-4 space-y-2.5 text-small">
-            {categories.map((c) => (
-              <li key={c.slug}><Link className="text-white/65 hover:text-orange" href={`/category/${c.slug}/`}>{c.label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-        <nav aria-label="Follow">
-          <p className="label text-lime-text">Follow</p>
-          <ul className="mt-4 space-y-2.5 text-small">
-            <li><a className="text-white/65 hover:text-orange" href={site.social.youtube} rel="me noopener" target="_blank">YouTube ↗</a></li>
-            <li><a className="text-white/65 hover:text-orange" href={site.social.x} rel="me noopener" target="_blank">X ↗</a></li>
-            <li><a className="text-white/65 hover:text-orange" href={site.social.instagram} rel="me noopener" target="_blank">Instagram ↗</a></li>
-          </ul>
-        </nav>
-        <nav aria-label="About">
-          <p className="label text-lime-text">FossNoobs</p>
-          <ul className="mt-4 space-y-2.5 text-small">
-            {[["About", "/about/"], ["How we test", "/how-we-test/"], ["Contact", "/contact/"], ["Advertise", "/advertise/"], ["Partnerships", "/partnerships/"]].map(([l, h]) => (
-              <li key={h}><Link className="text-white/65 hover:text-orange" href={h}>{l}</Link></li>
-            ))}
-          </ul>
-        </nav>
+        <ul className="flex flex-wrap gap-3">
+          {socialLinks.map(({ key, label, Icon }) => (
+            <li key={key}>
+              <a href={site.social[key]} target="_blank" rel="me noopener" className="btn-on-dark">
+                <Icon className="h-4 w-4" />
+                {label}
+                <ArrowUpRight className="h-3 w-3 opacity-60" />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="site-frame">
-        <div className="flex flex-col gap-4 border-t border-white/30 py-6 text-small text-white/65 md:flex-row md:items-center md:justify-between">
-          <span>© {year} {site.nameInline}. An independent Linux publication from {site.country}.</span>
-          <nav aria-label="Legal">
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              {[["Privacy", "/privacy/"], ["Terms", "/terms/"], ["Cookies", "/cookies/"], ["Disclosure", "/disclosure/"], ["Editorial policy", "/editorial-policy/"], ["Accessibility", "/accessibility/"]].map(([l, h]) => (
-                <li key={h}><Link className="hover:text-orange" href={h}>{l}</Link></li>
-              ))}
-            </ul>
-          </nav>
+
+      {/* Links. */}
+      <div className="site-frame grid grid-cols-2 gap-10 py-12 md:grid-cols-4 md:py-14">
+        <div className="col-span-2 md:col-span-1">
+          <p className="max-w-[34ch] text-small text-white/70">{site.description}</p>
+          <Link href="/category/start-here/" className="group mt-5 inline-flex items-center gap-2 text-small font-semibold text-orange hover:text-white">
+            New to Linux? Start here <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+          </Link>
         </div>
+        <Column title="Sections">
+          {categories.map((c) => (
+            <li key={c.slug}><Link className={linkCls} href={`/category/${c.slug}/`}>{c.label}</Link></li>
+          ))}
+        </Column>
+        <Column title="FossNoobs">
+          {about.map(([l, h]) => (
+            <li key={h}><Link className={linkCls} href={h}>{l}</Link></li>
+          ))}
+        </Column>
+        <Column title="Legal">
+          {legal.map(([l, h]) => (
+            <li key={h}><Link className={linkCls} href={h}>{l}</Link></li>
+          ))}
+        </Column>
+      </div>
+
+      {/* Bottom bar. */}
+      <div className="site-frame">
+        <div className="flex flex-col gap-3 border-t border-white/15 py-6 text-label-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {year} {site.nameInline}. An independent Linux publication from {site.country}.</span>
+          <a href="#main" className="inline-flex items-center gap-1.5 font-semibold text-white/80 hover:text-orange">
+            Back to top <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Oversized wordmark, cropped by the bottom edge. Decorative. */}
+      <div aria-hidden="true" className="pointer-events-none select-none px-5 md:px-9 lg:px-[72px]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/logo-dark.svg" alt="" className="-mb-[3%] block w-full opacity-[0.07]" />
       </div>
     </footer>
   );

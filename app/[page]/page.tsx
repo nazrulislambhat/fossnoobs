@@ -26,8 +26,8 @@ export default async function SitePageRoute({ params }: Params) {
       <div className="panel w-full">
       <header className="border-b border-line px-5 py-10 md:px-10 md:py-12">
         <p className="label text-ink-muted">{p.eyebrow}</p>
-        <h1 className="mt-4 font-serif text-display font-light">{p.title}</h1>
-        <p className="mt-5 font-mono text-label-sm uppercase text-ink-muted">Last updated <time dateTime={p.updated}>{formatDate(p.updated)}</time></p>
+        <h1 className="mt-4 heading text-display">{p.title}</h1>
+        <p className="mt-5 meta">Last updated <time dateTime={p.updated}>{formatDate(p.updated)}</time></p>
       </header>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_360px]">
         <div className="prose-fn max-w-none px-5 py-10 md:px-10 md:py-12 [&>*]:max-w-[70ch]">

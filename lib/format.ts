@@ -23,6 +23,8 @@ export type PostMeta = {
   ciUrl?: string;
   image?: string;
   imageAlt?: string;
+  /** Portrait (4:5) version of the cover, when one exists (the Instagram render). */
+  portrait?: string;
   reviewerNote?: string;
   draft: boolean;
   readingMinutes: number;

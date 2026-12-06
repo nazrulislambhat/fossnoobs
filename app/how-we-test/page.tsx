@@ -19,7 +19,7 @@ export default function HowWeTest() {
     <div className="site-frame section-y">
       <header className="max-w-[48rem]">
         <p className="label text-ink-muted">Method</p>
-        <h1 className="mt-4 font-serif text-display font-light">How we test</h1>
+        <h1 className="mt-4 heading text-display">How we test</h1>
         <p className="mt-4 text-[1.125rem] text-ink-muted">
           Guides that ask you to run commands carry a &ldquo;Tested&rdquo; badge with the date. Here is what that badge means. News, reviews and explainers are checked against official sources instead.
         </p>
@@ -29,7 +29,7 @@ export default function HowWeTest() {
         {steps.map((s) => (
           <li key={s.n} className="border border-line bg-white p-6 md:p-8" data-reveal>
             <span className="label text-orange-deep">{s.n}</span>
-            <h2 className="mt-4 font-serif text-h2 font-light">{s.title}</h2>
+            <h2 className="mt-4 heading text-h2">{s.title}</h2>
             <p className="mt-3 text-article">{s.body}</p>
           </li>
         ))}

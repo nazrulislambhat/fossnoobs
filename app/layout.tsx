@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/newsreader";
-import "@fontsource-variable/fustat";
+import "@fontsource-variable/inter";
 import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { AnnouncementBar, Header } from "@/components/Header";
@@ -43,7 +42,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {latest && (
           <AnnouncementBar
             href={`/posts/${latest.slug}/`}
-            text={`New: ${latest.title}${/[.?!]$/.test(latest.title) ? "" : "."}`}
+            text={latest.title}
           />
         )}
         <Header />

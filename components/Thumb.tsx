@@ -18,10 +18,10 @@ export function Thumb({ post, size = "card", priority = false }: { post: PostMet
   return (
     <div aria-hidden="true" className={`flex h-full w-full flex-col justify-between p-5 ${dark ? "bg-coffee text-white" : "bg-paper text-ink"}`}>
       <div className="flex items-center justify-between">
-        <span className="font-mono text-label-sm uppercase opacity-80">{size === "small" ? cat?.label : `FossNoobs · ${cat?.label}`}</span>
+        <span className="text-label-sm font-semibold uppercase tracking-[0.06em] opacity-80">{size === "small" ? cat?.label : `FossNoobs · ${cat?.label}`}</span>
         <span className={`h-3 w-3 ${accent}`} />
       </div>
-      {size !== "small" && <span className={`font-serif font-light ${size === "large" ? "text-h2 md:text-[2.25rem] md:leading-[1.2]" : "text-[1.125rem] leading-[1.3]"} line-clamp-3`}>
+      {size !== "small" && <span className={`heading ${size === "large" ? "text-h2 md:text-[2.25rem] md:leading-[1.2]" : "text-[1.125rem] leading-[1.3]"} line-clamp-3`}>
         {post.title}
       </span>}
     </div>

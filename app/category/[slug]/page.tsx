@@ -26,7 +26,7 @@ export default async function CategoryPage({ params }: Params) {
     <div className="site-frame section-y">
       <header className="max-w-[48rem]">
         <p className="label text-ink-muted">Section</p>
-        <h1 className="mt-4 font-serif text-display font-light">{cat.label}</h1>
+        <h1 className="mt-4 heading text-display">{cat.label}</h1>
         <p className="mt-4 text-[1.125rem] text-ink-muted">{cat.blurb}</p>
       </header>
       {posts.length ? (

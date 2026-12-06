@@ -58,9 +58,9 @@ export default async function PostPage({ params }: Params) {
           <CategoryTag slug={post.section} linked />
           <LevelTag level={post.level} />
         </div>
-        <h1 className="mt-6 max-w-[24ch] font-serif text-h1 font-light">{post.title}</h1>
+        <h1 className="mt-6 max-w-[24ch] heading text-h1">{post.title}</h1>
         {post.deck && <p className="mt-5 max-w-[60ch] text-[1.125rem] text-ink-muted">{post.deck}</p>}
-        <p className="mt-6 font-mono text-label-sm uppercase text-ink-muted">
+        <p className="mt-6 meta">
           <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min · Reviewed by {site.reviewer}
         </p>
       </header>
@@ -80,7 +80,7 @@ export default async function PostPage({ params }: Params) {
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
             {post.testedOn.map((t) => (
               <li key={t.distro} className="flex flex-col gap-3 border-b border-line px-5 py-4 sm:border-r lg:border-b-0 last:border-r-0">
-                <span className="font-serif text-h3">
+                <span className="heading text-h3">
                   {t.distro} <span className="text-ink-muted">{t.version}</span>
                 </span>
                 <span><VerdictTag verdict={t.verdict} /></span>
@@ -107,7 +107,7 @@ export default async function PostPage({ params }: Params) {
       {post.reviewerNote && (
         <aside className="border-t border-line bg-coffee px-5 py-10 text-white md:px-10 md:py-12" aria-label="Reviewer's note">
           <p className="label text-lime-text">Reviewer&apos;s note</p>
-          <p className="mt-5 max-w-[60ch] font-serif text-h2 font-light">{post.reviewerNote}</p>
+          <p className="mt-5 max-w-[60ch] heading text-h2">{post.reviewerNote}</p>
           <p className="mt-5 label text-label-sm text-white/65">The FossNoobs team</p>
         </aside>
       )}

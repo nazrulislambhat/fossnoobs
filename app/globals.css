@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* FossNoobs design system v3 (after freehand.ai/blog). See the FossNoobs Design System artifact. */
+/* FossNoobs design system v4: colours unchanged; typography is Inter (tight, semibold headings), mono only for code. */
 @theme {
   --color-*: initial;
   --color-transparent: transparent;
@@ -24,32 +24,34 @@
   /* Links in article text: brighter than orange-deep so they stand apart from body copy (5.2:1 on white). */
   --color-link: #c2410c;
 
-  --font-serif: "Newsreader Variable", Georgia, serif;
-  --font-sans: "Fustat Variable", Arial, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, Arial, sans-serif;
+  --font-serif: var(--font-sans);
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
 
   --radius-panel: 20px;
 
-  --text-display: clamp(2.5rem, 1.9rem + 2.4vw, 3.625rem);
-  --text-display--line-height: 1.2;
-  --text-h1: clamp(2.125rem, 1.8rem + 1.3vw, 2.75rem);
-  --text-h1--line-height: 1.2;
-  --text-h2: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);
-  --text-h2--line-height: 1.3;
-  --text-h3: 1.25rem;
+  --text-display: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+  --text-display--line-height: 1.08;
+  --text-h1: clamp(2rem, 1.6rem + 1.6vw, 2.875rem);
+  --text-h1--line-height: 1.12;
+  --text-h2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --text-h2--line-height: 1.25;
+  --text-h3: 1.125rem;
   --text-h3--line-height: 1.4;
-  --text-section: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
-  --text-section--line-height: 1.2;
-  --text-article: 1.125rem;
-  --text-article--line-height: 1.6;
+  --text-h4: 1rem;
+  --text-h4--line-height: 1.45;
+  --text-section: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-section--line-height: 1.25;
+  --text-article: 1.0625rem;
+  --text-article--line-height: 1.75;
   --text-main: 1rem;
-  --text-main--line-height: 1.5;
+  --text-main--line-height: 1.6;
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
-  --text-label: 0.875rem;
-  --text-label--line-height: 1.1;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.2;
   --text-label-sm: 0.75rem;
-  --text-label-sm--line-height: 1.1;
+  --text-label-sm--line-height: 1.2;
 
   --container-site: 1440px;
   --container-article: 1040px;
@@ -66,19 +68,24 @@
 }
 
 @layer base {
-  html { -webkit-font-smoothing: antialiased; scroll-padding-top: 100px; }
-  body { @apply bg-backdrop font-sans text-main text-ink; }
+  html { -webkit-font-smoothing: antialiased; scroll-padding-top: 100px; font-feature-settings: "cv11", "ss01"; }
+  body { @apply bg-backdrop font-sans text-main text-ink tracking-[-0.006em]; }
   a { transition: color 0.38s var(--ease-color); }
   :focus-visible { outline: 2px solid var(--color-orange-deep); outline-offset: 2px; }
 }
 
-@utility label { @apply font-mono text-label uppercase; }
-@utility section-title { @apply font-mono text-section uppercase tracking-[0.016em]; }
+/* Headings: Inter semibold, tight tracking. */
+@utility heading { @apply font-sans font-semibold tracking-[-0.025em]; }
+/* Eyebrow labels: small caps-style Inter. */
+@utility label { @apply font-sans text-label font-semibold uppercase tracking-[0.08em]; }
+@utility section-title { @apply font-sans text-section font-bold tracking-[-0.03em]; }
+/* Meta lines: date, reading time. */
+@utility meta { @apply inline-flex items-center gap-1.5 text-label-sm font-medium text-ink-muted; }
 /* Square tags. */
-@utility tag { @apply inline-flex items-center gap-1 px-2 py-1 font-mono text-label-sm uppercase whitespace-nowrap; }
+@utility tag { @apply inline-flex items-center gap-1 px-2 py-1 font-sans text-label-sm font-semibold whitespace-nowrap tracking-[0.01em]; }
 /* Square buttons. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 px-5 py-3 font-mono text-label uppercase;
+  @apply inline-flex items-center justify-center gap-2 px-5 py-3 font-sans text-small font-semibold tracking-[-0.01em];
   transition: background-color 0.38s var(--ease-button), color 0.38s var(--ease-button), border-color 0.38s var(--ease-button);
 }
 
@@ -116,8 +123,8 @@
   /* Article body. */
   .prose-fn { @apply text-article max-w-[70ch]; }
   .prose-fn > * + * { @apply mt-5; }
-  .prose-fn h2 { @apply mt-14 font-serif text-h2 font-normal; }
-  .prose-fn h3 { @apply mt-8 font-serif text-h3 font-normal; }
+  .prose-fn h2 { @apply mt-14 heading text-h2; }
+  .prose-fn h3 { @apply mt-8 heading text-h3; }
   .prose-fn a {
     @apply font-medium text-link underline decoration-orange decoration-[1.5px] underline-offset-[3px];
     transition: color 0.3s var(--ease-color), background-color 0.3s var(--ease-color);
@@ -129,11 +136,16 @@
   .prose-fn ol { @apply list-decimal pl-6; }
   .prose-fn li + li { @apply mt-2; }
   .prose-fn strong { @apply font-semibold; }
-  .prose-fn :not(pre) > code { @apply border border-line bg-white px-1.5 py-0.5 font-mono text-[0.85em]; }
+  .prose-fn :not(pre) > code { @apply border border-line bg-white px-1.5 py-0.5 font-mono text-[0.85em] tracking-normal; }
   .prose-fn table { @apply w-full border border-line bg-white text-small; }
-  .prose-fn th { @apply label border-b border-line px-4 py-3 text-left font-normal text-ink-muted; }
+  .prose-fn th { @apply label border-b border-line px-4 py-3 text-left text-ink-muted; }
   .prose-fn td { @apply border-b border-line px-4 py-3 align-top; }
 }
+
+/* Vertical ticker in the follow band: the list is doubled, so -50% loops seamlessly. */
+.ticker { animation: ticker 36s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 
 /* Scroll reveal, only once JS has marked the page. */
 .js [data-reveal] {
