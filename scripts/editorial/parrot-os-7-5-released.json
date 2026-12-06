@@ -1,0 +1,39 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "intermediate",
+    "title": "Parrot OS 7.5 is out. <em>Should you upgrade?</em>",
+    "theme": "coffee",
+    "layout": "classic",
+    "pickedAt": "2026-12-06T03:20:30.944Z"
+  },
+  "shots": [
+    {
+      "name": "should-you",
+      "title": "Parrot OS 7.5: what should you do?",
+      "rows": [
+        {
+          "want": "Already on Parrot 7.4",
+          "pick": "Upgrade in place"
+        },
+        {
+          "want": "Security work or ethical hacking study",
+          "pick": "Security edition"
+        },
+        {
+          "want": "A private everyday desktop",
+          "pick": "Home edition"
+        },
+        {
+          "want": "You love keyboard-driven tiling",
+          "pick": "Try the Hyprland spin"
+        },
+        {
+          "want": "Brand new to Linux",
+          "pick": "Start elsewhere"
+        }
+      ],
+      "footer": "No reinstall needed: sudo parrot-upgrade"
+    }
+  ]
+}

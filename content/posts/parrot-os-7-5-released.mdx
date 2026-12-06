@@ -1,0 +1,56 @@
+---
+title: "Parrot OS 7.5 is out with a new Hyprland edition: what's new, and who should upgrade"
+deck: "The security-focused, Debian-based distro adds an official Hyprland spin, Linux kernel 7.2 and a batch of updated hacking tools. Existing 7.4 users can upgrade in place without reinstalling."
+date: 2026-12-06
+section: news
+level: intermediate
+tags: [parrot-os, debian, hyprland, security, release]
+image: /images/parrot-os-7-5-released/cover.jpg
+imageAlt: "FossNoobs cover: Parrot OS 7.5 is out with a new Hyprland edition. News, Intermediate."
+reviewerNote: "Release details were checked against Parrot's 7.5 release notes as reported by Linuxiac and 9to5Linux on 5 December 2026. We haven't run Parrot OS 7.5 in the FossNoobs lab."
+draft: true
+---
+
+[Parrot OS](https://parrotsec.org/) 7.5 was released on 5 December 2026. Parrot is a Debian-based Linux distribution best known for security work such as penetration testing, where professionals probe systems for weaknesses with permission. This release runs Linux kernel 7.2, adds an official Hyprland edition and updates many of its security tools.
+
+Parrot comes in two main flavours. **Security** includes the full set of hacking and forensics tools. **Home** is the same system without them, for everyday use with a privacy focus. KDE Plasma is still the default desktop for both.
+
+## What's new
+
+**A Hyprland edition.** Hyprland is a tiling window manager for Wayland, the newer way Linux draws windows on screen. Instead of overlapping windows you drag around, a tiling setup arranges them side by side automatically, and you mostly drive it with the keyboard. Parrot's version is a themed session it calls "Cyberpunk", built on Hyprland 0.57.2 with the Waybar panel, the Kitty terminal and the Fuzzel app launcher. It's a new option, not a replacement: the Plasma editions carry on as before.
+
+**A new default code editor.** Zed replaces VSCodium as the default editor in the Home and Security editions. Neovim also gets a custom theme.
+
+**Desktop polish.** The Xfce desktop gets new window decorations, better support for high-resolution screens, a redesigned top panel and improved wallpaper handling across several monitors.
+
+**Updated security tools.** Long-standing tools including Burp Suite, Metasploit Framework, Wireshark, Nuclei and Gobuster have all been updated, and three tools are new: anew, Chainsaw and RustScan. Parrot also says it has fixed the dependency problems that affected the OpenVAS vulnerability scanner.
+
+**Better hardware support.** The new kernel and firmware add drivers for several Realtek USB Wi-Fi adapters and some Broadcom Bluetooth chips, plus fixes for particular laptops from Lenovo, Dell, Xiaomi (RedmiBook) and Microsoft (Surface).
+
+**A change to how software sources are stored.** Parrot now lists its package sources in the newer "deb822" format that Debian is moving to. You won't notice this unless you've added your own mirrors or repositories. If you have, your old settings are kept in a backup file (`parrot.list.old`), and you'll want to check them after upgrading.
+
+## Should you upgrade or install?
+
+<Shot
+  src="/images/parrot-os-7-5-released/should-you.png"
+  alt="A chart with five rows. Already on Parrot 7.4: upgrade in place. You do security work or study for certifications: Security edition. You want a private everyday desktop: Home edition, or Mint if you're new. You love keyboard-driven tiling: try the Hyprland spin. You're brand new to Linux: start elsewhere."
+  caption="Parrot is a specialist distro. Pick the edition that matches the work."
+/>
+
+**If you're already on Parrot 7.4**, you don't need to reinstall. Parrot's own upgrade tool brings you up to 7.5:
+
+```bash
+sudo parrot-upgrade
+```
+
+If you want to add the Hyprland session to an existing install, Parrot provides a package for it (`parrot-desktop-hyprland`). If you've set up custom mirrors, check your software sources once the upgrade finishes because of the deb822 change.
+
+**If you do security work** or study for things like ethical hacking courses, the Security edition is the one to download. Running it in a virtual machine such as VirtualBox is a sensible way to keep your lab separate from your everyday files.
+
+**If you're curious about tiling window managers**, the Hyprland spin is an easy way to try a pre-themed setup without building your own from scratch. Expect to learn some keyboard shortcuts first.
+
+## What it means for you
+
+If you're new to Linux, Parrot probably isn't the place to start. It's well made, but it's built around security work, and most guides you'll find assume you know your way around a terminal. A general-purpose distro will be friendlier while you learn. Our [Start Here section](/category/start-here/) can help you pick one.
+
+If you already use Parrot, this is a solid point release. Upgrade with the command above, check your mirrors if you've changed them, and try the Hyprland edition if keyboard-driven tiling appeals to you.
