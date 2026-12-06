@@ -1,6 +1,6 @@
 import { PortableText, type PortableTextComponents, type PortableTextBlock } from "@portabletext/react";
 import { imageUrl } from "@/lib/sanity";
-import { Fix, Shot, Terminal } from "./Mdx";
+import { Fix, H2, H3, Shot, Table as TableWrap, Terminal } from "./Mdx";
 
 type Figure = { image?: { asset?: { _ref?: string; url?: string } }; src?: string; alt: string; caption?: string };
 type Code = { code?: string; language?: string };
@@ -13,8 +13,8 @@ function Cell({ text }: { text: string }) {
 
 const components: PortableTextComponents = {
   block: {
-    h2: ({ children }) => <h2>{children}</h2>,
-    h3: ({ children }) => <h3>{children}</h3>,
+    h2: ({ children }) => <H2>{children}</H2>,
+    h3: ({ children }) => <H3>{children}</H3>,
     blockquote: ({ children }) => <blockquote>{children}</blockquote>,
   },
   marks: {
@@ -45,7 +45,7 @@ const components: PortableTextComponents = {
       const [head, ...rows] = value.rows ?? [];
       if (!head) return null;
       return (
-        <table>
+        <TableWrap>
           <thead>
             <tr>{head.cells.map((c, i) => <th key={i}><Cell text={c} /></th>)}</tr>
           </thead>
@@ -54,7 +54,7 @@ const components: PortableTextComponents = {
               <tr key={r._key}>{r.cells.map((c, i) => <td key={i}><Cell text={c} /></td>)}</tr>
             ))}
           </tbody>
-        </table>
+        </TableWrap>
       );
     },
   },

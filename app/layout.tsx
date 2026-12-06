@@ -1,10 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/newsreader";
 import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { AnnouncementBar, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { themeScript } from "@/components/ui/ThemeToggle";
 import { site } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
 
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.nameInline}: ${site.tagline}`, template: `%s · ${site.nameInline}` },
   description: site.description,
+  alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${site.nameInline} RSS` }] } },
   openGraph: { siteName: site.nameInline, type: "website", images: [{ url: "/og-default.jpg", width: 1200, height: 630 }] },
   twitter: { card: "summary_large_image", site: "@fossnoobs", images: ["/og-default.jpg"] },
   icons: {
@@ -25,30 +28,28 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
 };
 
-export const viewport = { themeColor: "#F1EFEB" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F1EFEB" },
+    { media: "(prefers-color-scheme: dark)", color: "#140800" },
+  ],
+};
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const latest = (await getAllPosts())[0];
   return (
-    <html lang="en">
+    <html lang="en-GB" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>
+      <body className="flex min-h-dvh flex-col">
         <a href="#main" className="btn-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60]">
           Skip to content
         </a>
-        <div className="frame">
-        {latest && (
-          <AnnouncementBar
-            href={`/posts/${latest.slug}/`}
-            text={latest.title}
-          />
-        )}
+        {latest && <AnnouncementBar href={`/posts/${latest.slug}/`} text={latest.title} />}
         <Header />
         <main id="main" className="flex-1">{children}</main>
         <Footer />
-        </div>
         <Reveal />
       </body>
     </html>

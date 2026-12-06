@@ -25,6 +25,9 @@ export type PostMeta = {
   imageAlt?: string;
   /** Portrait (4:5) version of the cover, when one exists (the Instagram render). */
   portrait?: string;
+  /** srcset strings for responsive images (set at build time by lib/images.ts). */
+  imageSet?: string;
+  portraitSet?: string;
   reviewerNote?: string;
   draft: boolean;
   readingMinutes: number;

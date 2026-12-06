@@ -1,12 +1,19 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { CategoryTag, LevelTag, VerdictTag } from '@/components/Pill';
-import { PostCard } from '@/components/PostCard';
-import { Thumb } from '@/components/Thumb';
-import { Body } from '@/components/Body';
-import { formatDate, getAllPosts, getPost } from '@/lib/posts';
-import { SocialSidebar } from '@/components/SocialSidebar';
-import { site } from '@/lib/site';
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { Body } from "@/components/Body";
+import { SocialSidebar } from "@/components/SocialSidebar";
+import { ArticleCard } from "@/components/ui/ArticleCard";
+import { ArticleMeta } from "@/components/ui/ArticleMeta";
+import { AuthorBox, Byline } from "@/components/ui/AuthorBox";
+import { CategoryBadge, LevelBadge, VerdictBadge } from "@/components/ui/Badge";
+import { Cover, Media } from "@/components/ui/Cover";
+import { Breadcrumbs, SectionHeader } from "@/components/ui/Navigation";
+import { ShareButtons } from "@/components/ui/Share";
+import { TableOfContents } from "@/components/ui/TableOfContents";
+import { withImages } from "@/lib/images";
+import { formatDate, getAllPosts, getPost } from "@/lib/posts";
+import { categoryBySlug, site } from "@/lib/site";
+import { tocFor } from "@/lib/toc";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -15,9 +22,7 @@ export const dynamicParams = false;
 export async function generateStaticParams() {
   const posts = await getAllPosts();
   // Static export needs at least one path; the placeholder is never linked.
-  return posts.length
-    ? posts.map((p) => ({ slug: p.slug }))
-    : [{ slug: '_none' }];
+  return posts.length ? posts.map((p) => ({ slug: p.slug })) : [{ slug: "_none" }];
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -27,144 +32,119 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: post.title,
     description: post.deck,
     alternates: { canonical: `/posts/${post.slug}/` },
-    openGraph: {
-      type: 'article',
-      title: post.title,
-      description: post.deck,
-      publishedTime: post.date,
-      images: post.image ? [post.image] : undefined,
-    },
+    openGraph: { type: "article", title: post.title, description: post.deck, publishedTime: post.date, images: post.image ? [post.image] : undefined },
   };
 }
 
 export default async function PostPage({ params }: Params) {
-  const post = await getPost((await params).slug);
-  if (!post) notFound();
+  const found = await getPost((await params).slug);
+  if (!found) notFound();
+  const [post] = withImages([found]);
+  const cat = categoryBySlug(post.section);
+  const url = `${site.url}/posts/${post.slug}/`;
+  const toc = tocFor(post.body);
 
-  const related = (await getAllPosts())
-    .filter((p) => p.slug !== post.slug && p.section === post.section)
-    .slice(0, 4);
+  // Related: same section first, then the newest others.
+  const others = withImages((await getAllPosts()).filter((p) => p.slug !== post.slug).map(({ body: _b, ...p }) => p));
+  const related = [...others.filter((p) => p.section === post.section), ...others.filter((p) => p.section !== post.section)].slice(0, 3);
 
   const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'TechArticle',
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
     headline: post.title,
     description: post.deck,
     datePublished: post.date,
-    author: { '@type': 'Organization', name: site.nameInline, url: site.url },
-    reviewedBy: {
-      '@type': 'Organization',
-      name: site.nameInline,
-      url: site.url,
-    },
+    image: post.image ? `${site.url}${post.image}` : undefined,
+    author: { "@type": "Organization", name: site.nameInline, url: site.url },
+    publisher: { "@type": "Organization", name: site.nameInline, url: site.url },
   };
 
   return (
     <article>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <div className="site-frame section-y">
-        <div className="panel w-full">
-          <header className="px-5 py-10 md:px-10 md:py-12">
-            <div className="flex flex-wrap gap-2">
-              <CategoryTag slug={post.section} linked />
-              <LevelTag level={post.level} />
-            </div>
-            <h1 className="mt-6 heading text-h1">{post.title}</h1>
-            {post.deck && (
-              <p className="mt-5 max-w-[72ch] text-[1.125rem] text-ink-muted">
-                {post.deck}
-              </p>
-            )}
-            <p className="mt-6 meta">
-              <time dateTime={post.date}>{formatDate(post.date)}</time> ·{' '}
-              {post.readingMinutes} min · Reviewed by {site.reviewer}
-            </p>
-          </header>
+      <div className="site-frame grid grid-cols-1 gap-x-10 pt-6 md:pt-10 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,44rem)_20rem] xl:justify-between">
+        {/* Header (in the reading column) */}
+        <header className="grid min-w-0 grid-cols-1 gap-6 lg:col-start-2">
+          <Breadcrumbs items={[...(cat ? [{ label: cat.label, href: `/category/${cat.slug}/` }] : []), { label: post.title }]} />
+          <div className="flex flex-wrap gap-2">
+            <CategoryBadge slug={post.section} linked />
+            <LevelBadge level={post.level} />
+          </div>
+          <h1 className="heading text-balance text-h1">{post.title}</h1>
+          {post.deck && <p className="text-lead text-fg-muted">{post.deck}</p>}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
+            <Byline>
+              <ArticleMeta post={post} />
+            </Byline>
+            <ShareButtons url={url} title={post.title} />
+          </div>
+        </header>
 
-          {post.image && (
-            <div className="aspect-[16/9] overflow-hidden border-y border-line">
-              <Thumb post={post} size="large" priority />
-            </div>
-          )}
+        {/* Cover: full width of the grid */}
+        <div className="col-span-full mt-8 md:mt-10">
+          <Media ratio="aspect-[16/9] md:aspect-[21/9]">
+            <Cover src={post.image} srcSet={post.imageSet} priority zoom={false} sizes="(min-width: 1440px) 1296px, 100vw" />
+          </Media>
+        </div>
 
+        {/* Table of contents */}
+        <div className="mt-8 lg:col-start-1 lg:row-start-3 lg:mt-12">
+          <div className="lg:sticky lg:top-24">
+            <TableOfContents items={toc} />
+          </div>
+        </div>
+
+        {/* Reading column */}
+        <div className="mt-8 min-w-0 lg:col-start-2 lg:row-start-3 lg:mt-12">
           {post.testedOn.length > 0 && (
-            <section
-              aria-label="Test results"
-              className="mx-5 mt-10 border border-line bg-paper md:mx-10"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-                <p className="label text-label-sm">
-                  ✓ Tested in the FossNoobs lab · {formatDate(post.date)}
-                </p>
-                {post.verdict && <VerdictTag verdict={post.verdict} />}
+            <section aria-label="Test results" className="mb-10 overflow-hidden rounded-card border border-border bg-surface">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
+                <p className="label text-fg-muted"><span className="text-accent">✓</span> Tested in the FossNoobs lab · {formatDate(post.date)}</p>
+                {post.verdict && <VerdictBadge verdict={post.verdict} />}
               </div>
-              <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="grid sm:grid-cols-2">
                 {post.testedOn.map((t) => (
-                  <li
-                    key={t.distro}
-                    className="flex flex-col gap-3 border-b border-line px-5 py-4 sm:border-r lg:border-b-0 last:border-r-0"
-                  >
-                    <span className="heading text-h3">
-                      {t.distro}{' '}
-                      <span className="text-ink-muted">{t.version}</span>
-                    </span>
-                    <span>
-                      <VerdictTag verdict={t.verdict} />
-                    </span>
+                  <li key={t.distro} className="flex items-center justify-between gap-3 border-b border-border px-5 py-3 sm:odd:border-r">
+                    <span className="text-small font-semibold">{t.distro} <span className="font-normal text-fg-muted">{t.version}</span></span>
+                    <VerdictBadge verdict={t.verdict} />
                   </li>
                 ))}
               </ul>
               {post.ciUrl && (
-                <div className="border-t border-line px-5 py-4">
-                  <a
-                    href={post.ciUrl}
-                    className="label text-label-sm text-orange-deep underline underline-offset-2 hover:text-ink"
-                    target="_blank"
-                    rel="noopener"
-                  >
-                    View the raw test logs ↗
-                  </a>
-                </div>
+                <a href={post.ciUrl} target="_blank" rel="noopener" className="flex min-h-11 items-center px-5 text-small font-semibold text-link hover:text-link-hover">
+                  View the raw test logs ↗
+                </a>
               )}
             </section>
           )}
 
-          <div className="grid lg:grid-cols-[minmax(0,1fr)_360px]">
-            <div className="prose-fn max-w-none px-5 py-10 md:px-10 md:py-12 [&>*]:max-w-[70ch]">
-              <Body body={post.body} />
-            </div>
-            <SocialSidebar />
+          <div className="prose-fn">
+            <Body body={post.body} />
           </div>
 
-          {post.reviewerNote && (
-            <aside
-              className="border-t border-line bg-coffee px-5 py-10 text-white md:px-10 md:py-12"
-              aria-label="Reviewer's note"
-            >
-              <p className="label text-lime-text">Reviewer&apos;s note</p>
-              <p className="mt-5 max-w-[60ch] heading text-h2">
-                {post.reviewerNote}
-              </p>
-              <p className="mt-5 label text-label-sm text-white/65">
-                The FossNoobs team
-              </p>
-            </aside>
-          )}
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+            <p className="text-small font-semibold">Found this useful? Share it.</p>
+            <ShareButtons url={url} title={post.title} />
+          </div>
+
+          <div className="mt-10">
+            <AuthorBox note={post.reviewerNote} />
+          </div>
+        </div>
+
+        {/* Right rail */}
+        <div className="mt-12 lg:col-start-2 xl:col-start-3 xl:row-start-3">
+          <SocialSidebar />
         </div>
       </div>
 
       {related.length > 0 && (
-        <section aria-labelledby="related-title" className="band">
-          <h2 id="related-title" className="section-title mb-8">
-            More in this section
-          </h2>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.slice(0, 3).map((p) => (
-              <PostCard key={p.slug} post={p} />
+        <section aria-labelledby="related-title" className="site-frame mt-16 md:mt-24">
+          <SectionHeader id="related-title" title="Keep reading" path="related" href={cat ? `/category/${cat.slug}/` : "/articles/"} action={cat ? `More ${cat.label}` : "All articles"} />
+          <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((p) => (
+              <ArticleCard key={p.slug} post={p} />
             ))}
           </div>
         </section>

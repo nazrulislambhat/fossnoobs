@@ -2,36 +2,111 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { categories, site } from "@/lib/site";
-import { ArrowRight, CloseIcon, MenuIcon, socialLinks } from "./Icons";
+import { ArrowRight, ChevronDown, CloseIcon, MenuIcon, RssIcon, socialLinks } from "./Icons";
+import { SearchDialog } from "./ui/Search";
+import { ThemeToggle } from "./ui/ThemeToggle";
 
-/** The FossNoobs logo: penguin F + FOSSNOOBS wordmark (vector, from the brand kit). */
-export function Wordmark({ dark = false, className = "h-8" }: { dark?: boolean; className?: string }) {
-  return (
+/** Logo: dark wordmark on light theme, light wordmark on dark theme. */
+export function Wordmark({ className = "h-8", invert = false, dark }: { className?: string; invert?: boolean; dark?: boolean }) {
+  if (dark || invert) {
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={dark ? "/logo-dark.svg" : "/logo-light.svg"} alt={site.nameInline} className={`block w-auto ${className}`} />
+    return <img src="/logo-dark.svg" alt={site.nameInline} className={`block w-auto ${className}`} />;
+  }
+  return (
+    <>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo-light.svg" alt={site.nameInline} className={`block w-auto dark:hidden ${className}`} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo-dark.svg" alt={site.nameInline} className={`hidden w-auto dark:block ${className}`} />
+    </>
   );
 }
 
-/** Lime strip above the header: newest post. */
+/** Slim bar above the header: the newest post. */
 export function AnnouncementBar({ href, text }: { href: string; text: string }) {
   return (
-    <div className="bg-lime">
-      <Link href={href} className="site-frame group flex items-center justify-center gap-3 py-2 text-label-sm sm:text-small">
-        <span className="bg-coffee px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.08em] text-lime">New</span>
-        <span className="truncate font-medium text-ink">{text}</span>
-        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink transition-transform group-hover:translate-x-0.5" />
+    <div className="bg-lime text-ink">
+      <Link href={href} className="site-frame group flex min-h-10 items-center justify-center gap-3 py-2 text-caption sm:text-small">
+        <span className="rounded-badge bg-coffee px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-lime">New</span>
+        <span className="truncate font-medium">{text}</span>
+        <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
       </Link>
     </div>
   );
 }
 
 const pages = [
-  { href: "/about/", label: "About" },
-  { href: "/how-we-test/", label: "How we test" },
-  { href: "/contact/", label: "Contact" },
+  { href: "/articles/", label: "All articles", blurb: "Everything, newest first" },
+  { href: "/about/", label: "About", blurb: "Who we are and how we work" },
+  { href: "/how-we-test/", label: "How we test", blurb: "Clean systems, public logs" },
+  { href: "/editorial-policy/", label: "Editorial policy", blurb: "Sources, corrections, AI use" },
+  { href: "/contact/", label: "Contact", blurb: "Tips, corrections, partnerships" },
 ];
+
+/** "More" dropdown: click or keyboard; closes on Escape, outside click or focus leaving. */
+function MoreMenu() {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const pathname = usePathname();
+  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        root.current?.querySelector("button")?.focus();
+      }
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={root} className="relative" onBlur={(e) => !root.current?.contains(e.relatedTarget as Node) && setOpen(false)}>
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls="more-menu"
+        onClick={() => setOpen((o) => !o)}
+        className="inline-flex h-10 items-center gap-1 rounded-control px-3 text-small font-medium text-fg-muted transition-colors duration-150 hover:bg-surface-2 hover:text-fg aria-expanded:bg-surface-2 aria-expanded:text-fg"
+      >
+        More <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-250 ${open ? "rotate-180" : ""}`} />
+      </button>
+      <div
+        id="more-menu"
+        className={`absolute right-0 top-full z-50 mt-2 w-72 origin-top-right rounded-card border border-border bg-surface p-2 shadow-md transition-[opacity,transform,visibility] duration-150 ease-out ${
+          open ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"
+        }`}
+      >
+        <ul>
+          {pages.map((p) => (
+            <li key={p.href}>
+              <Link href={p.href} className="grid gap-0.5 rounded-control px-3 py-2.5 transition-colors duration-150 hover:bg-surface-2">
+                <span className="text-small font-semibold text-fg">{p.label}</span>
+                <span className="text-caption text-fg-muted">{p.blurb}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-1 flex items-center gap-1 border-t border-border px-1 pt-2">
+          <a href="/feed.xml" className="icon-btn h-9 w-9" aria-label="RSS feed"><RssIcon /></a>
+          {socialLinks.map(({ key, label, Icon }) => (
+            <a key={key} href={site.social[key]} target="_blank" rel="me noopener" className="icon-btn h-9 w-9" aria-label={`FossNoobs on ${label}`}>
+              <Icon className="h-4 w-4" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Header() {
   const [menu, setMenu] = useState(false);
@@ -47,90 +122,94 @@ export function Header() {
   }, [menu]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-rule bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <div className="site-frame flex h-[72px] items-center gap-8">
-        <Link href="/" aria-label={`${site.nameInline} home`} className="shrink-0">
-          <Wordmark className="h-8 md:h-9" />
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
+      <div className="site-frame flex h-16 items-center gap-6 md:h-18">
+        <Link href="/" aria-label={`${site.nameInline} home`} className="shrink-0 rounded-control">
+          <Wordmark className="h-7 md:h-8" />
         </Link>
 
-        <nav aria-label="Sections" className="hidden h-full flex-1 xl:block">
-          <ul className="flex h-full items-center gap-1">
+        <nav aria-label="Sections" className="hidden xl:block">
+          <ul className="flex items-center gap-1">
             {categories.map((c) => (
-              <li key={c.slug} className="h-full">
+              <li key={c.slug}>
                 <Link
                   href={`/category/${c.slug}/`}
                   aria-current={active(c.slug) ? "page" : undefined}
-                  className="relative flex h-full items-center px-3 text-small font-medium text-ink/80 transition-colors hover:text-ink after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:scale-x-0 after:bg-orange after:transition-transform hover:after:scale-x-100 aria-[current=page]:text-ink aria-[current=page]:after:scale-x-100"
+                  className="relative inline-flex h-10 items-center rounded-control px-3 text-small font-medium text-fg-muted transition-colors duration-150 hover:bg-surface-2 hover:text-fg aria-[current=page]:text-fg after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-250 aria-[current=page]:after:scale-x-100 md:after:-bottom-[17px]"
                 >
                   {c.label}
                 </Link>
               </li>
             ))}
+            <li><MoreMenu /></li>
           </ul>
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
-          <ul className="hidden items-center gap-1 md:flex">
-            {socialLinks.map(({ key, label, Icon }) => (
-              <li key={key}>
-                <a href={site.social[key]} target="_blank" rel="me noopener" aria-label={`FossNoobs on ${label}`} className="flex h-9 w-9 items-center justify-center text-ink/70 transition-colors hover:bg-paper hover:text-orange-deep">
-                  <Icon className="h-4 w-4" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <span aria-hidden="true" className="mx-2 hidden h-6 w-px bg-line md:block" />
-          <Link href="/category/start-here/" className="btn-primary hidden py-2.5 sm:inline-flex">
-            Start here
-          </Link>
+          <SearchDialog />
+          <ThemeToggle />
+          <Link href="/category/start-here/" className="btn-primary hidden min-h-10 sm:inline-flex">Start here</Link>
           <button
             type="button"
-            className="flex h-10 w-10 items-center justify-center border border-line text-ink transition-colors hover:border-orange-deep hover:text-orange-deep xl:hidden"
+            className="icon-btn border-border xl:hidden"
             aria-expanded={menu}
             aria-controls="mobile-menu"
             aria-label={menu ? "Close menu" : "Open menu"}
             onClick={() => setMenu((m) => !m)}
           >
-            {menu ? <CloseIcon /> : <MenuIcon />}
+            <span className="relative h-5 w-5">
+              <MenuIcon className={`absolute inset-0 transition-all duration-250 ${menu ? "rotate-90 opacity-0" : "opacity-100"}`} />
+              <CloseIcon className={`absolute inset-0 transition-all duration-250 ${menu ? "opacity-100" : "-rotate-90 opacity-0"}`} />
+            </span>
           </button>
         </div>
       </div>
 
-      {menu && (
-        <div id="mobile-menu" className="animate-rise absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto border-t border-line bg-white xl:hidden">
-          <div className="site-frame py-6">
-            <nav aria-label="Sections">
-              <p className="label text-label-sm text-ink-muted">Sections</p>
-              <ul className="mt-2">
-                {categories.map((c) => (
-                  <li key={c.slug} className="border-b border-line">
-                    <Link href={`/category/${c.slug}/`} aria-current={active(c.slug) ? "page" : undefined} className="group flex items-center justify-between py-4 aria-[current=page]:text-orange-deep">
-                      <span>
-                        <span className="heading block text-h3">{c.label}</span>
-                        <span className="mt-0.5 line-clamp-1 block text-small text-ink-muted">{c.blurb}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" />
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-small font-medium">
-              {pages.map((p) => (
-                <li key={p.href}><Link href={p.href} className="hover:text-orange-deep">{p.label}</Link></li>
+      {/* Mobile menu: always in the DOM so it can animate; inert (no focus, hidden from AT) when closed. */}
+      <div
+        id="mobile-menu"
+        inert={!menu}
+        className={`absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg transition-[opacity,transform,visibility] duration-250 ease-out md:h-[calc(100dvh-4.5rem)] xl:hidden ${
+          menu ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+        }`}
+      >
+        <div className="site-frame grid gap-8 py-6">
+          <nav aria-label="Sections">
+            <p className="label text-fg-muted">Sections</p>
+            <ul className="mt-2">
+              {categories.map((c, i) => (
+                <li
+                  key={c.slug}
+                  className={`border-b border-border transition-[opacity,transform] duration-450 ease-out ${menu ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
+                  style={{ transitionDelay: menu ? `${60 + i * 35}ms` : "0ms" }}
+                >
+                  <Link href={`/category/${c.slug}/`} aria-current={active(c.slug) ? "page" : undefined} className="group flex min-h-16 items-center justify-between gap-4 py-3 aria-[current=page]:text-link">
+                    <span className="grid gap-0.5">
+                      <span className="heading text-h3">{c.label}</span>
+                      <span className="line-clamp-1 text-small text-fg-muted">{c.blurb}</span>
+                    </span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-150 group-hover:translate-x-1" />
+                  </Link>
+                </li>
               ))}
             </ul>
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link href="/category/start-here/" className="btn-primary">Start here</Link>
-              {socialLinks.map(({ key, label, Icon }) => (
-                <a key={key} href={site.social[key]} target="_blank" rel="me noopener" aria-label={`FossNoobs on ${label}`} className="flex h-11 w-11 items-center justify-center border border-line hover:border-orange-deep hover:text-orange-deep">
-                  <Icon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
+          </nav>
+          <ul className="grid grid-cols-2 gap-x-6 gap-y-1 text-small font-medium">
+            {pages.map((p) => (
+              <li key={p.href}><Link href={p.href} className="inline-flex min-h-11 items-center hover:text-link">{p.label}</Link></li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link href="/category/start-here/" className="btn-primary">Start here</Link>
+            <a href="/feed.xml" className="btn-secondary w-11 px-0" aria-label="RSS feed"><RssIcon /></a>
+            {socialLinks.map(({ key, label, Icon }) => (
+              <a key={key} href={site.social[key]} target="_blank" rel="me noopener" className="btn-secondary w-11 px-0" aria-label={`FossNoobs on ${label}`}>
+                <Icon className="h-4 w-4" />
+              </a>
+            ))}
           </div>
         </div>
-      )}
+      </div>
     </header>
   );
 }

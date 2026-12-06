@@ -74,6 +74,75 @@ export const YouTubeIcon = ({ className = "h-4 w-4" }: P) => (
   </svg>
 );
 
+export const ChevronDown = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base(className)} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <path d="M4 6l4 4 4-4" />
+  </svg>
+);
+
+export const ChevronRight = ({ className = "h-3.5 w-3.5" }: P) => (
+  <svg {...base(className)} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <path d="M6 4l4 4-4 4" />
+  </svg>
+);
+
+export const SunIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base(className)} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <circle cx="10" cy="10" r="3.5" />
+    <path d="M10 1.75v2M10 16.25v2M1.75 10h2M16.25 10h2M4.17 4.17l1.41 1.41M14.42 14.42l1.41 1.41M4.17 15.83l1.41-1.41M14.42 5.58l1.41-1.41" />
+  </svg>
+);
+
+export const MoonIcon = ({ className = "h-5 w-5" }: P) => (
+  <svg {...base(className)} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" />
+  </svg>
+);
+
+export const CopyIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base(className)} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4">
+    <rect x="5" y="5" width="9" height="9" rx="1.5" />
+    <path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5" />
+  </svg>
+);
+
+export const CheckIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base(className)} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <path d="M3 8.5l3 3 7-7" />
+  </svg>
+);
+
+export const LinkIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base(className)} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M6.5 9.5l3-3M7 4.5l1-1a3 3 0 0 1 4.24 4.24l-1 1M9 11.5l-1 1A3 3 0 0 1 3.76 8.26l1-1" />
+  </svg>
+);
+
+export const ShareIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base(className)} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5">
+    <path d="M8 2v8M5 5l3-3 3 3M3 9v4h10V9" />
+  </svg>
+);
+
+export const RssIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base(className)} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <path d="M3 3a10 10 0 0 1 10 10M3 7a6 6 0 0 1 6 6" />
+    <circle cx="3.75" cy="12.25" r="1.25" fill="currentColor" stroke="none" />
+  </svg>
+);
+
+export const LinkedInIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base(className)} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2 3.77-2 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z" />
+  </svg>
+);
+
+export const RedditIcon = ({ className = "h-4 w-4" }: P) => (
+  <svg {...base(className)} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M22 12.1a2.2 2.2 0 0 0-3.73-1.58 10.7 10.7 0 0 0-5.6-1.77l.95-4.48 3.12.66a1.56 1.56 0 1 0 .16-.78l-3.48-.74a.4.4 0 0 0-.47.3l-1.06 5a10.7 10.7 0 0 0-5.67 1.77A2.2 2.2 0 1 0 3.8 14.1a4.3 4.3 0 0 0-.05.66c0 3.36 3.9 6.08 8.73 6.08s8.73-2.72 8.73-6.08a4.3 4.3 0 0 0-.05-.65A2.2 2.2 0 0 0 22 12.1zM7.5 13.6a1.56 1.56 0 1 1 3.12 0 1.56 1.56 0 0 1-3.12 0zm8.7 4.13c-1.06 1.06-3.1 1.14-3.7 1.14s-2.64-.08-3.7-1.14a.4.4 0 0 1 .57-.57c.67.67 2.1.9 3.13.9s2.46-.23 3.13-.9a.4.4 0 0 1 .57.57zm-.3-2.57a1.56 1.56 0 1 1 0-3.12 1.56 1.56 0 0 1 0 3.12z" />
+  </svg>
+);
+
 export const socialLinks = [
   { key: "youtube", label: "YouTube", Icon: YouTubeIcon },
   { key: "x", label: "X", Icon: XIcon },

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PostCard } from "@/components/PostCard";
+import { Listing } from "@/components/ui/Listing";
 import { getPostsByCategory } from "@/lib/posts";
+import { withImages } from "@/lib/images";
 import { categories, categoryBySlug } from "@/lib/site";
+import { categoryHref } from "@/lib/routes";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -20,24 +22,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function CategoryPage({ params }: Params) {
   const cat = categoryBySlug((await params).slug);
   if (!cat) notFound();
-  const posts = await getPostsByCategory(cat.slug);
-
+  const posts = withImages((await getPostsByCategory(cat.slug)).map(({ body: _b, ...p }) => p));
   return (
-    <div className="site-frame section-y">
-      <header className="max-w-[48rem]">
-        <p className="label text-ink-muted">Section</p>
-        <h1 className="mt-4 heading text-display">{cat.label}</h1>
-        <p className="mt-4 text-[1.125rem] text-ink-muted">{cat.blurb}</p>
-      </header>
-      {posts.length ? (
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map(({ body: _b, ...p }) => (
-            <PostCard key={p.slug} post={p} />
-          ))}
-        </div>
-      ) : (
-        <p className="panel mt-12 p-6">Nothing here yet. The first tests in this category are running.</p>
-      )}
-    </div>
+    <Listing
+      title={cat.label}
+      path={cat.slug}
+      description={cat.blurb}
+      crumbs={[{ label: cat.label }]}
+      posts={posts}
+      page={1}
+      hrefFor={categoryHref(cat.slug)}
+    />
   );
 }
