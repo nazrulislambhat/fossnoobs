@@ -30,7 +30,7 @@ export default async function Home() {
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-12">
             <ArticleCard post={lead} variant="feature" priority headingLevel="h2" />
             {side.length > 0 && (
-              <div className="lg:border-l lg:border-border lg:pl-12">
+              <div className="lg:border-l lg:border-border lg:pl-8 xl:pl-12">
                 <p className="label text-fg-muted"><span className="text-accent">~/</span>latest</p>
                 <ul className="mt-4 grid">
                   {side.map((p, i) => (

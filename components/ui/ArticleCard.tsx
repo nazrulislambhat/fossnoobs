@@ -64,7 +64,7 @@ export function ArticleCard({
 
   if (variant === "horizontal") {
     return (
-      <article className="group relative grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_9rem]" data-reveal>
+      <article className="group relative grid grid-cols-[minmax(0,1fr)_6rem] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_9rem] lg:grid-cols-[minmax(0,1fr)_5.5rem] xl:grid-cols-[minmax(0,1fr)_8rem]" data-reveal>
         <div className="grid gap-2">
           <CategoryBadge slug={post.section} className="justify-self-start" />
           <Headline post={post} as={headingLevel} className="text-h4" />
