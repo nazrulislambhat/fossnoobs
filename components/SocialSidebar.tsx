@@ -66,9 +66,9 @@ export function SocialSidebar() {
           <ul className="mt-5 grid grid-cols-3 gap-1.5">
             {igPosts.map((p) => (
               <li key={p.image}>
-                <a href={ig.url} target="_blank" rel="noopener" className="group block aspect-[4/5] overflow-hidden border border-line bg-paper">
+                <a href={ig.url} target="_blank" rel="noopener" aria-label={`${p.alt ?? "Post"} (on Instagram)`} className="group block aspect-[4/5] overflow-hidden border border-line bg-paper">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt={p.alt ?? ""} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                  <img src={p.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
                 </a>
               </li>
             ))}

@@ -3,9 +3,12 @@
     "section": "guides",
     "level": "intermediate",
     "title": "Setting up zoxide in 2026: <em>one command changed on Arch.</em>",
-    "theme": "forest",
-    "layout": "hero",
-    "pickedAt": "2026-12-02T09:11:47.115Z"
+    "art": {
+      "palette": "paper",
+      "motif": "rings",
+      "seed": "zoxide-retest",
+      "pickedAt": "2026-12-06T13:32:14.856Z"
+    }
   },
   "shots": []
 }

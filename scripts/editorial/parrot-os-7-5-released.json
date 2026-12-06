@@ -3,9 +3,12 @@
     "section": "news",
     "level": "intermediate",
     "title": "Parrot OS 7.5 is out. <em>Should you upgrade?</em>",
-    "theme": "coffee",
-    "layout": "classic",
-    "pickedAt": "2026-12-06T03:20:30.944Z"
+    "art": {
+      "palette": "sage",
+      "motif": "globe",
+      "seed": "parrot-os-7-5-released",
+      "pickedAt": "2026-12-06T13:32:53.300Z"
+    }
   },
   "shots": [
     {
