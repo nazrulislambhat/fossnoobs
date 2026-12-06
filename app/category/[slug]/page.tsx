@@ -32,6 +32,7 @@ export default async function CategoryPage({ params }: Params) {
       posts={posts}
       page={1}
       hrefFor={categoryHref(cat.slug)}
+      banner={`/images/sections/${cat.slug}.jpg`}
     />
   );
 }

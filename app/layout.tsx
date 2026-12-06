@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { default: `${site.nameInline}: ${site.tagline}`, template: `%s · ${site.nameInline}` },
   description: site.description,
   alternates: { types: { "application/rss+xml": [{ url: "/feed.xml", title: `${site.nameInline} RSS` }] } },
-  openGraph: { siteName: site.nameInline, type: "website", images: [{ url: "/og-default.jpg", width: 1200, height: 630 }] },
+  openGraph: { siteName: site.nameInline, type: "website", images: [{ url: "/og-default.jpg", width: 2400, height: 1260 }] },
   twitter: { card: "summary_large_image", site: "@fossnoobs", images: ["/og-default.jpg"] },
   icons: {
     icon: [

@@ -12,13 +12,27 @@ import type { PostMeta } from "./format";
 const pub = (src: string) => path.join(process.cwd(), "public", src.replace(/^\//, "").split("?")[0]);
 const exists = (src: string) => fs.existsSync(pub(src));
 
-export function srcSetFor(src?: string, fullWidth = 1920): string | undefined {
+/** Pixel width of a JPEG (reads the SOF marker), so srcset describes the full-size file correctly. */
+function widthOf(src: string): number {
+  try {
+    const b = fs.readFileSync(pub(src));
+    for (let i = 2; i < b.length - 9; ) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const m = b[i + 1];
+      if (m >= 0xc0 && m <= 0xc3) return b.readUInt16BE(i + 7);
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  } catch {}
+  return 1920;
+}
+
+export function srcSetFor(src?: string): string | undefined {
   if (!src || !src.startsWith("/") || !/\.jpe?g$/i.test(src)) return undefined;
-  const parts = [640, 1280]
+  const parts = [640, 1280, 1920, 2560]
     .map((w) => ({ w, file: src.replace(/\.jpe?g$/i, `-${w}.webp`) }))
     .filter((v) => exists(v.file))
     .map((v) => `${v.file} ${v.w}w`);
-  return parts.length ? [...parts, `${src} ${fullWidth}w`].join(", ") : undefined;
+  return parts.length ? [...parts, `${src} ${widthOf(src)}w`].join(", ") : undefined;
 }
 
 export function withImages<T extends PostMeta>(posts: T[]): T[] {
@@ -31,7 +45,7 @@ export function withImages<T extends PostMeta>(posts: T[]): T[] {
       image,
       imageSet: srcSetFor(image),
       portrait,
-      portraitSet: srcSetFor(portrait, 1080),
+      portraitSet: srcSetFor(portrait),
     };
   });
 }

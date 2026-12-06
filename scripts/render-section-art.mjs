@@ -4,7 +4,7 @@
 //
 //   node scripts/render-section-art.mjs
 //
-// Writes public/images/sections/<section>.jpg (1920x1080).
+// Writes public/images/sections/<section>.jpg (3840x2160, 4K).
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -25,13 +25,13 @@ const root = process.cwd();
 const out = path.join(root, "public/images/sections");
 fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || "/usr/bin/google-chrome" });
-const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
 for (const [slug, look] of Object.entries(LOOKS)) {
   const svg = artSvg({ width: 1920, height: 1080, ...look, seed: `section-${slug}` });
   const tmp = path.join(out, ".render.html");
   fs.writeFileSync(tmp, `<!doctype html><html><head><style>* { margin: 0; } svg { display: block; }</style></head><body>${svg}</body></html>`);
   await page.goto(pathToFileURL(tmp).href);
-  await page.screenshot({ path: path.join(out, `${slug}.jpg`), type: "jpeg", quality: 86 });
+  await page.screenshot({ path: path.join(out, `${slug}.jpg`), type: "jpeg", quality: 90 });
   fs.rmSync(tmp);
   console.log("wrote", `public/images/sections/${slug}.jpg`);
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Makes smaller WebP copies of every JPEG under public/images, for responsive srcset:
-//   cover.jpg -> cover-640.webp, cover-1280.webp
+//   cover.jpg -> cover-640.webp, cover-1280.webp, cover-1920.webp, cover-2560.webp
 // Skips copies that are already newer than their source. Runs before every build
 // (npm "prebuild") and is safe to run by hand. If sharp isn't available, it does nothing
 // and the site falls back to the full-size JPEGs (lib/images.ts only lists files that exist).
@@ -16,7 +16,7 @@ try {
 }
 
 const root = path.join(process.cwd(), "public/images");
-const WIDTHS = [640, 1280];
+const WIDTHS = [640, 1280, 1920, 2560];
 let made = 0;
 
 function* jpegs(dir) {

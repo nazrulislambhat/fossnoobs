@@ -4,10 +4,10 @@
 //   node scripts/render-editorial.mjs <post-slug>
 //
 // Reads scripts/editorial/<slug>.json and writes:
-//   public/images/<slug>/cover.jpg     1920x1080 thumbnail and social image (abstract art, no text)
+//   public/images/<slug>/cover.jpg     3840x2160 (4K) thumbnail and social image (abstract art, no text)
 //   media/<slug>/cover-4k.png          3840x2160 master for social posts
 //   media/<slug>/instagram.jpg         2160x2700 (4:5) feed post for Instagram
-//   public/images/<slug>/instagram.jpg 1080x1350 copy at a public URL for Buffer
+//   public/images/<slug>/instagram.jpg 2160x2700 (4:5) copy at a public URL for Buffer
 //   public/images/<slug>/<shot>.png    in-article charts (2x)
 import fs from "node:fs";
 import path from "node:path";
@@ -108,7 +108,7 @@ async function render(html, file, { width, height, scale, type, element }) {
   fs.writeFileSync(tmp, html);
   await page.goto(pathToFileURL(tmp).href);
   await page.evaluate(() => document.fonts.ready);
-  const opts = { path: file, type, quality: type === "jpeg" ? 86 : undefined };
+  const opts = { path: file, type, quality: type === "jpeg" ? 90 : undefined };
   if (element) await page.locator(element).screenshot(opts);
   else await page.screenshot(opts);
   fs.rmSync(tmp);
@@ -124,11 +124,11 @@ const { palette, motif, seed } = spec.cover.art;
 console.log("art:", palette, "/", motif);
 const cover = artHtml(artSvg({ width: 1920, height: 1080, palette, motif, seed }));
 const insta = artHtml(artSvg({ width: 1080, height: 1350, palette, motif, seed }));
-await render(cover, path.join(outWeb, "cover.jpg"), { width: 1920, height: 1080, scale: 1, type: "jpeg" });
+await render(cover, path.join(outWeb, "cover.jpg"), { width: 1920, height: 1080, scale: 2, type: "jpeg" });
 await render(cover, path.join(outMedia, "cover-4k.png"), { width: 1920, height: 1080, scale: 2, type: "png" });
 await render(insta, path.join(outMedia, "instagram.jpg"), { width: 1080, height: 1350, scale: 2, type: "jpeg" });
 // Public copy so Buffer can fetch it for Instagram.
-await render(insta, path.join(outWeb, "instagram.jpg"), { width: 1080, height: 1350, scale: 1, type: "jpeg" });
+await render(insta, path.join(outWeb, "instagram.jpg"), { width: 1080, height: 1350, scale: 2, type: "jpeg" });
 for (const shot of spec.shots ?? []) {
   await render(chooserHtml(shot), path.join(outWeb, `${shot.name}.png`), { width: 1200, scale: 2, type: "png", element: ".grid" });
 }

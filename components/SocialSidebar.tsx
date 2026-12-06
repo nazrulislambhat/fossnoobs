@@ -68,7 +68,7 @@ export function SocialSidebar() {
               <li key={p.image}>
                 <a href={ig.url} target="_blank" rel="noopener" aria-label={`${p.alt ?? "Post"} (on Instagram)`} className="group block aspect-[4/5] overflow-hidden rounded-control bg-surface-2">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                  <img src={p.image} srcSet={p.image ? `${p.image.replace(/\.jpe?g$/, "-640.webp")} 640w, ${p.image} 2160w` : undefined} sizes="120px" alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
                 </a>
               </li>
             ))}
