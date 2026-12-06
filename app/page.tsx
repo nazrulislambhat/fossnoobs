@@ -16,7 +16,7 @@ export default async function Home() {
   const tiles: SectionTile[] = categories.map((c) => {
     const inSection = posts.filter((p) => p.section === c.slug);
     const withImage = inSection.find((p) => p.image);
-    return { slug: c.slug, label: c.label, blurb: c.blurb, count: inSection.length, image: withImage?.image, imageAlt: withImage?.imageAlt };
+    return { slug: c.slug, label: c.label, blurb: c.blurb, count: inSection.length, image: withImage?.image ?? `/images/sections/${c.slug}.jpg`, imageAlt: withImage?.imageAlt };
   });
 
   // Latest mosaic: tall feature in the centre, a medium card plus two small ones on the left, a list on the right.
