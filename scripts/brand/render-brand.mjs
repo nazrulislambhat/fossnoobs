@@ -51,7 +51,7 @@ const PROFILES = {
   paper: { bg: COLORS.paper, head: COLORS.ink, beak: COLORS.orange },
 };
 
-/* ---------- Banners: solid coffee, logo + one line, a large cropped head as the only graphic ---------- */
+/* ---------- Banners: solid coffee, logo + tagline. Nothing else. ---------- */
 function bannerHtml({ w, h, logoH, headline, sub, textLeft, textTop, textW, align = "left", head }) {
   const logo = sized(logoSvg({ theme: "dark", title: false }), (LOGO.w / LOGO.h) * logoH, logoH);
   const big = head
@@ -98,23 +98,22 @@ await shot(svgPage(sized(logoSvg({ theme: "light" }), logoW, logoH)), path.join(
 await shot(svgPage(sized(logoSvg({ theme: "dark" }), logoW, logoH)), path.join(kit, "logo-dark-3840.png"), logoW, logoH, { scale: 2, transparent: true });
 await shot(svgPage(sized(markSvg(), 1280, 1024)), path.join(kit, "mark-2560.png"), 1280, 1024, { scale: 2, transparent: true });
 
-// X header (1500x500 spec at 2x). Text left-centre; the avatar covers the bottom-left on profiles.
-await shot(bannerHtml({ w: 1500, h: 500, logoH: 64, textLeft: 110, textTop: 150, textW: 760,
-  headline: "Linux, explained <em>from noob to root.</em>", sub: "news · tested guides · distro picks · daily",
-  head: { x: 900, y: 70, size: 540 } }).replace("h1 {", "h1 { font-size: 46px;").replace("p {", "p { font-size: 18px;"),
-  path.join(kit, "x-header-3000x1000.png"), 1500, 500, { scale: 2 });
+// Headers and the default social image: simple and minimal. Solid coffee, the logo, the tagline.
+const TAGLINE = "Everyone starts <em>as a noob.</em>";
 
-// YouTube banner: 2560x1440, everything important inside the 1546x423 centre safe area.
-const yt = bannerHtml({ w: 2560, h: 1440, logoH: 130, textLeft: 507, textTop: 540, textW: 1546, align: "center",
-  headline: "Linux, explained <em>from noob to root.</em>", sub: "news · tested guides · distro picks · new videos weekly",
-  head: { x: 1560, y: 930, size: 860 } }).replace("h1 {", "h1 { font-size: 86px; white-space: nowrap;").replace("p {", "p { font-size: 28px;");
+// X header (1500x500 spec, at 2x). Text sits left of centre; the avatar covers the bottom-left on profiles.
+await shot(bannerHtml({ w: 1500, h: 500, logoH: 66, textLeft: 120, textTop: 168, textW: 900, headline: TAGLINE })
+  .replace("h1 {", "h1 { font-size: 44px;"), path.join(kit, "x-header-3000x1000.png"), 1500, 500, { scale: 2 });
+
+// YouTube banner: 2560x1440, everything inside the 1546x423 centre safe area. Plus a 3840x2160 master.
+const yt = bannerHtml({ w: 2560, h: 1440, logoH: 140, textLeft: 507, textTop: 590, textW: 1546, align: "center", headline: TAGLINE })
+  .replace("h1 {", "h1 { font-size: 88px; white-space: nowrap;");
 await shot(yt, path.join(kit, "youtube-banner-2560x1440.png"), 2560, 1440);
 await shot(yt, path.join(kit, "youtube-banner-3840x2160.png"), 2560, 1440, { scale: 1.5 });
 
-// Default social image (Open Graph / X card), 1200x630 at 2x.
-const og = bannerHtml({ w: 1200, h: 630, logoH: 56, textLeft: 80, textTop: 190, textW: 700,
-  headline: "Linux news, tested guides and distro picks <em>for every level.</em>", sub: "fossnoobs.com",
-  head: { x: 760, y: 250, size: 420 } }).replace("h1 {", "h1 { font-size: 44px;").replace("p {", "p { font-size: 18px;");
+// Default social image (Open Graph / X card), 1200x630 at 2x: centred logo and tagline.
+const og = bannerHtml({ w: 1200, h: 630, logoH: 84, textLeft: 0, textTop: 218, textW: 1200, align: "center", headline: TAGLINE })
+  .replace("h1 {", "h1 { font-size: 52px;");
 await shot(og, path.join(pub, "og-default.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
 await shot(og, path.join(kit, "og-default-2400x1260.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
 

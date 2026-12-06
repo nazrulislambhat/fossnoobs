@@ -1,7 +1,7 @@
 export const site = {
   name: "FOSSNOOBS",
   nameInline: "FossNoobs",
-  tagline: "From Noob to Root.",
+  tagline: "Everyone starts as a noob.",
   description:
     "Linux news, guides, distro reviews and open-source apps for every level, from your first install to the kernel.",
   url: "https://fossnoobs.com",

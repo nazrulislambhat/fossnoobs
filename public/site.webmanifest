@@ -1,7 +1,7 @@
 {
   "name": "FossNoobs",
   "short_name": "FossNoobs",
-  "description": "Linux news, tested guides, distro picks and open-source apps for every level.",
+  "description": "Everyone starts as a noob. Linux news, tested guides, distro picks and open-source apps for every level.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F1EFEB",
