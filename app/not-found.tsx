@@ -5,7 +5,7 @@ export default function NotFound() {
     <div className="site-frame section-y">
       <div className="border border-line bg-coffee px-6 py-16 text-white md:p-16">
         <p className="font-mono text-label text-lime-text">$ cat page: No such file or directory</p>
-        <h1 className="mt-6 font-serif text-display font-light">
+        <h1 className="mt-6 heading text-display">
           404.
           <br />
           <span className="text-orange">This page didn&apos;t pass.</span>
