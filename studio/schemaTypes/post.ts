@@ -56,7 +56,7 @@ export const post = defineType({
 
     defineField({ name: "cover", title: "Cover image (1920×1080)", type: "image", group: "cover" }),
     defineField({ name: "coverSrc", title: "Cover path (older posts)", type: "string", group: "cover", readOnly: true, hidden: ({ document }) => !document?.coverSrc }),
-    defineField({ name: "coverAlt", title: "Cover description for screen readers", type: "text", rows: 2, group: "cover" }),
+    defineField({ name: "coverAlt", title: "Cover description (not used on the site)", description: "Covers are abstract art, so the site gives them empty alt text. Leave this blank.", type: "text", rows: 2, group: "cover" }),
     defineField({ name: "socialImage", title: "Instagram image (4:5, optional)", type: "image", group: "cover" }),
 
     defineField({ name: "verdict", type: "string", group: "lab", options: { list: VERDICTS }, description: "Only for guides tested in the lab." }),

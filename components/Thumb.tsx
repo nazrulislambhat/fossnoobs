@@ -9,7 +9,7 @@ export function Thumb({ post, size = "card", priority = false }: { post: PostMet
   if (post.image) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img src={post.image} alt={post.imageAlt ?? ""} loading={priority ? "eager" : "lazy"} className="h-full w-full object-cover" />
+      <img src={post.image} alt="" loading={priority ? "eager" : "lazy"} className="h-full w-full object-cover" />
     );
   }
   const cat = categoryBySlug(post.section);

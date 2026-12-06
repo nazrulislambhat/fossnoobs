@@ -3,9 +3,12 @@
     "section": "news",
     "level": "beginner",
     "title": "Fortnite is on Linux in beta. <em>Can you play it?</em>",
-    "theme": "mustard",
-    "layout": "hero",
-    "pickedAt": "2026-12-05T03:23:24.533Z"
+    "art": {
+      "palette": "paper",
+      "motif": "dots",
+      "seed": "fortnite-linux-beta",
+      "pickedAt": "2026-12-06T13:32:50.426Z"
+    }
   },
   "shots": [
     {

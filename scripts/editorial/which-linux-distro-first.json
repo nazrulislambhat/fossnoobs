@@ -2,7 +2,13 @@
   "cover": {
     "section": "start-here",
     "level": "beginner",
-    "title": "Which Linux distro should you <em>install first?</em>"
+    "title": "Which Linux distro should you <em>install first?</em>",
+    "art": {
+      "palette": "sage",
+      "motif": "pills",
+      "seed": "which-linux-distro-first",
+      "pickedAt": "2026-12-06T13:32:19.796Z"
+    }
   },
   "shots": []
 }

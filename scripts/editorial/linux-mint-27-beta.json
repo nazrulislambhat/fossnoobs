@@ -3,9 +3,12 @@
     "section": "news",
     "level": "beginner",
     "title": "Linux Mint 27 beta is out. <em>Should you try it?</em>",
-    "theme": "peach",
-    "layout": "stacked",
-    "pickedAt": "2026-12-03T09:11:47.115Z"
+    "art": {
+      "palette": "forest",
+      "motif": "rings",
+      "seed": "linux-mint-27-beta",
+      "pickedAt": "2026-12-06T13:32:47.611Z"
+    }
   },
   "shots": [
     {

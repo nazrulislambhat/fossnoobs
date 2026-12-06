@@ -60,13 +60,13 @@ function Media({ post, ratio, portrait = false, priority = false, tag = true, si
       <div className="h-full w-full transition-transform duration-500 ease-[var(--ease-move)] group-hover:scale-[1.03]">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt={post.imageAlt ?? ""} loading={priority ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover" />
+          <img src={src} alt="" loading={priority ? "eager" : "lazy"} decoding="async" className="h-full w-full object-cover" />
         ) : (
           <Thumb post={post} size={size} priority={priority} />
         )}
       </div>
-      {/* Covers carry their own section chip; only label the drawn fallbacks. */}
-      {tag && !post.image && <SectionTag slug={post.section} className="absolute left-3 top-3" />}
+      {/* Covers are text-free art, so the section is labelled on top. */}
+      {tag && <SectionTag slug={post.section} className="absolute left-3 top-3" />}
     </div>
   );
 }

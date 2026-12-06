@@ -3,10 +3,12 @@
     "section": "news",
     "level": "beginner",
     "title": "Pop!_OS 26.04 LTS is out. <em>Which download is yours?</em>",
-    "variant": "alt",
-    "theme": "coffee",
-    "layout": "classic",
-    "pickedAt": "2026-12-04T09:09:59.469Z"
+    "art": {
+      "palette": "coffee",
+      "motif": "dots",
+      "seed": "pop-os-26-04-lts-released",
+      "pickedAt": "2026-12-06T13:32:17.421Z"
+    }
   },
   "shots": []
 }
