@@ -28,7 +28,7 @@ function Column({ title, links }: { title: string; links: [string, string][] }) 
       <ul className="mt-4 grid gap-1">
         {links.map(([l, h]) => (
           <li key={h}>
-            <Link href={h} className="inline-flex min-h-9 items-center text-small text-white/75 transition-colors duration-150 hover:text-orange">{l}</Link>
+            <Link href={h} className="inline-flex min-h-9 items-center text-small text-white/75 transition-[color,transform] duration-250 ease-out hover:translate-x-1 hover:text-orange">{l}</Link>
           </li>
         ))}
       </ul>
@@ -39,7 +39,22 @@ function Column({ title, links }: { title: string; links: [string, string][] }) 
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-16 bg-inverse text-inverse-fg md:mt-24">
+    <footer className="mt-20 bg-inverse text-inverse-fg md:mt-28">
+      {/* Tagline marquee (pauses on hover; static under reduced motion). */}
+      <div aria-hidden="true" className="marquee-wrap overflow-hidden border-b border-white/10 py-6 md:py-8">
+        <div className="marquee">
+          {[0, 1].map((k) => (
+            <p key={k} className="flex shrink-0 items-center gap-8 pr-8 font-display text-h1 font-semibold tracking-[-0.02em] whitespace-nowrap md:gap-12 md:pr-12">
+              {["Everyone starts as a noob.", "Linux news", "Tested guides", "Distro reviews", "Open-source apps", "From your first install to the kernel"].map((t, i) => (
+                <span key={i} className="flex items-center gap-8 md:gap-12">
+                  <span className={i % 2 ? "text-transparent [-webkit-text-stroke:1.5px_rgb(241_239_235/0.55)]" : "text-paper"}>{t}</span>
+                  <span className="inline-block h-3 w-3 rotate-45 rounded-[3px] bg-orange" />
+                </span>
+              ))}
+            </p>
+          ))}
+        </div>
+      </div>
       <div className="site-frame grid gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] lg:gap-16">
         <div className="grid content-start gap-6">
           <Link href="/" aria-label={`${site.nameInline} home`} className="justify-self-start rounded-control"><Wordmark dark className="h-9" /></Link>
@@ -47,13 +62,13 @@ export function Footer() {
           <ul className="flex flex-wrap gap-2">
             {socialLinks.map(({ key, label, Icon }) => (
               <li key={key}>
-                <a href={site.social[key]} target="_blank" rel="me noopener" aria-label={`FossNoobs on ${label}`} className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 text-white/80 transition-colors duration-150 hover:border-white hover:text-white">
+                <a href={site.social[key]} target="_blank" rel="me noopener" aria-label={`FossNoobs on ${label}`} className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 bg-white/5 text-white/80 transition-[color,border-color,transform,background-color] duration-250 ease-out hover:-translate-y-1 hover:border-orange hover:bg-orange hover:text-coffee">
                   <Icon className="h-4 w-4" />
                 </a>
               </li>
             ))}
             <li>
-              <a href="/feed.xml" aria-label="RSS feed" className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 text-white/80 transition-colors duration-150 hover:border-white hover:text-white">
+              <a href="/feed.xml" aria-label="RSS feed" className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 bg-white/5 text-white/80 transition-[color,border-color,transform,background-color] duration-250 ease-out hover:-translate-y-1 hover:border-orange hover:bg-orange hover:text-coffee">
                 <RssIcon />
               </a>
             </li>
