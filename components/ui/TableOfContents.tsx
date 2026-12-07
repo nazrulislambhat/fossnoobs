@@ -48,7 +48,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
         <p className="label mb-3 text-fg-muted">On this page</p>
         {list}
       </nav>
-      <details className="group panel lg:hidden">
+      <details className="group rounded-card border border-border bg-surface lg:hidden">
         <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-small font-semibold [&::-webkit-details-marker]:hidden">
           On this page
           <ChevronDown className="h-4 w-4 transition-transform duration-250 group-open:rotate-180" />

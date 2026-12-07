@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Adds .is-visible to [data-reveal] elements as they scroll into view, staggered per batch. */
+/** Adds .is-visible to [data-reveal] elements as they scroll into view. */
 export function Reveal() {
   const pathname = usePathname();
   useEffect(() => {
@@ -14,16 +14,11 @@ export function Reveal() {
     }
     const io = new IntersectionObserver(
       (entries) => {
-        // Elements entering together cascade in, 70ms apart (capped so nothing waits long).
-        let n = 0;
         entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          const el = e.target as HTMLElement;
-          el.style.setProperty("--reveal-delay", `${Math.min(n++, 6) * 70}ms`);
-          el.classList.add("is-visible");
-          // After the entrance, drop the delay so hover effects respond instantly.
-          setTimeout(() => el.classList.add("is-settled"), 1300);
-          io.unobserve(el);
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            io.unobserve(e.target);
+          }
         });
       },
       { rootMargin: "0px 0px -10% 0px" },

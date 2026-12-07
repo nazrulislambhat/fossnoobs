@@ -39,7 +39,7 @@ export function Listing({
     <div className="site-frame pt-6 md:pt-10">
       <Breadcrumbs items={crumbs} />
       {banner && (
-        <Media ratio="aspect-[16/7] md:aspect-[21/6]" className="mt-6 shadow-lg">
+        <Media ratio="aspect-[16/7] md:aspect-[21/6]" className="mt-6">
           <Cover src={banner} srcSet={srcSetFor(banner)} priority zoom={false} sizes="(min-width: 1440px) 1296px, 100vw" />
         </Media>
       )}
@@ -50,7 +50,7 @@ export function Listing({
         <p className="meta">{posts.length} article{posts.length === 1 ? "" : "s"}{pages > 1 ? ` · page ${page} of ${pages}` : ""}</p>
       </header>
       {shown.length ? (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((p, i) => (
             <ArticleCard key={p.slug} post={p} priority={i < 3} />
           ))}

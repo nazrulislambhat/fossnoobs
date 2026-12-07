@@ -6,11 +6,7 @@
    - Components use SEMANTIC tokens (bg, surface, fg, border, accent…) that swap
      for dark mode, so no component needs its own dark: styles.
    - Spacing: Tailwind's 4px scale only (1 = 4px, 2 = 8px, 4 = 16px, 6 = 24px…).
-   - Radius: 6px badges, 10px controls, 16px cards and images, 24px bands
-     (nested corners: inner radius = outer radius - padding).
-   - Elevation: xs / sm / md / lg / xl warm layered shadows; cards lift on hover.
-   - Motion: 3D tilt + spotlight on [data-tilt], staggered scroll reveals,
-     all off under prefers-reduced-motion and on touch screens.
+   - Radius: 8px cards and images, 6px controls, 4px badges.
    - Type: Newsreader (editorial headlines), Inter (UI and body), Geist Mono (code, meta).
    ========================================================================== */
 
@@ -45,9 +41,6 @@
   --code-fg: #f1efeb;
   --focus: #a04308;
   --shadow-color: 32 11 0;
-  --shadow-a: 1;            /* shadow strength multiplier */
-  --edge-light: inset 0 1px 0 rgb(255 255 255 / 0.7);
-  --glow: 254 98 0;
   color-scheme: light;
 }
 
@@ -71,8 +64,6 @@
   --code-fg: #f1efeb;
   --focus: #ff8a4c;
   --shadow-color: 0 0 0;
-  --shadow-a: 2.6;
-  --edge-light: inset 0 1px 0 rgb(255 255 255 / 0.05);
   color-scheme: dark;
 }
 
@@ -156,18 +147,14 @@
   --text-label-sm--line-height: 1.2;
 
   /* Radii */
-  --radius-badge: 6px;
-  --radius-control: 10px;
-  --radius-card: 16px;
-  --radius-panel: 24px;
+  --radius-badge: 4px;
+  --radius-control: 6px;
+  --radius-card: 8px;
 
-  /* Elevation: layered, warm shadows (stronger in dark mode via --shadow-a). */
-  --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / calc(0.06 * var(--shadow-a)));
-  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / calc(0.05 * var(--shadow-a))), 0 3px 8px -2px rgb(var(--shadow-color) / calc(0.07 * var(--shadow-a)));
-  --shadow-md: 0 2px 4px -1px rgb(var(--shadow-color) / calc(0.06 * var(--shadow-a))), 0 12px 28px -8px rgb(var(--shadow-color) / calc(0.16 * var(--shadow-a)));
-  --shadow-lg: 0 4px 8px -2px rgb(var(--shadow-color) / calc(0.06 * var(--shadow-a))), 0 28px 56px -16px rgb(var(--shadow-color) / calc(0.26 * var(--shadow-a)));
-  --shadow-xl: 0 8px 16px -4px rgb(var(--shadow-color) / calc(0.08 * var(--shadow-a))), 0 48px 96px -24px rgb(var(--shadow-color) / calc(0.36 * var(--shadow-a)));
-  --shadow-glow: 0 18px 40px -12px rgb(var(--glow) / 0.45);
+  /* Shadows (subtle, warm) */
+  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-md: 0 6px 20px -8px rgb(var(--shadow-color) / 0.18), 0 1px 2px rgb(var(--shadow-color) / 0.06);
+  --shadow-lg: 0 24px 48px -16px rgb(var(--shadow-color) / 0.28);
 
   /* Widths */
   --container-site: 1440px;
@@ -185,11 +172,6 @@
   --animate-rise: rise var(--duration-base) var(--ease-out) both;
   --animate-fade: fade var(--duration-base) var(--ease-out) both;
   --animate-shimmer: shimmer 1.4s linear infinite;
-  --animate-float: float 7s var(--ease-in-out) infinite;
-  --animate-spin-slow: spin3d 22s linear infinite;
-  @keyframes float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -14px, 0); } }
-  @keyframes spin3d { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
-  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
   @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
@@ -227,28 +209,11 @@
 /* ---------- Layout ---------- */
 /* Site container: 1440 max, gutters 20 / 36 / 72. */
 @utility site-frame { @apply mx-auto w-full max-w-site px-5 md:px-9 lg:px-18; }
-@utility section-y { @apply py-16 md:py-20; }
+@utility section-y { @apply py-12 md:py-16; }
 /* Section block with a top rule. */
 @utility band { @apply mx-auto w-full max-w-site border-t border-border px-5 py-12 md:px-9 md:py-16 lg:px-18; }
-@utility panel { @apply rounded-card border border-border bg-surface shadow-sm; box-shadow: var(--shadow-sm), var(--edge-light); }
-@utility card {
-  @apply rounded-card border border-border bg-surface;
-  box-shadow: var(--shadow-sm), var(--edge-light);
-  transition: box-shadow var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
-}
-/* Cards that rise on hover (whole-card links). */
-@utility card-hover {
-  &:hover, &:focus-within { border-color: var(--border-strong); box-shadow: var(--shadow-lg), var(--edge-light); }
-}
-/* Rounded pill chip (section shortcuts, filters). */
-@utility chip {
-  @apply inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-surface px-4 text-small font-medium text-fg;
-  box-shadow: var(--shadow-xs), var(--edge-light);
-  transition: transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
-  &:hover { @apply border-accent; transform: translateY(-2px); box-shadow: var(--shadow-md), var(--edge-light); }
-  &:active { transform: translateY(0); }
-}
+@utility panel { @apply rounded-card border border-border bg-surface; }
+@utility card { @apply rounded-card border border-border bg-surface; }
 
 /* ---------- Typography utilities ---------- */
 @utility heading { @apply font-display font-semibold tracking-[-0.015em]; font-variation-settings: "opsz" 48; }
@@ -256,12 +221,12 @@
 @utility label { @apply font-mono text-label font-medium uppercase tracking-[0.06em]; }
 @utility section-title { @apply font-sans text-h4 font-semibold tracking-[-0.01em]; }
 @utility meta { @apply inline-flex items-center gap-1.5 text-caption text-fg-muted; }
-/* Headline links: an underline that draws in from the left. */
 @utility title-link {
-  @apply text-fg;
-  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
-  transition: color var(--duration-fast) var(--ease-out), background-size var(--duration-slow) var(--ease-out);
-  .group:hover &, &:hover, &:focus-visible { @apply text-link; background-size: 100% 1.5px; }
+  @apply text-fg decoration-transparent underline-offset-4;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
+  &:hover { @apply text-link decoration-current; }
 }
 
 /* ---------- Badges ---------- */
@@ -270,45 +235,22 @@
 }
 
 /* ---------- Buttons (shared states) ---------- */
-/* Buttons are slightly raised: a solid bottom edge that compresses when pressed. */
 @utility btn {
-  @apply relative isolate inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-control border px-4 text-small font-semibold whitespace-nowrap select-none;
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-control border px-4 text-small font-semibold whitespace-nowrap select-none;
   transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out);
-  &:hover { transform: translateY(-1px); }
+    color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
   &:active { transform: translateY(1px); }
-  &:disabled, &[aria-disabled="true"] { @apply pointer-events-none opacity-45; box-shadow: none; }
+  &:disabled, &[aria-disabled="true"] { @apply pointer-events-none opacity-45; }
 }
 @utility btn-sm { @apply min-h-9 px-3 text-caption; }
-@utility btn-primary {
-  @apply btn border-accent bg-accent text-accent-fg;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 3px 0 var(--brand-orange-deep), 0 10px 20px -8px rgb(var(--glow) / 0.55);
-  /* Sheen that sweeps across on hover. */
-  &::after {
-    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%);
-    transform: translateX(-120%); transition: transform 600ms var(--ease-out);
-  }
-  &:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), 0 4px 0 var(--brand-orange-deep), 0 16px 28px -10px rgb(var(--glow) / 0.6); }
-  &:hover::after { transform: translateX(120%); }
-  &:active { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 var(--brand-orange-deep), 0 4px 10px -6px rgb(var(--glow) / 0.5); }
-}
-@utility btn-secondary {
-  @apply btn border-border-strong bg-surface text-fg hover:border-fg;
-  box-shadow: 0 2px 0 var(--border-strong), var(--shadow-xs);
-  &:hover { box-shadow: 0 3px 0 var(--fg), var(--shadow-md); }
-  &:active { box-shadow: 0 0 0 var(--fg); }
-}
+@utility btn-primary { @apply btn border-accent bg-accent text-accent-fg hover:border-orange-deep hover:bg-orange-deep hover:text-white; }
+@utility btn-secondary { @apply btn border-border-strong bg-surface text-fg hover:border-fg hover:bg-surface-2; }
 @utility btn-ghost { @apply btn border-transparent bg-transparent text-fg hover:bg-surface-2; }
-@utility btn-on-dark {
-  @apply btn border-white/25 bg-white/5 text-white backdrop-blur-sm hover:border-white hover:bg-white/10;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), 0 2px 0 rgb(0 0 0 / 0.35);
-}
+@utility btn-on-dark { @apply btn border-white/25 bg-transparent text-white hover:border-white hover:bg-white/10; }
 @utility icon-btn {
   @apply inline-flex h-10 w-10 items-center justify-center rounded-control border border-transparent text-fg;
   transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
   &:hover { @apply bg-surface-2; }
-  &:active { transform: scale(0.94); }
 }
 
 /* ---------- Form controls ---------- */
@@ -362,107 +304,20 @@
 
 /* ---------- Motion: scroll reveal (only once JS has marked the page) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-reveal] {
-    opacity: 0; transform: translate3d(0, 28px, 0) scale(0.985);
-    transition: opacity 700ms var(--ease-out), transform 800ms var(--ease-out);
-    transition-delay: var(--reveal-delay, 0ms);
-  }
+  .js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity var(--duration-slow) var(--ease-out), transform var(--duration-slow) var(--ease-out); }
   .js [data-reveal].is-visible { opacity: 1; transform: none; }
-  /* Once revealed, cards use their own (fast) hover transitions. */
-  .js [data-reveal].is-settled { transition-delay: 0ms; }
 }
 
-/* ---------- 3D tilt + spotlight ----------
-   Interactions.tsx sets --rx/--ry (deg), --tx/--ty (-1..1) and --mx/--my (px) on any [data-tilt]
-   element under a fine pointer. Custom properties inherit, so children can react too. */
-.tilt {
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--lift, 0), 0);
-  transform-style: preserve-3d;
-  transition: transform 500ms var(--ease-out), box-shadow var(--duration-base) var(--ease-out), border-color var(--duration-base) var(--ease-out);
-}
-[data-tilt].is-tilting { --lift: -6px; }
-[data-tilt].is-tilting .tilt, .tilt.is-tilting { transition-duration: 120ms, var(--duration-base), var(--duration-base); }
-.spotlight { position: relative; }
-.spotlight::before {
-  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--glow) / 0.14), transparent 60%);
-  opacity: 0; transition: opacity var(--duration-slow) var(--ease-out);
-}
-.is-tilting.spotlight::before, .is-tilting .spotlight::before { opacity: 1; }
-.spotlight-dark::before { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--glow) / 0.28), transparent 60%); }
+/* Image zoom on cards. */
+.zoom-img { transition: transform var(--duration-slow) var(--ease-out); }
+.group:hover .zoom-img { transform: scale(1.04); }
 
-/* Image zoom + parallax on cards. */
-.zoom-img {
-  transform: scale(1.001);
-  transition: transform 900ms var(--ease-out);
-}
-.group:hover .zoom-img { transform: scale(1.06) translate3d(calc(var(--tx, 0) * -8px), calc(var(--ty, 0) * -8px), 0); }
-
-/* ---------- Featured story: stacked 3D frame ---------- */
-.stack3d { position: relative; transform-style: preserve-3d; }
-.stack3d::before, .stack3d::after {
-  content: ""; position: absolute; inset: 0; border-radius: var(--radius-card); pointer-events: none;
-  transition: transform 700ms var(--ease-out);
-}
-.stack3d::before { background: var(--accent-soft); transform: translate3d(14px, 14px, -40px) rotate(1.5deg); }
-.stack3d::after { background: var(--accent); opacity: 0.9; transform: translate3d(26px, 26px, -80px) rotate(3deg); }
-.group:hover .stack3d::before { transform: translate3d(20px, 18px, -40px) rotate(2.5deg); }
-.group:hover .stack3d::after { transform: translate3d(38px, 34px, -80px) rotate(4.5deg); }
-.stack3d > .stack-front { position: relative; z-index: 1; transform: translateZ(0); box-shadow: var(--shadow-xl); }
-.pop-out { transform: translateZ(60px); }
-@media (max-width: 639px) {
-  .stack3d::before { transform: translate3d(8px, 8px, -40px) rotate(1deg); }
-  .stack3d::after { transform: translate3d(15px, 15px, -80px) rotate(2deg); }
-}
-
-/* ---------- 3D cubes (CSS only) ---------- */
-.scene3d { perspective: 900px; transform-style: preserve-3d; }
-.scene3d-inner {
-  transform-style: preserve-3d;
-  transform: rotateX(calc(var(--ry-raw, 0) * 1deg)) rotateY(calc(var(--rx-raw, 0) * 1deg));
-  transition: transform 700ms var(--ease-out);
-}
-.cube { --s: 96px; position: relative; width: var(--s); height: var(--s); transform-style: preserve-3d; animation: var(--animate-spin-slow); }
-.cube > span {
-  position: absolute; inset: 0; border-radius: 14px; backface-visibility: visible;
-  box-shadow: inset 0 0 0 1.5px rgb(32 11 0 / 0.18);
-}
-.cube > span:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
-.cube > span:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
-.cube > span:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
-.cube > span:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
-.cube > span:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
-.cube > span:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
-.floaty { animation: var(--animate-float); }
-.ring3d {
-  border-radius: 9999px; border: 10px solid var(--brand-peach);
-  transform: rotateX(68deg); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
-  animation: ringspin 14s linear infinite;
-}
-@keyframes ringspin { from { transform: rotateX(68deg) rotateZ(0); } to { transform: rotateX(68deg) rotateZ(360deg); } }
-
-/* ---------- Marquee ---------- */
-.marquee { display: flex; width: max-content; animation: marquee 48s linear infinite; }
-.marquee-wrap:hover .marquee { animation-play-state: paused; }
-
-/* ---------- Header on scroll, reading progress ---------- */
-.site-header { transition: box-shadow var(--duration-base) var(--ease-out), background-color var(--duration-base) var(--ease-out); }
-.is-scrolled .site-header { box-shadow: var(--shadow-md); }
-.is-scrolled .site-header .header-row { height: 3.5rem; }
-.header-row { transition: height var(--duration-base) var(--ease-out); }
-.read-progress {
-  position: fixed; inset: 0 0 auto 0; z-index: 60; height: 3px; pointer-events: none;
-  background: linear-gradient(90deg, var(--brand-orange), var(--brand-peach));
-  transform-origin: 0 50%; transform: scaleX(var(--progress, 0));
-}
-
-/* Reduced motion or touch: no tilt, no spin, no movement (keep colour fades). */
+/* Reduced motion: drop movement everywhere (keep colour fades). */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
   }
-  .tilt, .zoom-img, .group:hover .zoom-img, .scene3d-inner, .btn, .chip { transform: none !important; }
-  .marquee { animation: none !important; }
+  .zoom-img, .group:hover .zoom-img { transform: none !important; }
 }
