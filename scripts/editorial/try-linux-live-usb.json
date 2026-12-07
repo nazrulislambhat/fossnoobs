@@ -1,0 +1,14 @@
+{
+  "cover": {
+    "section": "start-here",
+    "level": "beginner",
+    "title": "Try Linux without <em>touching Windows</em>",
+    "art": {
+      "palette": "peach",
+      "motif": "bars",
+      "seed": "try-linux-live-usb",
+      "pickedAt": "2026-12-07T11:04:48.188Z"
+    }
+  },
+  "shots": []
+}
