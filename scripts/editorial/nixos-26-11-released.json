@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "intermediate",
+    "title": "NixOS 26.11 is out. <em>Time to upgrade?</em>",
+    "art": {
+      "palette": "orange",
+      "motif": "rings",
+      "seed": "nixos-26-11-released",
+      "pickedAt": "2026-12-07T03:14:05.415Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "should-you",
+      "title": "NixOS 26.11: what should you do?",
+      "rows": [
+        {
+          "want": "On NixOS 26.05",
+          "pick": "Upgrade before 31 Dec"
+        },
+        {
+          "want": "Running a server",
+          "pick": "Read release notes, then upgrade"
+        },
+        {
+          "want": "On the unstable channel",
+          "pick": "Nothing to do"
+        },
+        {
+          "want": "Curious about NixOS",
+          "pick": "Try it in a VM"
+        },
+        {
+          "want": "Brand new to Linux",
+          "pick": "Start somewhere friendlier"
+        }
+      ],
+      "footer": "NixOS 26.05 security fixes end after 31 December 2026"
+    }
+  ]
+}

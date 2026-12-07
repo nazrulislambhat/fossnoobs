@@ -1,0 +1,60 @@
+---
+title: "NixOS 26.11 \"Zokor\" is out: what's new, and when to upgrade"
+deck: "The new NixOS brings GNOME 51, post-quantum SSH keys and thousands of package updates. NixOS 26.05 stops getting security fixes on 31 December, so current users have a few weeks to move."
+date: 2026-12-07
+section: news
+level: intermediate
+tags: [nixos, gnome-51, release, upgrade]
+image: /images/nixos-26-11-released/cover.jpg
+imageAlt: ""
+reviewerNote: "Release details were checked against the official NixOS 26.11 announcement of 3 December 2026 and coverage from FOSS Linux, OSTechnix and Linuxiac. We haven't run NixOS 26.11 in the FossNoobs lab."
+draft: true
+---
+
+[NixOS 26.11 "Zokor"](https://nixos.org/blog/announcements/2026/nixos-2611/) was announced on 3 December 2026. It ships GNOME 51, the GCC 16 compiler and LLVM 21, and adds 8,486 new packages while updating 23,965 more. It will get bug fixes and security updates until 30 June 2027. The previous release, NixOS 26.05, reaches the end of its support after 31 December 2026.
+
+NixOS is a bit different from most Linux distributions. Instead of installing and tweaking things one by one, you describe your whole system, apps, settings and services, in a configuration file, and NixOS builds it from that. If an update goes wrong, you can pick the previous working version from the boot menu. It's popular with developers and tinkerers, and it releases twice a year, in May and November.
+
+## What's new
+
+**GNOME 51 and KDE Plasma 6.8.** GNOME 51 is the headline desktop, and KDE Plasma 6.8 is available too. Other desktops such as Xfce, Cinnamon and COSMIC can still be switched on in your configuration.
+
+**Post-quantum SSH keys.** New systems now create an extra SSH host key that mixes a classic algorithm (Ed25519) with a newer one (ML-DSA-44) designed to resist future quantum computers. SSH is how you log in to a machine remotely, so this mostly matters for servers, and you don't need to do anything.
+
+**A newer Nix.** Nix 2.35, the package manager at the heart of the system, can now run without its background service (the "daemon"), which is useful in containers and other restricted setups.
+
+**Lots of new building blocks.** The release adds 135 new configuration modules and 2,276 new options, and removes 36 modules and 759 options that were old or unmaintained. In all, 3,348 people contributed 73,910 changes.
+
+**Smaller changes worth knowing about:**
+
+- PostgreSQL 18 becomes the default database version for new installs.
+- systemd-boot menu entries are now named by a content hash rather than a generation number, and there's a new option for automatic boot counting.
+- Podman 6, the container tool, switches to nftables for networking.
+- Leftover Python 2 packages are gone, as is the old Bash version of the `nixos-rebuild` command. Only the newer rewrite remains.
+
+## Should you upgrade?
+
+<Shot
+  src="/images/nixos-26-11-released/should-you.png"
+  alt="A chart with five rows. On NixOS 26.05: upgrade before 31 December. Running a server: read the release notes first, then upgrade. Using the unstable channel: nothing to do. Curious about NixOS: try it in a virtual machine. Brand new to Linux: start with a friendlier distro."
+  caption="NixOS 26.05 stops getting security fixes after 31 December 2026."
+/>
+
+If you're on NixOS 26.05, yes, and soon. Security updates for 26.05 stop after 31 December, so plan the move this month.
+
+The upgrade itself is the same as always: point your system at the new release and rebuild. If you use channels, that means switching to the `nixos-26.11` channel and running a rebuild with the upgrade flag. If you use flakes, change your nixpkgs input to `nixos-26.11` and rebuild. Because NixOS keeps your previous generation, you can roll back from the boot menu if something breaks.
+
+Before you start, read the "backward incompatibilities" part of the [release notes](https://nixos.org/manual/nixos/stable/release-notes#sec-release-26.11). A few changes can trip up existing configurations:
+
+- Options that were removed will now stop your rebuild with an error. That's annoying, but it means you find out straight away rather than later.
+- If you used `system.rebuild.enableNg` to choose the new `nixos-rebuild`, remove that line. It's no longer a valid option.
+- Podman users should check their container networking, since the old iptables backend has gone.
+- The firewall's reverse path filter now defaults to "loose" rather than "strict". Most home users won't notice, but it's worth knowing on servers.
+
+Your database won't jump to PostgreSQL 18 on its own. That default only applies to new installs, so existing servers keep the version they're on until you choose to migrate.
+
+## What it means for you
+
+If you've been curious about NixOS, this is a good release to try, ideally in a virtual machine such as VirtualBox or GNOME Boxes first. The way it works takes some getting used to, and its documentation assumes you're comfortable editing configuration files.
+
+If you're brand new to Linux, NixOS probably isn't the place to start. A distro like Linux Mint or Fedora will let you learn the basics first, and NixOS will still be there when you're ready. Our [Start Here section](/category/start-here/) has the short answer on where to begin.
