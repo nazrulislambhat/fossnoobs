@@ -1,0 +1,51 @@
+{
+  "kicker": "Start Here · Beginner",
+  "title": "Try Linux without <em>touching Windows</em>",
+  "slides": [
+    {
+      "label": "What you need",
+      "heading": "Three things and 20 minutes",
+      "body": [
+        "A USB stick of 8 GB or more (it gets erased)",
+        "A Windows PC with about 3 GB free",
+        "The free Linux Mint 22.3 download, 2.9 GB"
+      ]
+    },
+    {
+      "label": "Step 1",
+      "heading": "Download Linux Mint",
+      "body": [
+        "Go to linuxmint.com and pick <em>Cinnamon Edition</em>",
+        "Old PC with 4 GB of memory or less? Pick Xfce instead"
+      ]
+    },
+    {
+      "label": "Step 2",
+      "heading": "Write it to the stick",
+      "body": [
+        "Install balenaEtcher (Mint's own pick)",
+        "Flash from file → choose the stick → Flash!",
+        "Windows says it can't read the stick? Click Cancel. That's normal"
+      ]
+    },
+    {
+      "label": "Step 3",
+      "heading": "Start the PC from the stick",
+      "body": [
+        "Settings → System → Recovery → Restart now → <em>Use a device</em>",
+        "Or tap the boot key: F12 on Dell, Lenovo and Acer, Esc then F9 on HP",
+        "Leave Secure Boot on"
+      ]
+    },
+    {
+      "label": "Step 4",
+      "heading": "Test your hardware",
+      "body": [
+        "Wi-Fi, sound, screen brightness, touchpad",
+        "Bluetooth, webcam, and sleep (close the lid)",
+        "Nothing is saved, and Windows stays untouched"
+      ]
+    }
+  ],
+  "cta": "Boot keys for every brand and what to do if the stick won't start."
+}
