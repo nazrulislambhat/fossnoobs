@@ -9,9 +9,5 @@
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
   },
-  "routes": [
-    { "pattern": "fossnoobs.com", "custom_domain": true },
-    // Previews only: each branch gets <branch>.dev.fossnoobs.com (develop -> develop.dev.fossnoobs.com).
-    { "pattern": "dev.fossnoobs.com", "custom_domain": true, "previews_enabled": true, "enabled": false }
-  ]
+  "routes": [{ "pattern": "fossnoobs.com", "custom_domain": true }]
 }

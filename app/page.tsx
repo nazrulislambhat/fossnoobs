@@ -26,23 +26,15 @@ export default async function Home() {
 
       {/* Featured */}
       {lead && (
-        <section aria-label="Featured" className="relative site-frame pt-8 md:pt-12">
-          {/* Soft warm glow behind the lead story. */}
-          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-24 -z-10 mx-auto h-[28rem] w-full max-w-[40rem] rounded-full bg-accent/10 blur-3xl" />
+        <section aria-label="Featured" className="site-frame pt-8 md:pt-12">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-12">
             <ArticleCard post={lead} variant="feature" priority headingLevel="h2" />
             {side.length > 0 && (
-              <div className="panel self-start p-5 md:p-6" data-reveal>
-                <div className="flex items-center justify-between gap-3">
-                  <p className="label text-fg-muted"><span className="text-accent">~/</span>latest</p>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-label text-fg-muted">
-                    <span aria-hidden="true" className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60" /><span className="relative h-2 w-2 rounded-full bg-accent" /></span>
-                    live
-                  </span>
-                </div>
-                <ul className="mt-3 grid">
+              <div className="lg:border-l lg:border-border lg:pl-8 xl:pl-12">
+                <p className="label text-fg-muted"><span className="text-accent">~/</span>latest</p>
+                <ul className="mt-4 grid">
                   {side.map((p, i) => (
-                    <li key={p.slug} className={i ? "mt-2 border-t border-border pt-2" : ""}>
+                    <li key={p.slug} className={i ? "mt-5 border-t border-border pt-5" : ""}>
                       <ArticleCard post={p} variant="horizontal" />
                     </li>
                   ))}
@@ -54,15 +46,15 @@ export default async function Home() {
       )}
 
       {/* Section shortcuts */}
-      <nav aria-label="Browse sections" className="site-frame mt-14 md:mt-20">
-        <ul className="-mx-2 -my-3 flex gap-3 overflow-x-auto px-2 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <nav aria-label="Browse sections" className="site-frame mt-12 md:mt-16">
+        <ul className="flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {categories.map((c) => {
             const n = posts.filter((p) => p.section === c.slug).length;
             return (
               <li key={c.slug} className="shrink-0">
-                <Link href={`/category/${c.slug}/`} className="chip group pr-2">
+                <Link href={`/category/${c.slug}/`} className="inline-flex min-h-11 items-center gap-2 rounded-control border border-border bg-surface px-4 text-small font-medium transition-colors duration-150 hover:border-fg hover:bg-surface-2">
                   {c.label}
-                  <span className="grid h-7 min-w-7 place-items-center rounded-full bg-surface-2 px-2 font-mono text-label text-fg-muted transition-colors duration-150 group-hover:bg-accent group-hover:text-accent-fg">{n}</span>
+                  <span className="font-mono text-label text-fg-muted">{n}</span>
                 </Link>
               </li>
             );
@@ -72,11 +64,11 @@ export default async function Home() {
 
       {/* Latest + sidebar */}
       <div className="site-frame section-y">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-14">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-16">
           <section aria-labelledby="latest-title">
             <SectionHeader id="latest-title" title="Latest articles" path="articles" href="/articles/" action="All articles" />
             {grid.length ? (
-              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:gap-8">
+              <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2">
                 {grid.map((p) => (
                   <ArticleCard key={p.slug} post={p} />
                 ))}
@@ -85,7 +77,7 @@ export default async function Home() {
               <p className="mt-8 text-fg-muted">More articles are on the way. <Link href="/articles/" className="text-link underline">See everything so far</Link>.</p>
             )}
           </section>
-          <aside aria-label="Sidebar" className="grid content-start gap-6 lg:sticky lg:top-24 lg:self-start">
+          <aside aria-label="Sidebar" className="grid content-start gap-8 lg:sticky lg:top-24 lg:self-start">
             <PicksList posts={picks} />
             <Newsletter variant="compact" />
           </aside>
@@ -94,9 +86,9 @@ export default async function Home() {
 
       {/* Sections: one column per section (lead story + the next two headlines) */}
       {sections.length > 0 && (
-        <section aria-labelledby="sections-title" className="site-frame pb-16 md:pb-20">
+        <section aria-labelledby="sections-title" className="site-frame pb-12 md:pb-16">
           <SectionHeader id="sections-title" title="Explore the sections" path="sections" description="From your first install to how the kernel boots: every post sits in one of six sections." />
-          <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8">
+          <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {sections.map((c) => (
               <section key={c.slug} aria-labelledby={`sec-${c.slug}`} className="grid content-start gap-5">
                 <div className="flex items-baseline justify-between gap-4 border-t-2 border-fg pt-3">
@@ -107,7 +99,7 @@ export default async function Home() {
                 </div>
                 <ArticleCard post={c.posts[0]} excerpt={false} headingLevel="h3" />
                 {c.posts.length > 1 && (
-                  <ul className="grid gap-4 pt-1">
+                  <ul className="grid gap-4 border-t border-border pt-4">
                     {c.posts.slice(1, 3).map((p) => (
                       <li key={p.slug}><ArticleCard post={p} variant="minimal" /></li>
                     ))}

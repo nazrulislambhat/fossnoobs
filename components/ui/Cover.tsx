@@ -36,25 +36,12 @@ export function Cover({
   );
 }
 
-/**
- * Media box with a fixed ratio and a 1px inner border.
- * `radius` defaults to the card radius; pass "rounded-none" when the box sits flush in a card.
- */
-export function Media({
-  children,
-  ratio = "aspect-[16/9]",
-  className = "",
-  radius = "rounded-card",
-}: {
-  children: React.ReactNode;
-  ratio?: string;
-  className?: string;
-  radius?: string;
-}) {
+/** Rounded media box with a fixed ratio and a 1px inner border. */
+export function Media({ children, ratio = "aspect-[16/9]", className = "" }: { children: React.ReactNode; ratio?: string; className?: string }) {
   return (
-    <div className={`relative overflow-hidden bg-surface-2 ${radius} ${ratio} ${className}`}>
+    <div className={`relative overflow-hidden rounded-card bg-surface-2 ${ratio} ${className}`}>
       {children}
-      <span aria-hidden="true" className={`pointer-events-none absolute inset-0 ring-1 ring-inset ring-black/5 dark:ring-white/5 ${radius}`} />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-card ring-1 ring-inset ring-black/5 dark:ring-white/5" />
     </div>
   );
 }

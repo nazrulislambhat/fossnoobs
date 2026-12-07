@@ -29,7 +29,7 @@ export default function HowWeTest() {
 
       <ol className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {steps.map((s) => (
-          <li key={s.n} className="card card-hover p-6 hover:-translate-y-1" data-reveal>
+          <li key={s.n} className="rounded-card border border-border bg-surface p-6" data-reveal>
             <span className="font-mono text-label text-link">{s.n}</span>
             <h2 className="heading mt-4 text-h3">{s.title}</h2>
             <p className="mt-3 text-small text-fg-muted">{s.body}</p>

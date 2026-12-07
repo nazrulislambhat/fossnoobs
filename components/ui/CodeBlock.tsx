@@ -24,7 +24,7 @@ export function CodeBlock({ children, label = "Terminal" }: { children: React.Re
   };
 
   return (
-    <figure className="not-prose my-8 overflow-hidden rounded-card border border-black/40 bg-code-bg text-code-fg shadow-lg">
+    <figure className="not-prose my-8 overflow-hidden rounded-card border border-black/40 bg-code-bg text-code-fg shadow-sm">
       <figcaption className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2">
         <span className="flex items-center gap-3">
           <span aria-hidden="true" className="flex gap-1.5">
