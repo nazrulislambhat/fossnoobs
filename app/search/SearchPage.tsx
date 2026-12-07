@@ -24,7 +24,7 @@ export function SearchPage() {
     <div className="mt-8 max-w-[48rem]">
       <p className="label text-fg-muted"><span className="text-accent">$</span> grep -ri</p>
       <h1 className="heading mt-3 text-display">Search</h1>
-      <label className="panel mt-8 flex items-center gap-3 px-4 transition-shadow duration-250 focus-within:border-focus focus-within:shadow-lg">
+      <label className="mt-8 flex items-center gap-3 rounded-card border border-border bg-surface px-4 focus-within:border-focus">
         <SearchIcon className="h-5 w-5 shrink-0 text-fg-muted" />
         <span className="sr-only">Search articles</span>
         <input type="search" value={q} onChange={(e) => setQ(e.target.value)} autoFocus placeholder="Search guides, news, distros…" className="h-14 w-full bg-transparent text-body outline-none placeholder:text-fg-muted" />
@@ -37,7 +37,7 @@ export function SearchPage() {
         ) : results.length ? (
           <>
             <p className="meta mb-3">{results.length} result{results.length === 1 ? "" : "s"} for “{q.trim()}”</p>
-            <ul className="panel grid gap-1 p-2">
+            <ul className="grid gap-1 rounded-card border border-border bg-surface p-2">
               {results.map((r) => <li key={r.slug}><ResultRow item={r} /></li>)}
             </ul>
           </>

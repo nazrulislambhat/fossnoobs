@@ -36,7 +36,7 @@ function Column({
           <li key={h}>
             <Link
               href={h}
-              className="inline-flex min-h-9 items-center text-small text-white/75 transition-[color,transform] duration-250 ease-out hover:translate-x-1 hover:text-orange"
+              className="inline-flex min-h-9 items-center text-small text-white/75 transition-colors duration-150 hover:text-orange"
             >
               {l}
             </Link>
@@ -50,9 +50,7 @@ function Column({
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="mt-20 bg-inverse text-inverse-fg md:mt-28">
-      {/* Tagline marquee (pauses on hover; static under reduced motion). */}
-
+    <footer className="mt-16 bg-inverse text-inverse-fg md:mt-24">
       <div className="site-frame grid gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] lg:gap-16">
         <div className="grid content-start gap-6">
           <Link
@@ -73,7 +71,7 @@ export function Footer() {
                   target="_blank"
                   rel="me noopener"
                   aria-label={`FossNoobs on ${label}`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 bg-white/5 text-white/80 transition-[color,border-color,transform,background-color] duration-250 ease-out hover:-translate-y-1 hover:border-orange hover:bg-orange hover:text-coffee"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 text-white/80 transition-colors duration-150 hover:border-white hover:text-white"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -83,7 +81,7 @@ export function Footer() {
               <a
                 href="/feed.xml"
                 aria-label="RSS feed"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 bg-white/5 text-white/80 transition-[color,border-color,transform,background-color] duration-250 ease-out hover:-translate-y-1 hover:border-orange hover:bg-orange hover:text-coffee"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 text-white/80 transition-colors duration-150 hover:border-white hover:text-white"
               >
                 <RssIcon />
               </a>

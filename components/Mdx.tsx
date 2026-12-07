@@ -47,7 +47,7 @@ export function Fix({ children }: { children: React.ReactNode }) {
 export function Shot({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
   return (
     <figure className="my-10">
-      <div className="panel overflow-hidden">
+      <div className="overflow-hidden rounded-card border border-border bg-surface">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={src} alt={alt} loading="lazy" decoding="async" className="block h-auto w-full" />
       </div>
