@@ -29,7 +29,7 @@ Components use semantic tokens, which swap in dark mode (`.dark` on `<html>`):
 
 Orange is never used for body text on light backgrounds (3:1); links use `link`.
 
-**Type.** Newsreader (headlines, `heading`), Inter (UI and body), Geist Mono (code, `label`).
+**Type.** Newsreader (headlines, `heading`), Figtree (UI and body; the logo wordmark is still outlined Inter), Geist Mono (code, `label`).
 Scale: `text-display`, `text-h1`–`text-h4`, `text-lead`, `text-article` (18px / 1.75), `text-body`,
 `text-small`, `text-caption`, `text-label`. Reading width is `max-w-[44rem]` (about 70 characters).
 
