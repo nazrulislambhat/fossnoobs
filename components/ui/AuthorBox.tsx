@@ -30,7 +30,7 @@ export function Byline({ children }: { children?: React.ReactNode }) {
 /** Author profile at the end of an article, with the reviewer's note when there is one. */
 export function AuthorBox({ note }: { note?: string }) {
   return (
-    <aside aria-label="About the authors" className="rounded-card border border-border bg-surface p-6 md:p-8">
+    <aside aria-label="About the authors" className="panel p-6 md:p-8">
       <div className="flex items-start gap-4">
         <TeamAvatar size="lg" />
         <div className="grid gap-2">

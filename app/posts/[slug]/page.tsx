@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Body } from "@/components/Body";
 import { SocialSidebar } from "@/components/SocialSidebar";
+import { ReadingProgress } from "@/components/Interactions";
 import { ArticleCard } from "@/components/ui/ArticleCard";
 import { ArticleMeta } from "@/components/ui/ArticleMeta";
 import { AuthorBox, Byline } from "@/components/ui/AuthorBox";
@@ -62,6 +63,7 @@ export default async function PostPage({ params }: Params) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <ReadingProgress />
 
       <div className="site-frame grid grid-cols-1 gap-x-10 pt-6 md:pt-10 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,44rem)_20rem] xl:justify-between">
         {/* Header (in the reading column) */}
@@ -83,7 +85,7 @@ export default async function PostPage({ params }: Params) {
 
         {/* Cover: full width of the grid */}
         <div className="col-span-full mt-8 md:mt-10">
-          <Media ratio="aspect-[16/9] md:aspect-[21/9]">
+          <Media ratio="aspect-[16/9] md:aspect-[21/9]" className="shadow-xl">
             <Cover src={post.image} srcSet={post.imageSet} priority zoom={false} sizes="(min-width: 1440px) 1296px, 100vw" />
           </Media>
         </div>
@@ -98,7 +100,7 @@ export default async function PostPage({ params }: Params) {
         {/* Reading column */}
         <div className="mt-8 min-w-0 lg:col-start-2 lg:row-start-3 lg:mt-12">
           {post.testedOn.length > 0 && (
-            <section aria-label="Test results" className="mb-10 overflow-hidden rounded-card border border-border bg-surface">
+            <section aria-label="Test results" className="panel mb-10 overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
                 <p className="label text-fg-muted"><span className="text-accent">✓</span> Tested in the FossNoobs lab · {formatDate(post.date)}</p>
                 {post.verdict && <VerdictBadge verdict={post.verdict} />}
@@ -142,7 +144,7 @@ export default async function PostPage({ params }: Params) {
       {related.length > 0 && (
         <section aria-labelledby="related-title" className="site-frame mt-16 md:mt-24">
           <SectionHeader id="related-title" title="Keep reading" path="related" href={cat ? `/category/${cat.slug}/` : "/articles/"} action={cat ? `More ${cat.label}` : "All articles"} />
-          <div className="mt-8 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {related.map((p) => (
               <ArticleCard key={p.slug} post={p} />
             ))}

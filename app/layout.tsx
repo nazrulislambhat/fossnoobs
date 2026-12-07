@@ -6,6 +6,7 @@ import "./globals.css";
 import { AnnouncementBar, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { Interactions } from "@/components/Interactions";
 import { themeScript } from "@/components/ui/ThemeToggle";
 import { site } from "@/lib/site";
 import { getAllPosts } from "@/lib/posts";
@@ -48,9 +49,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </a>
         {latest && <AnnouncementBar href={`/posts/${latest.slug}/`} text={latest.title} />}
         <Header />
-        <main id="main" className="flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1 outline-none">{children}</main>
         <Footer />
         <Reveal />
+        <Interactions />
       </body>
     </html>
   );

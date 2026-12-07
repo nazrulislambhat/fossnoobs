@@ -69,7 +69,7 @@ function Profile({ platform, handle, url, count, countLabel, cta }: { platform: 
   return (
     <div className="grid gap-4">
       <div className="flex items-center gap-3">
-        <a href={url} target="_blank" rel="me noopener" className="shrink-0 rounded-[10px]" aria-label={`FossNoobs on ${p.name}`}>{p.badge}</a>
+        <a href={url} target="_blank" rel="me noopener" className="shrink-0 rounded-[10px] transition-transform duration-250 ease-out hover:-rotate-6 hover:scale-110" aria-label={`FossNoobs on ${p.name}`}>{p.badge}</a>
         <div className="min-w-0 flex-1">
           <p className="font-semibold leading-tight">{p.name}</p>
           <p className="truncate text-caption text-fg-muted">@{handle}</p>
@@ -106,7 +106,7 @@ function Avatar({ size = 24 }: { size?: number }) {
 
 function Widget({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section aria-label={title} className="rounded-card border border-border bg-surface p-5">
+    <section aria-label={title} className="panel p-5">
       {children}
     </section>
   );
@@ -143,7 +143,7 @@ export function SocialSidebar() {
         {xPosts.length > 0 && (
           <ul className="mt-5 grid gap-3">
             {xPosts.map((p) => (
-              <li key={p.date + p.href} className="relative rounded-control border border-border p-4 transition-colors duration-150 hover:bg-surface-2">
+              <li key={p.date + p.href} className="relative rounded-control border border-border p-4 transition-[background-color,transform,box-shadow] duration-250 hover:-translate-y-0.5 hover:bg-surface-2 hover:shadow-md">
                 <div className="flex items-center gap-2 text-caption text-fg-muted">
                   <Avatar size={24} />
                   <span className="font-medium text-fg">FossNoobs</span>
@@ -167,10 +167,10 @@ export function SocialSidebar() {
             {videos.slice(0, 2).map((v) => (
               <li key={v.id}>
                 <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" className="group block">
-                  <span className="relative block aspect-video overflow-hidden rounded-control bg-coffee">
+                  <span className="relative block aspect-video overflow-hidden rounded-control bg-coffee shadow-md">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                    <span aria-hidden="true" className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-orange text-coffee">▶</span>
+                    <span aria-hidden="true" className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-orange text-coffee shadow-glow transition-transform duration-250 group-hover:scale-110">▶</span>
                   </span>
                   <span className="mt-2 block text-small group-hover:text-link">{v.title}</span>
                 </a>

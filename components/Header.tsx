@@ -29,7 +29,7 @@ export function AnnouncementBar({ href, text }: { href: string; text: string }) 
   return (
     <div className="bg-lime text-ink">
       <Link href={href} className="site-frame group flex min-h-10 items-center justify-center gap-3 py-2 text-caption sm:text-small">
-        <span className="rounded-badge bg-coffee px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-lime">New</span>
+        <span className="relative inline-flex items-center gap-1.5 rounded-full bg-coffee px-2 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-lime"><span aria-hidden="true" className="relative flex h-1.5 w-1.5"><span className="absolute inset-0 animate-ping rounded-full bg-lime opacity-75" /><span className="relative h-1.5 w-1.5 rounded-full bg-lime" /></span>New</span>
         <span className="truncate font-medium">{text}</span>
         <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
       </Link>
@@ -81,7 +81,7 @@ function MoreMenu() {
       </button>
       <div
         id="more-menu"
-        className={`absolute right-0 top-full z-50 mt-2 w-72 origin-top-right rounded-card border border-border bg-surface p-2 shadow-md transition-[opacity,transform,visibility] duration-150 ease-out ${
+        className={`absolute right-0 top-full z-50 mt-2 w-72 origin-top-right rounded-card border border-border bg-surface p-2 shadow-lg transition-[opacity,transform,visibility] duration-150 ease-out ${
           open ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"
         }`}
       >
@@ -122,8 +122,8 @@ export function Header() {
   }, [menu]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
-      <div className="site-frame flex h-16 items-center gap-6 md:h-18">
+    <header className="site-header sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/75">
+      <div className="header-row site-frame flex h-16 items-center gap-6 md:h-18">
         <Link href="/" aria-label={`${site.nameInline} home`} className="shrink-0 rounded-control">
           <Wordmark className="h-7 md:h-8" />
         </Link>
@@ -135,7 +135,7 @@ export function Header() {
                 <Link
                   href={`/category/${c.slug}/`}
                   aria-current={active(c.slug) ? "page" : undefined}
-                  className="relative inline-flex h-10 items-center rounded-control px-3 text-small font-medium text-fg-muted transition-colors duration-150 hover:bg-surface-2 hover:text-fg aria-[current=page]:text-fg after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-250 aria-[current=page]:after:scale-x-100 md:after:-bottom-[17px]"
+                  className="relative inline-flex h-10 items-center rounded-control px-3 text-small font-medium text-fg-muted transition-colors duration-150 hover:bg-surface-2 hover:text-fg aria-[current=page]:text-fg after:absolute after:inset-x-3 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform after:duration-250 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100"
                 >
                   {c.label}
                 </Link>
