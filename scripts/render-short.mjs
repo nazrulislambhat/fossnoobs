@@ -9,9 +9,13 @@
 //   media/<slug>/beat.wav            original music from scripts/music/beat.py (no samples, ours to use)
 //   public/images/<slug>/short.mp4   1080x1920, 30 fps, H.264 + AAC, public URL for Buffer
 //
-// Timing: 124 BPM, 2 bars (3.87 s) per slide, so every slide change lands on a downbeat; the cover
-// plays over the intro and the first step hits on the drop. Each slide zooms in slowly and pulses
-// on every kick. Text stays inside the Shorts safe area (clear of the title, caption and buttons).
+// Music: every Short gets a different track. The style (house, lofi, synthwave, trap, dnb, garage,
+// futurebass, tropical) is picked so it differs from the last 3 Shorts, and the seed (the slug) sets
+// the tempo, key, chords and patterns. The pick is saved into the carousel JSON as "music", so a
+// re-render keeps the same track. Set "music": {"style": "..."} by hand to choose one.
+// Timing: each slide lasts a whole number of bars, so every slide change lands on a downbeat; the
+// cover plays over the intro and the first step hits on the drop. Each slide zooms in slowly and
+// pulses with the kick. Text stays inside the Shorts safe area (clear of the title and buttons).
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -140,13 +144,28 @@ for (const [i, html] of slides.entries()) {
 fs.rmSync(tmp);
 await browser.close();
 
-// 2. Music: 2 bars per slide.
-const bars = slides.length * 2;
+// 2. Music: a style none of the last 3 Shorts used, saved into the carousel JSON.
+const STYLES = ["house", "lofi", "synthwave", "trap", "dnb", "garage", "futurebass", "tropical"];
+if (!spec.music?.style) {
+  const dir = path.join(root, "scripts/carousels");
+  const recent = fs.readdirSync(dir)
+    .filter((f) => f.endsWith(".json") && f !== `${slug}.json`)
+    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).music)
+    .filter((m) => m?.style)
+    .sort((x, y) => ((x.pickedAt ?? "") < (y.pickedAt ?? "") ? 1 : -1))
+    .slice(0, 3)
+    .map((m) => m.style);
+  const pool = STYLES.filter((s) => !recent.includes(s));
+  spec.music = { style: pool[Math.floor(Math.random() * pool.length)], pickedAt: new Date().toISOString() };
+  fs.writeFileSync(path.join(root, "scripts/carousels", `${slug}.json`), JSON.stringify(spec, null, 2) + "\n");
+}
 const wav = path.join(media, "beat.wav");
-const info = JSON.parse(execFileSync("python3", [path.join(root, "scripts/music/beat.py"), "--seed", slug, "--bars", String(bars), "--out", wav]).toString());
+const info = JSON.parse(
+  execFileSync("python3", [path.join(root, "scripts/music/beat.py"), "--seed", slug, "--style", spec.music.style, "--slides", String(slides.length), "--out", wav]).toString(),
+);
 const FPS = 30;
-const slideSec = info.bar * 2;
-const beatSec = info.bar / 4;
+const slideSec = info.bar * info.slide_bars;
+const pulseSec = (info.bar / 4) * info.pulse_beats;
 
 // 3. One clip per slide, cut on exact frame boundaries so drift never builds up.
 const clips = [];
@@ -155,7 +174,7 @@ for (const [i, f] of frames.entries()) {
   const n = stop - start;
   const clip = path.join(media, `.clip-${i}.mp4`);
   // Slow push-in (3% over the slide) plus a short punch on every kick (from the drop onwards).
-  const pulse = i === 0 ? "0" : `0.014*exp(-mod(on/${FPS},${beatSec.toFixed(5)})/0.09)`;
+  const pulse = i === 0 || !pulseSec ? "0" : `0.014*exp(-mod(on/${FPS},${pulseSec.toFixed(5)})/0.09)`;
   const z = `1.0+0.03*on/${n}+${pulse}`;
   execFileSync("ffmpeg", [
     "-y", "-loglevel", "error", "-loop", "1", "-i", f,
@@ -176,4 +195,4 @@ execFileSync("ffmpeg", [
 for (const c of clips) fs.rmSync(c);
 fs.rmSync(list);
 const mb = (fs.statSync(out).size / 1e6).toFixed(1);
-console.log(`wrote ${path.relative(root, out)} (${seconds}s, ${mb} MB, ${info.bpm} BPM, ${slides.length} slides)`);
+console.log(`wrote ${path.relative(root, out)} (${seconds}s, ${mb} MB, ${info.style} at ${info.bpm} BPM, ${slides.length} slides)`);
