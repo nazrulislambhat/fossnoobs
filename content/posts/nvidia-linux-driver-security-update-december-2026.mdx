@@ -1,0 +1,68 @@
+---
+title: "NVIDIA fixes a serious Linux driver flaw: which version you need, and how to check"
+deck: "NVIDIA's December security bulletin covers one high-severity bug in its Linux graphics driver. If you have an NVIDIA card and use NVIDIA's own driver, you want version 580.196.11, 595.112.13 or 620.73.04 or newer. Here's what the flaw does and what to do."
+date: 2026-12-08
+section: news
+level: beginner
+tags: [nvidia, drivers, security, gpu, gaming]
+image: /images/nvidia-linux-driver-security-update-december-2026/cover.jpg
+imageAlt: ""
+reviewerNote: "Versions, scores and dates were checked against NVIDIA's own security bulletin of 7 December 2026 and GamingOnLinux's coverage the same day. We haven't tested the flaw or the new drivers in the FossNoobs lab."
+draft: true
+---
+
+NVIDIA published a security bulletin on 7 December 2026 for its Linux graphics driver. It covers a single flaw, [CVE-2026-65152](https://github.com/NVIDIA/product-security/blob/main/2026/5950/5950.md), rated 8.8 out of 10, which NVIDIA calls "high" severity. Fixed drivers are already out: **580.196.11**, **595.112.13** and **620.73.04**, depending on which branch your computer uses. Only Linux is affected, and only people using NVIDIA's own driver.
+
+The bulletin doesn't say the flaw is being used in attacks. It was found by an outside researcher, Eric Daniels of Modal, and reported to NVIDIA.
+
+## What the flaw does
+
+A driver is the piece of software that lets your operating system talk to a piece of hardware. NVIDIA's driver has a part that runs inside the Linux kernel, the core of the system, where it has full control of the machine.
+
+According to NVIDIA, a program already running on your computer, even one without administrator rights, could use the graphics card's interfaces to change memory it should only be able to read. In the worst case that could let it run its own code, take over the machine with administrator rights, read data it shouldn't see, or crash the system.
+
+The important word is *local*. Someone can't use this flaw over the internet on its own; they first need to get a program running on your computer. That's why it's rated "high" rather than "critical". It still matters, because it can turn a small problem (a dodgy download, a bad browser extension, a compromised game mod) into a much bigger one.
+
+## Which version do you need?
+
+NVIDIA ships its driver in several branches at once, and distros pick one. You don't need to change branch: just get the fixed version of the one you're on.
+
+- **R620 branch** (newest): 620.73.04 or newer
+- **R595 branch**: 595.112.13 or newer
+- **R580 branch** (older long-term branch): 580.196.11 or newer
+
+Data-centre cards (Tesla) on the R620 branch need 620.70.10, and businesses using NVIDIA's virtual GPU software get their fixes through NVIDIA's enterprise channels. NVIDIA also warns that older branches not listed may be affected too, and recommends moving to a current branch if you're on one.
+
+## How to check what you have
+
+The quickest way is to open a terminal and run:
+
+```bash
+nvidia-smi
+```
+
+The driver version is printed near the top, next to "Driver Version". If the command isn't found, you're probably not using NVIDIA's driver at all.
+
+If you'd rather not touch a terminal, Linux Mint's **Driver Manager** and Ubuntu's **Additional Drivers** tab both show which NVIDIA driver is installed.
+
+## What should you do?
+
+<Shot
+  src="/images/nvidia-linux-driver-security-update-december-2026/what-to-do.png"
+  alt="A chart with five rows. NVIDIA card with NVIDIA's driver: install updates today. Already on a fixed version: nothing to do. Using the open-source Nouveau driver: not in this bulletin. AMD or Intel graphics: not affected. Shared or multi-user machine: update first."
+  caption="The fix is a normal driver update. Most people just need to install their pending updates."
+/>
+
+**Install your updates.** For most people, the fix will arrive as an ordinary system update from your distro, so open your update manager and install what's waiting. If the new driver isn't there yet, check again over the next few days. Distros package NVIDIA's driver themselves, so timing varies. Arch Linux users who've updated recently may already have 620.73.04, which was in Arch's December install image.
+
+**Restart afterwards.** A new graphics driver only takes effect after a reboot, so don't skip it.
+
+**AMD or Intel graphics?** This bulletin is only about NVIDIA's driver, so there's nothing to do. If you have an NVIDIA card but use the open-source Nouveau driver, it isn't listed in the bulletin either.
+
+**Shared computers come first.** If several people log in to the same machine, or you rent out GPU time, update those machines first. This kind of flaw matters most when you can't trust every program or user on the system.
+
+## Part of a pattern
+
+This is NVIDIA's second Linux driver security bulletin in a little over two months. The previous one, at the end of September, was a much longer list of fixes. The takeaway is the same both times: if you use NVIDIA's driver, keep it up to date, and don't hold off on driver updates for months because a game is working fine.
+
+New to Linux and not sure which driver you're on? Our [Start Here section](/category/start-here/) has beginner guides to get you started.

@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "beginner",
+    "title": "NVIDIA Linux driver flaw: <em>update now</em>",
+    "art": {
+      "palette": "mustard",
+      "motif": "pills",
+      "seed": "nvidia-linux-driver-security-update-december-2026",
+      "pickedAt": "2026-12-08T03:15:17.067Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "what-to-do",
+      "title": "NVIDIA's December fix: what should you do?",
+      "rows": [
+        {
+          "want": "NVIDIA card, NVIDIA's driver",
+          "pick": "Install updates today"
+        },
+        {
+          "want": "Already on a fixed version",
+          "pick": "Nothing to do"
+        },
+        {
+          "want": "Using the open-source Nouveau driver",
+          "pick": "Not in this bulletin"
+        },
+        {
+          "want": "AMD or Intel graphics",
+          "pick": "Not affected"
+        },
+        {
+          "want": "Shared or multi-user machine",
+          "pick": "Update first"
+        }
+      ],
+      "footer": "Fixed: 580.196.11, 595.112.13 or 620.73.04 and newer"
+    }
+  ]
+}

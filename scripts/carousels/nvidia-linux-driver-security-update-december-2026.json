@@ -1,0 +1,56 @@
+{
+  "kicker": "News · Beginner",
+  "title": "NVIDIA on Linux? <em>Update your driver</em>",
+  "slides": [
+    {
+      "label": "What happened",
+      "heading": "One serious driver flaw",
+      "body": [
+        "NVIDIA fixed CVE-2026-65152 on 7 December",
+        "Rated 8.8 out of 10, \"high\" severity",
+        "Linux only, NVIDIA's own driver only"
+      ]
+    },
+    {
+      "label": "What it does",
+      "heading": "Local, but serious",
+      "body": [
+        "A program already on your PC could misuse the GPU",
+        "Worst case: it takes over with admin rights",
+        "No reports of it being used in attacks"
+      ]
+    },
+    {
+      "label": "Fixed versions",
+      "heading": "Get one of these or newer",
+      "body": [
+        "R620 branch: <em>620.73.04</em>",
+        "R595 branch: <em>595.112.13</em>",
+        "R580 branch: <em>580.196.11</em>"
+      ]
+    },
+    {
+      "label": "Check yours",
+      "heading": "Find your driver version",
+      "body": [
+        "Run this, then find \"Driver Version\"",
+        "Or open Driver Manager on Linux Mint"
+      ],
+      "code": "nvidia-smi"
+    },
+    {
+      "label": "What to do",
+      "heading": "Update, then restart",
+      "body": [
+        "Install your distro's pending updates",
+        "Reboot so the new driver loads",
+        "AMD or Intel graphics? Nothing to do"
+      ]
+    }
+  ],
+  "cta": "Who's affected, data-centre fixes and why shared PCs come first.",
+  "music": {
+    "style": "futurebass",
+    "pickedAt": "2026-12-08T03:15:50.231Z"
+  }
+}
