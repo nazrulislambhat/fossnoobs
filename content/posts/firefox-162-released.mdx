@@ -1,0 +1,57 @@
+---
+title: "Firefox 162 is out: windows remember their place on GNOME, and other changes worth knowing"
+deck: "Mozilla's last big Firefox update of 2026 fixes window positions on GNOME 51, adds a long-requested start-maximised option and cleans tracking junk out of copied links. Here's what changes and when you'll get it."
+date: 2026-12-09
+section: apps
+level: beginner
+tags: [firefox, browser, gnome, mozilla, privacy]
+image: /images/firefox-162-released/cover.jpg
+imageAlt: ""
+reviewerNote: "Release details were checked against Mozilla's developer release notes and release calendar, and coverage from OMG! Ubuntu, Thurrott and Linux Today published between 24 November and 8 December 2026. We haven't tested Firefox 162 in the FossNoobs lab."
+draft: true
+---
+
+[Firefox](https://www.firefox.com/) 162 was released on 8 December 2026. It's the last big Firefox update of the year, and while it isn't a dramatic one, it fixes an annoyance that GNOME users have lived with since GNOME 51, adds a command-line option people first asked for 13 years ago, and makes copied links a little more private.
+
+Like every Firefox release, it's rolling out gradually, so don't worry if your computer hasn't offered it yet.
+
+## What's new
+
+**Windows go back where you left them on GNOME.** If you use GNOME 51 or later (the desktop on Ubuntu, Fedora Workstation and many others), you may have noticed that when Firefox restored your last session, the windows reopened without their saved positions. Firefox 162 fixes that: windows now come back where they were when you closed Firefox. This only matters if Firefox is set to restore your previous session on startup.
+
+**A start-maximised option, finally.** Firefox now understands a `--start-maximized` option, which opens the browser in a maximised window. It's a small thing, but the original request on Mozilla's bug tracker dates back some 13 years. It's handy if you launch Firefox from a script, a keyboard shortcut or a custom menu entry and always want it full-size.
+
+**Cleaner copied links.** Firefox has a keyboard shortcut for copying the current tab's address, which you can set up on the `about:keyboard` page. In Firefox 162 that shortcut strips tracking parameters from the link, the extra bits websites tack onto addresses to follow where you came from. The link you paste to a friend is shorter and gives away less.
+
+**Import from Arc.** If you've been using the Arc browser, Firefox can now bring your data across. Your Arc spaces and favourites arrive as bookmarks.
+
+**Smart Window comes to the UK.** Smart Window, Firefox's built-in AI assistant mode, is now in beta for Firefox users in the UK. It gains an "auto" option that picks an AI model for you, though you can still see which one is in use and choose your own. A new Smart Pages feature turns chat results into a page you can keep in a tab. If you don't want AI features in your browser, you don't have to use any of this.
+
+**Firefox Suggest reaches Canada.** Canadian users now get Firefox Suggest results in the address bar. Some of these suggestions can be sponsored; you can switch that off in Settings, under Search.
+
+There's also the usual batch of web platform improvements for developers, plus a macOS-only change to right-click text selection.
+
+## Should you update?
+
+<Shot
+  src="/images/firefox-162-released/who-should.png"
+  alt="A chart with five rows. Ubuntu with the Firefox snap: updates itself. Firefox from Flathub: install pending updates. Your distro's Firefox package: arrives with system updates. Downloaded from Mozilla: Help, then About Firefox. Firefox ESR, for example on Debian: stays on ESR."
+  caption="Most people don't need to do anything: the update arrives the same way Firefox did."
+/>
+
+Yes, when it reaches you. There's nothing risky about Firefox 162, and browser updates are among the most important ones to install, because your browser is the program that talks to the wider internet the most.
+
+How you get it depends on how you installed Firefox:
+
+- **Ubuntu** ships Firefox as a snap, which updates itself in the background. You'll get 162 without doing anything.
+- **Flatpak from Flathub**: open your software centre and install pending updates, or let it update automatically if you've turned that on.
+- **Your distro's own package**, as on Fedora, Arch or Linux Mint: it arrives through normal system updates once your distro has packaged it, which can take anything from hours to a few days.
+- **Downloaded from Mozilla's website**: open the menu, choose Help, then About Firefox, and it will check for the update.
+
+If your distro gives you Firefox ESR (the "Extended Support Release", which Debian uses by default), you won't get 162. ESR deliberately skips feature updates and only gets security fixes, so that's working as intended.
+
+## What it means for you
+
+For most Linux users, Firefox 162 is a quiet, useful update. GNOME users get one of their small daily irritations fixed, privacy-minded people get cleaner links when they share, and anyone who's been waiting years for a start-maximised option can stop waiting.
+
+Our advice: let your normal updates bring it in, then restart Firefox when it asks. If you're on GNOME and window positions bugged you, check that "Open previous windows and tabs" is ticked in Firefox's Settings so you actually benefit from the fix.

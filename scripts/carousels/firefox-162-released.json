@@ -1,0 +1,56 @@
+{
+  "kicker": "Apps · Beginner",
+  "title": "Firefox 162: <em>what's new</em>",
+  "slides": [
+    {
+      "label": "GNOME users",
+      "heading": "Windows stay put",
+      "body": [
+        "Needs GNOME 51 or later",
+        "Windows reopen where you left them",
+        "Turn on session restore to benefit"
+      ]
+    },
+    {
+      "label": "13 years later",
+      "heading": "Start maximised",
+      "body": [
+        "A new option opens Firefox full-size",
+        "Handy for shortcuts and scripts"
+      ],
+      "code": "firefox --start-maximized"
+    },
+    {
+      "label": "Privacy",
+      "heading": "Cleaner copied links",
+      "body": [
+        "Copy-tab-address shortcut cleans links",
+        "Tracking parameters are stripped",
+        "Set the shortcut in about:keyboard"
+      ]
+    },
+    {
+      "label": "Also new",
+      "heading": "Arc import and more",
+      "body": [
+        "Bring Arc spaces in as bookmarks",
+        "Smart Window AI beta reaches the UK",
+        "Firefox Suggest arrives in Canada"
+      ]
+    },
+    {
+      "label": "What to do",
+      "heading": "Just let it update",
+      "body": [
+        "Ubuntu's snap updates itself",
+        "Others: install your normal updates",
+        "Debian ESR users stay on ESR"
+      ]
+    }
+  ],
+  "cta": "How each install type gets it, and the one setting GNOME users should check.",
+  "music": {
+    "style": "house",
+    "pickedAt": "2026-12-09T03:20:16.613Z"
+  }
+}

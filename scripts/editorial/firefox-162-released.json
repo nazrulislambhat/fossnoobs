@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "apps",
+    "level": "beginner",
+    "title": "Firefox 162: <em>what's new</em>",
+    "art": {
+      "palette": "peach",
+      "motif": "cubes",
+      "seed": "firefox-162-released",
+      "pickedAt": "2026-12-09T03:19:53.183Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "Firefox 162: how will you get it?",
+      "rows": [
+        {
+          "want": "Ubuntu, Firefox snap",
+          "pick": "Updates itself"
+        },
+        {
+          "want": "Firefox from Flathub",
+          "pick": "Install pending updates"
+        },
+        {
+          "want": "Your distro's Firefox package",
+          "pick": "Arrives with system updates"
+        },
+        {
+          "want": "Downloaded from Mozilla",
+          "pick": "Help → About Firefox"
+        },
+        {
+          "want": "Firefox ESR (e.g. Debian)",
+          "pick": "Stays on ESR"
+        }
+      ],
+      "footer": "Released 8 December 2026, rolling out gradually"
+    }
+  ]
+}
