@@ -2,7 +2,8 @@
 // Makes smaller WebP copies of every JPEG under public/images, for responsive srcset:
 //   cover.jpg -> cover-640.webp, cover-1280.webp, cover-1920.webp, cover-2560.webp
 // Skips copies that are already newer than their source. Runs before every build
-// (npm "prebuild") and is safe to run by hand. If sharp isn't available, it does nothing
+// (npm "prebuild") and is safe to run by hand. MEDIA_ROOT points it at another folder
+// (the R2 upload workflow uses this for files that never go into the repo). If sharp isn't available, it does nothing
 // and the site falls back to the full-size JPEGs (lib/images.ts only lists files that exist).
 import fs from "node:fs";
 import path from "node:path";
@@ -15,7 +16,11 @@ try {
   process.exit(0);
 }
 
-const root = path.join(process.cwd(), "public/images");
+const root = path.resolve(process.env.MEDIA_ROOT || path.join(process.cwd(), "public/images"));
+if (!fs.existsSync(root)) {
+  console.log(`make-variants: ${root} doesn't exist, skipping`);
+  process.exit(0);
+}
 const WIDTHS = [640, 1280, 1920, 2560];
 let made = 0;
 

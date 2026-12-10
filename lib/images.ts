@@ -3,17 +3,31 @@ import path from "node:path";
 import type { PostMeta } from "./format";
 
 /*
- * Build-time image helpers (server only: they read public/).
+ * Build-time image helpers (server only: they read data/media-manifest.json and public/).
  * - portrait: the 4:5 Instagram render of a cover, for tall slots.
  * - imageSet / portraitSet: srcset strings listing only the WebP copies that exist
  *   (made by scripts/make-variants.mjs), so a missing copy never breaks an image.
  */
 
-const pub = (src: string) => path.join(process.cwd(), "public", src.replace(/^\//, "").split("?")[0]);
-const exists = (src: string) => fs.existsSync(pub(src));
+const clean = (src: string) => "/" + src.replace(/^\//, "").split("?")[0];
+const pub = (src: string) => path.join(process.cwd(), "public", clean(src).slice(1));
+
+/*
+ * Images and videos live in Cloudflare R2, not the repo (see worker/index.js).
+ * data/media-manifest.json lists every file uploaded there with its pixel width,
+ * written by the "Upload media to R2" workflow. Files still in public/ count too.
+ */
+let manifest: Record<string, number> = {};
+try {
+  manifest = JSON.parse(fs.readFileSync(path.join(process.cwd(), "data/media-manifest.json"), "utf8"));
+} catch {}
+
+const exists = (src: string) => clean(src) in manifest || fs.existsSync(pub(src));
 
 /** Pixel width of a JPEG (reads the SOF marker), so srcset describes the full-size file correctly. */
 function widthOf(src: string): number {
+  const known = manifest[clean(src)];
+  if (known) return known;
   try {
     const b = fs.readFileSync(pub(src));
     for (let i = 2; i < b.length - 9; ) {

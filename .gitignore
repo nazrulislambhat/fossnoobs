@@ -9,3 +9,4 @@ lab-out/
 studio/node_modules
 studio/dist
 media/
+.wrangler/

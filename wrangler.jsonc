@@ -1,13 +1,18 @@
-// Cloudflare Workers static assets: Workers Builds runs `npm run build`, then `npx wrangler deploy`
-// serves the static export in ./out. No server code.
+// Cloudflare Workers: Workers Builds runs `npm run build`, then `npx wrangler deploy`.
+// The static export in ./out is served as assets. A small Worker (worker/index.js) runs first
+// for /images/* only and serves those files from the R2 bucket "fossnoobs-media".
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fossnoobs",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/images/*"]
   },
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "fossnoobs-media" }],
   "routes": [{ "pattern": "fossnoobs.com", "custom_domain": true }]
 }
