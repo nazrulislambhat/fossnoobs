@@ -14,5 +14,9 @@
     "run_worker_first": ["/images/*"]
   },
   "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "fossnoobs-media" }],
+  // Preview builds (develop → dev.fossnoobs.com) only read from the same bucket.
+  "previews": {
+    "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "fossnoobs-media" }]
+  },
   "routes": [{ "pattern": "fossnoobs.com", "custom_domain": true }]
 }
