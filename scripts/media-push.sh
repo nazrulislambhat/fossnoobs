@@ -33,6 +33,9 @@ for attempt in 1 2 3 4 5; do
   for s in "$@"; do
     GIT_INDEX_FILE="$index" git add -f "public/images/$s"
   done
+  # A push only runs workflows that are in the pushed commit, so the inbox carries its own copy.
+  blob=$(git rev-parse origin/main:.github/workflows/media.yml 2>/dev/null || git hash-object -w .github/workflows/media.yml)
+  GIT_INDEX_FILE="$index" git update-index --add --cacheinfo 100644 "$blob" .github/workflows/media.yml
   tree=$(GIT_INDEX_FILE="$index" git write-tree)
   rm -f "$index"
   commit=$(git commit-tree "$tree" ${parent:+-p "$parent"} -m "media: $*")

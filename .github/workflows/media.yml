@@ -38,6 +38,7 @@ jobs:
           echo "sha=$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
           mkdir -p inbox
           git archive FETCH_HEAD | tar -x -C inbox
+          rm -rf inbox/.github
           n=$(find inbox -type f | wc -l)
           echo "files=$n" >> "$GITHUB_OUTPUT"
           echo "$n file(s) in the inbox"
@@ -98,6 +99,10 @@ jobs:
       - name: Empty the inbox
         if: steps.inbox.outputs.files != '0'
         run: |
-          empty=$(git commit-tree 4b825dc642cb6eb9a060e54bf8d69288fbee4904 -m "media-inbox: empty")
+          # Keep only the workflow file, so the next push still runs this workflow.
+          export GIT_INDEX_FILE=$(mktemp -u)
+          git read-tree --empty
+          git update-index --add --cacheinfo 100644 "$(git rev-parse HEAD:.github/workflows/media.yml)" .github/workflows/media.yml
+          empty=$(git commit-tree "$(git write-tree)" -m "media-inbox: empty")
           git push --force-with-lease=refs/heads/media-inbox:${{ steps.inbox.outputs.sha }} origin "$empty:refs/heads/media-inbox" \
             || echo "media-inbox received new files meanwhile; the next run uploads them too"
