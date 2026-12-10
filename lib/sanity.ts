@@ -8,7 +8,7 @@ import { createImageUrlBuilder } from "@sanity/image-url";
  * - SANITY_FIXTURE=<file.json>: read the same shape from a local export (for offline builds).
  * - CONTENT_SOURCE=files: use the MDX files in content/ instead.
  */
-const projectId = process.env.CONTENT_SOURCE === "files" ? undefined : process.env.SANITY_PROJECT_ID || "4ax1ewfz";
+const projectId = process.env.CONTENT_SOURCE === "files" ? undefined : process.env.SANITY_PROJECT_ID || "6gabck9o";
 const dataset = process.env.SANITY_DATASET || "production";
 const fixture = process.env.CONTENT_SOURCE === "files" ? undefined : process.env.SANITY_FIXTURE;
 
