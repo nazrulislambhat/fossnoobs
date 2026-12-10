@@ -1,0 +1,38 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "beginner",
+    "title": "Zorin OS 18.2: <em>what's new</em>",
+    "art": {
+      "palette": "paper",
+      "motif": "dots",
+      "seed": "zorin-os-18-2-released",
+      "pickedAt": "2026-12-10T03:13:53.956Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "Zorin OS 18.2: what should you do?",
+      "rows": [
+        {
+          "want": "Already on Zorin OS 18 or 18.1",
+          "pick": "Software Updater"
+        },
+        {
+          "want": "Still on Zorin OS 17",
+          "pick": "Upgrade guide, after a backup"
+        },
+        {
+          "want": "Leaving Windows",
+          "pick": "Try the live USB first"
+        },
+        {
+          "want": "Happy on another distro",
+          "pick": "No need to switch"
+        }
+      ],
+      "footer": "Released 9 December 2026, supported until June 2029"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "kicker": "News · Beginner",
+  "title": "Zorin OS 18.2: <em>what's new</em>",
+  "slides": [
+    {
+      "label": "Windows apps",
+      "heading": "430+ installers known",
+      "body": [
+        "Double-click a Windows installer",
+        "Zorin suggests the best way to run it",
+        "Its app list grew by over 80%"
+      ]
+    },
+    {
+      "label": "Under the hood",
+      "heading": "Kernel 7 and Wine 11",
+      "body": [
+        "Linux 7, same as Ubuntu 26.04 LTS",
+        "Better support for newer hardware",
+        "Wine 11 runs more Windows programs"
+      ]
+    },
+    {
+      "label": "Also new",
+      "heading": "Browser choice, fonts",
+      "body": [
+        "Pick your browser on first login",
+        "8 fonts that match Windows layouts",
+        "LibreOffice 26.8"
+      ]
+    },
+    {
+      "label": "What to do",
+      "heading": "Update or try it",
+      "body": [
+        "On Zorin 18: use Software Updater",
+        "On Zorin 17: follow the upgrade guide",
+        "New to Linux: try a live USB first"
+      ]
+    }
+  ],
+  "cta": "Who should upgrade, how, and what 18.2 means if you're leaving Windows.",
+  "music": {
+    "style": "garage",
+    "pickedAt": "2026-12-10T03:14:16.272Z"
+  }
+}
