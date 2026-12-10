@@ -8,7 +8,7 @@
 //   migration/fixture.json            the same content in the shape the site's GROQ queries return,
 //                                     for building offline with SANITY_FIXTURE=migration/fixture.json
 //
-// Images stay in public/images; documents point at them with coverSrc / figure.src.
+// Images live in Cloudflare R2 at /images/... (scripts/media-push.sh); documents point at them with coverSrc / figure.src.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
