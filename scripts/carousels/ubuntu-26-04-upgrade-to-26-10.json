@@ -1,0 +1,56 @@
+{
+  "kicker": "News · Beginner",
+  "title": "Ubuntu 26.04 → 26.10: <em>should you?</em>",
+  "slides": [
+    {
+      "label": "What happened",
+      "heading": "The upgrade path is open",
+      "body": [
+        "Ubuntu 26.04 LTS can now upgrade to 26.10",
+        "No reinstall needed, your files stay put",
+        "But Ubuntu won't offer it unless you opt in"
+      ]
+    },
+    {
+      "label": "What's new",
+      "heading": "GNOME 51 and tiling",
+      "body": [
+        "Linux 7.3 kernel and the GNOME 51 desktop",
+        "A new popup for tiling windows side by side",
+        "App Center gets a Drivers page"
+      ]
+    },
+    {
+      "label": "The catch",
+      "heading": "9 months, not 5 years",
+      "body": [
+        "26.04 LTS is supported for five years",
+        "26.10 is supported only until July 2027",
+        "Then you must upgrade again, to 27.04"
+      ]
+    },
+    {
+      "label": "Wait if…",
+      "heading": "Some PCs can't upgrade yet",
+      "body": [
+        "Disk encryption that uses the TPM chip",
+        "Some dual-boot setups with unusual boot layouts",
+        "Any PC you can't afford to break"
+      ]
+    },
+    {
+      "label": "Our verdict",
+      "heading": "Most people: stay on 26.04",
+      "body": [
+        "Upgrade if you want GNOME 51 today",
+        "and don't mind upgrading every six months",
+        "Back up your files first"
+      ]
+    }
+  ],
+  "cta": "How to opt in, what the upgrade changes, and how to undo it.",
+  "music": {
+    "style": "trap",
+    "pickedAt": "2026-12-11T03:15:06.338Z"
+  }
+}

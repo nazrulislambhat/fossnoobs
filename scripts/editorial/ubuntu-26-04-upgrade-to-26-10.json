@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "beginner",
+    "title": "Ubuntu 26.04 can now upgrade to 26.10. <em>Should you?</em>",
+    "art": {
+      "palette": "coffee",
+      "motif": "pills",
+      "seed": "ubuntu-26-04-upgrade-to-26-10",
+      "pickedAt": "2026-12-11T03:14:56.043Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "should-you",
+      "title": "Ubuntu 26.04 to 26.10: should you upgrade?",
+      "rows": [
+        {
+          "want": "Work or school computer you can't afford to break",
+          "pick": "Stay on 26.04"
+        },
+        {
+          "want": "You want the newest GNOME and tiling now",
+          "pick": "Upgrade"
+        },
+        {
+          "want": "You'd rather not upgrade again until 2028",
+          "pick": "Stay on 26.04"
+        },
+        {
+          "want": "Encrypted disk with TPM, or a dual-boot setup",
+          "pick": "Wait"
+        },
+        {
+          "want": "Happy to upgrade every six months",
+          "pick": "Upgrade"
+        }
+      ],
+      "footer": "Ubuntu 26.10 is supported until July 2027."
+    }
+  ]
+}

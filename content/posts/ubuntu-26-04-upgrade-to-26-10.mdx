@@ -1,0 +1,63 @@
+---
+title: "Ubuntu 26.04 users can now upgrade to 26.10: should you?"
+deck: "The upgrade path from Ubuntu 26.04 LTS to 26.10 \"Stonking Stingray\" is finally open, but your computer won't offer it unless you ask. Here's what 26.10 brings, what you give up by leaving the LTS, and who should make the jump."
+date: 2026-12-11
+section: news
+level: beginner
+tags: [ubuntu, ubuntu-26-10, ubuntu-26-04, upgrade, gnome-51]
+image: /images/ubuntu-26-04-upgrade-to-26-10/cover.jpg
+imageAlt: ""
+reviewerNote: "Release and support details were checked against Ubuntu's 26.10 release notes and announcement, plus OMG! Ubuntu, 9to5Linux and FOSS Linux coverage published between 15 October and 9 December 2026. We haven't run the upgrade in the FossNoobs lab."
+draft: true
+---
+
+If you run Ubuntu 26.04 LTS, you can now upgrade to [Ubuntu 26.10 "Stonking Stingray"](https://documentation.ubuntu.com/release-notes/26.10/) in place, without reinstalling. OMG! Ubuntu and 9to5Linux both reported on 9 December that the upgrade path is open, almost two months after 26.10 came out on 15 October 2026.
+
+There's a catch, and it's deliberate: Ubuntu won't tell you about it. A long-term support (LTS) release only offers upgrades to the next LTS by default, which will be 28.04 in April 2028. To get 26.10, you have to opt in.
+
+## What's new in 26.10
+
+Ubuntu 26.10 runs the Linux 7.3 kernel and the GNOME 51 desktop. Ubuntu's release notes list a long set of changes. These are the ones you're most likely to notice:
+
+- **Window tiling.** When you drag a window, a new popup offers tiling layouts, so you can arrange windows side by side more easily.
+- **A smoother desktop.** GNOME 51 brings responsiveness and accessibility improvements, and the display settings now remember your screen brightness after a restart.
+- **Handy settings.** The touchpad can switch itself off when you plug in a mouse, and tablets and convertibles get automatic screen rotation.
+- **A better App Center.** Snap and regular Debian packages share one app page, and a new Drivers page shows your graphics drivers, including NVIDIA ones.
+- **Dictation preview.** A new, optional speech-to-text tool called Myna lets you hold a key and speak into any app. It runs on your own computer, isn't installed by default, and is still a preview.
+- **Rust under the hood.** Ubuntu completes its switch to Rust-based versions of basic commands such as `cp` and `ls`. You shouldn't notice a difference, which is the point.
+
+## What you give up
+
+This is the big decision. Ubuntu 26.04 LTS gets five years of support, plus newer kernels and graphics drivers over time. OMG! Ubuntu notes that the 26.04.2 update this month brings the same Linux 7.3 kernel as 26.10.
+
+Ubuntu 26.10 is an "interim" release. It's supported for just nine months, until July 2027. Before then you'll need to upgrade again, to 27.04, and keep upgrading every six months or so until the next LTS. There's no simple way back to 26.04 without reinstalling.
+
+## Should you upgrade?
+
+<Shot
+  src="/images/ubuntu-26-04-upgrade-to-26-10/should-you.png"
+  alt="A chart with five rows. Work or school computer you can't afford to break: stay on 26.04. You want the newest GNOME and tiling now: upgrade. You'd rather not upgrade again until 2028: stay on 26.04. Encrypted disk with TPM, or a dual-boot setup: wait. Happy to upgrade every six months: upgrade."
+  caption="26.10 is for people who want new features and don't mind upgrading again by July 2027."
+/>
+
+For most people, no. If your Ubuntu 26.04 computer works and you'd rather not think about upgrades until 2028, stay where you are. That's what an LTS is for.
+
+Upgrade if you want GNOME 51 and the new tiling today, you enjoy trying new things, and you're happy to upgrade again next spring.
+
+Two groups should wait even if they're keen. Ubuntu says computers that use TPM-backed disk encryption can't upgrade to 26.10 yet. OMG! Ubuntu also warns that some dual-boot setups with an unusual boot layout may not be able to upgrade.
+
+## How to upgrade
+
+Back up your files first. Then tell Ubuntu you want every new release, not just LTS ones. The quickest way is one command in the Terminal:
+
+```bash
+sudo sed -i 's/^Prompt=lts$/Prompt=normal/' /etc/update-manager/release-upgrades
+```
+
+Then open Software Updater, install every pending update, and wait for it to offer Ubuntu 26.10. OMG! Ubuntu says the offer doesn't always appear straight away. The upgrade switches off any extra software sources (PPAs) you've added, may ask you to confirm a few changes along the way, and ends with a restart. Keep an eye on it rather than walking away.
+
+If you change your mind before upgrading, run the same command with `normal` and `lts` swapped, and Ubuntu goes back to offering LTS upgrades only.
+
+## The bottom line
+
+Ubuntu 26.10 is a solid, feature-packed release, but the upgrade is opt-in for a reason. Stay on 26.04 LTS if you want a computer you can forget about. Upgrade if you want the newest GNOME now and you'll remember to upgrade again by July 2027.
