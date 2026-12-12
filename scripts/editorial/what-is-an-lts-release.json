@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "deep-dives",
+    "level": "beginner",
+    "title": "What does <em>LTS</em> mean?",
+    "art": {
+      "palette": "sage",
+      "motif": "globe",
+      "seed": "what-is-an-lts-release",
+      "pickedAt": "2026-12-12T03:15:55.791Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "lts-or-not",
+      "title": "LTS or interim: which should you pick?",
+      "rows": [
+        {
+          "want": "New to Linux",
+          "pick": "An LTS release"
+        },
+        {
+          "want": "A work or school computer",
+          "pick": "An LTS release"
+        },
+        {
+          "want": "The newest desktop features now",
+          "pick": "An interim release"
+        },
+        {
+          "want": "No upgrades to think about for years",
+          "pick": "An LTS release"
+        },
+        {
+          "want": "Happy to upgrade twice a year",
+          "pick": "An interim release"
+        }
+      ],
+      "footer": "Ubuntu 26.04 LTS: supported to April 2031 · Ubuntu 26.10: to July 2027"
+    }
+  ]
+}

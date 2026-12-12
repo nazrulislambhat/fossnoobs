@@ -1,0 +1,47 @@
+{
+  "kicker": "Deep Dives · Beginner",
+  "title": "What does <em>LTS</em> mean on Linux?",
+  "slides": [
+    {
+      "label": "The short answer",
+      "heading": "Long-term support",
+      "body": [
+        "Years of security and bug fixes",
+        "No need to move to a new version",
+        "Big upgrades only every few years"
+      ]
+    },
+    {
+      "label": "Two kinds",
+      "heading": "LTS vs interim",
+      "body": [
+        "Ubuntu 26.04 LTS: updates to April 2031",
+        "Ubuntu 26.10: newer, but only 9 months",
+        "Interim means upgrading twice a year"
+      ]
+    },
+    {
+      "label": "Built on an LTS",
+      "heading": "Mint, Zorin, Pop!_OS",
+      "body": [
+        "Linux Mint 27 beta: supported to 2031",
+        "Zorin OS 18: updates to June 2029",
+        "Pop!_OS 26.04 LTS: out since 24 Nov"
+      ]
+    },
+    {
+      "label": "Our verdict",
+      "heading": "Most people: pick LTS",
+      "body": [
+        "New to Linux? Choose an LTS",
+        "Work or school PC? Choose an LTS",
+        "Want the newest GNOME now? Interim"
+      ]
+    }
+  ],
+  "cta": "Why stable doesn't mean frozen, and what to do if you already run an LTS.",
+  "music": {
+    "style": "synthwave",
+    "pickedAt": "2026-12-12T03:16:24.852Z"
+  }
+}
