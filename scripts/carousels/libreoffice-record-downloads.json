@@ -1,0 +1,56 @@
+{
+  "kicker": "Apps · Beginner",
+  "title": "LibreOffice just had its <em>best month ever</em>",
+  "slides": [
+    {
+      "label": "The numbers",
+      "heading": "A record November",
+      "body": [
+        "Close to <em>6 million</em> downloads in a month",
+        "More than 22,000 donations, also a record",
+        "Over a million downloads a week since summer"
+      ]
+    },
+    {
+      "label": "What's new",
+      "heading": "LibreOffice 26.8",
+      "body": [
+        "Neater justified text in Writer",
+        "A Draft view for distraction-free writing",
+        "Big documents open much faster"
+      ]
+    },
+    {
+      "label": "What's not",
+      "heading": "No AI, no account",
+      "body": [
+        "No generative AI features",
+        "Works without an internet connection",
+        "Your documents stay on your computer"
+      ]
+    },
+    {
+      "label": "On Linux",
+      "heading": "How to get it",
+      "body": [
+        "Probably already installed: just update",
+        "Newest version: Flathub or Snap Store",
+        "Current release: <em>26.8.3</em>"
+      ]
+    },
+    {
+      "label": "Switching?",
+      "heading": "From Microsoft Office",
+      "body": [
+        "Opens Word, Excel and PowerPoint files",
+        "Try copies of real files first",
+        "Skip the 27.2 alpha for real work"
+      ]
+    }
+  ],
+  "cta": "Why it's growing, every new feature, and who should switch.",
+  "music": {
+    "style": "dnb",
+    "pickedAt": "2026-12-13T03:21:56.974Z"
+  }
+}

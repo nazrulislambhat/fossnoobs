@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "apps",
+    "level": "beginner",
+    "title": "LibreOffice's <em>record year</em>",
+    "art": {
+      "palette": "plum",
+      "motif": "diamonds",
+      "seed": "libreoffice-record-downloads",
+      "pickedAt": "2026-12-13T03:21:44.367Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "LibreOffice: what should you do?",
+      "rows": [
+        {
+          "want": "Already have it from your distro",
+          "pick": "Keep using it, it updates itself"
+        },
+        {
+          "want": "Want the newest version on Linux",
+          "pick": "Flathub or the Snap Store"
+        },
+        {
+          "want": "On Windows or macOS",
+          "pick": "Download 26.8.3 from libreoffice.org"
+        },
+        {
+          "want": "Moving from Microsoft Office",
+          "pick": "Try copies of real files first"
+        },
+        {
+          "want": "Curious about 27.2",
+          "pick": "It's an alpha: wait"
+        }
+      ],
+      "footer": "Close to 6 million downloads in November 2026"
+    }
+  ]
+}
