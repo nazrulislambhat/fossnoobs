@@ -1,0 +1,63 @@
+---
+title: "Slax can now lock your USB stick's saved files with a password: what's new in 2026.13 build 3"
+deck: "The tiny Linux that runs from a USB stick can now encrypt the files, apps and settings you save on it, and gains separate desktop zoom and text size controls. Here's what changed and who it's for."
+date: 2026-12-15
+section: distros
+level: beginner
+tags: [slax, portable-linux, live-usb, encryption, debian]
+image: /images/slax-2026-13-encrypted-saves/cover.jpg
+imageAlt: ""
+reviewerNote: "Release details were checked against the Slax project's own announcement and changelog and against Linuxiac's coverage, all published on or before 13 December 2026. We haven't run this build in the FossNoobs lab."
+draft: true
+---
+
+[Slax](https://www.slax.org/), the small Linux system that runs straight from a USB stick, released build 3 of version 2026.13 on 13 December 2026. The headline change is that the files, apps and settings you save on the stick can now be protected with a password. The download is a 483 MiB ISO built from updated Debian 13 packages, and it's free.
+
+If you haven't met Slax before: it's a complete desktop you carry in your pocket. You plug the stick into a computer, start it from the USB, and your own desktop, apps and files appear. Nothing is installed on the computer itself. It also runs from a DVD or in a virtual machine.
+
+## What's new
+
+**Password-protected saved changes.** Slax can keep what you do between sessions, such as your documents, the apps you've installed and your settings. Until now, anyone who picked up the stick could read those saved changes. Build 3 lets you encrypt them, which means scrambling them so they can only be read with your password.
+
+You switch it on from the **Slax Status** tool on the panel: choose **Encryption** next to "Saved states", pick Encrypt, type your password twice and start. It works on changes you've already saved, and you can keep using the desktop while it runs. From the next start, Slax asks for the password before it opens your saved changes or a named saved state.
+
+One thing to understand: only your saved changes are encrypted. Slax's own system files on the stick stay readable, as the project points out. That's fine, because those are the same for everyone. Your personal stuff is the part that's protected.
+
+If you started Slax in RAM mode (copied entirely into memory, with nothing saved), you first need to choose a drive under Saved states and restart with saving switched on.
+
+**Desktop zoom and text size.** These are now two separate settings in Desktop Preferences. Zoom makes the whole desktop bigger or smaller, and text size changes only the writing, including in the app launcher. That's handy on very small or very large screens. Display settings can also be saved per monitor.
+
+**Smaller touches.**
+
+- Window shadows are on by default, and there's an optional "wobbly windows" effect if you like a bit of fun.
+- Slax remembers your keyboard layout or input method and restores it when you sign in.
+- Long lists of saved states load faster.
+- The USB installer remembers which Slax copy you picked, which helps if you're setting up several sticks.
+
+These sit on top of the other 2026.13 changes from earlier in the month: 37 desktop languages, a new image viewer that can also take screenshots, and four small built-in games.
+
+## Who is Slax for?
+
+<Shot
+  src="/images/slax-2026-13-encrypted-saves/who-should.png"
+  alt="A chart with four rows. You want your own desktop on any PC you use: try Slax. You carry personal files on a USB stick: turn on encryption. You want Linux as your main system: pick an installed distro. You only have an ARM laptop or a Mac with Apple chips: it won't run."
+  caption="Slax is a pocket desktop, not a replacement for an installed system."
+/>
+
+Slax suits people who move between computers: a library or school PC, a work laptop where you can't install anything, or a friend's machine. It's also a light way to try Linux, alongside the [live USB approach](/posts/try-linux-live-usb/) we've covered before.
+
+It needs a 64-bit Intel or AMD computer. A Mac with Apple's own chips or an ARM laptop won't run it, even if it has a USB-C port. It starts on both older BIOS machines and newer UEFI ones, and works with Secure Boot left on.
+
+Slax isn't trying to be your main operating system. It uses a simple, lightweight desktop rather than a full one like GNOME or KDE Plasma. If you want Linux on your computer every day, an installed distro such as Linux Mint is the better fit.
+
+## Should you turn encryption on?
+
+If you save anything personal on a Slax stick, yes. USB sticks get lost, and this is the simplest way to make sure a lost stick doesn't also mean lost privacy.
+
+Two pieces of advice before you do. First, back up anything you'd hate to lose, because you're changing how your saved data is stored. Second, choose a password you'll remember. Slax's announcement doesn't mention any way to recover a forgotten one, so assume there isn't.
+
+## What it means for you
+
+Already using Slax? Get the new build from the Slax website and back up your saved changes before you switch. The announcement doesn't spell out upgrade steps for this build, so a backup is your safety net.
+
+New to it? Slax is a quick download and a fun way to carry a small Linux desktop around. Now it's a safer one too.

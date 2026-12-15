@@ -1,0 +1,56 @@
+{
+  "kicker": "Distros · Beginner",
+  "title": "Slax can now <em>lock your USB saves</em>",
+  "slides": [
+    {
+      "label": "What's new",
+      "heading": "Password-locked saves",
+      "body": [
+        "Slax 2026.13 build 3 came out on 13 December",
+        "Files, apps and settings you save can be <em>encrypted</em>",
+        "A lost stick no longer means lost privacy"
+      ]
+    },
+    {
+      "label": "How to switch it on",
+      "heading": "Three clicks in Slax Status",
+      "body": [
+        "Open Slax Status → <em>Encryption</em>",
+        "Choose Encrypt, type your password twice",
+        "Keep working while it encrypts"
+      ]
+    },
+    {
+      "label": "Also new",
+      "heading": "Zoom and text size",
+      "body": [
+        "Desktop zoom and text size are now separate",
+        "Display settings saved per monitor",
+        "Keyboard layout remembered at sign-in"
+      ]
+    },
+    {
+      "label": "Who it's for",
+      "heading": "A desktop in your pocket",
+      "body": [
+        "Runs from USB on any 64-bit Intel or AMD PC",
+        "483 MiB download, free, nothing installed",
+        "Not for Apple-chip Macs or ARM laptops"
+      ]
+    },
+    {
+      "label": "Before you start",
+      "heading": "Back up first",
+      "body": [
+        "Copy anything you'd hate to lose",
+        "Pick a password you won't forget",
+        "No recovery option is mentioned"
+      ]
+    }
+  ],
+  "cta": "What else changed, and who should use Slax at all.",
+  "music": {
+    "style": "futurebass",
+    "pickedAt": "2026-12-15T00:09:29.712Z"
+  }
+}

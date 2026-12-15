@@ -1,0 +1,38 @@
+{
+  "cover": {
+    "section": "distros",
+    "level": "beginner",
+    "title": "Slax can now <em>lock your saved files</em>",
+    "art": {
+      "palette": "mustard",
+      "motif": "pixels",
+      "seed": "slax-2026-13-encrypted-saves",
+      "pickedAt": "2026-12-15T00:09:10.221Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "Slax 2026.13: who is it for?",
+      "rows": [
+        {
+          "want": "You want your own desktop on any PC you use",
+          "pick": "Try Slax"
+        },
+        {
+          "want": "You carry personal files on a USB stick",
+          "pick": "Turn on encryption"
+        },
+        {
+          "want": "You want Linux as your main system",
+          "pick": "Pick an installed distro"
+        },
+        {
+          "want": "You only have an ARM laptop or Apple-chip Mac",
+          "pick": "It won't run"
+        }
+      ],
+      "footer": "Slax needs a 64-bit Intel or AMD computer."
+    }
+  ]
+}
