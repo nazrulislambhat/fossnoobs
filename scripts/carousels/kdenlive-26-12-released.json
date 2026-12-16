@@ -1,0 +1,55 @@
+{
+  "kicker": "Apps · Beginner",
+  "title": "Kdenlive 26.12 can <em>duck your music</em>",
+  "slides": [
+    {
+      "label": "New feature",
+      "heading": "Auto Duck",
+      "body": [
+        "Lowers background music when people talk",
+        "No more volume keyframes by hand",
+        "An early version: more to come"
+      ]
+    },
+    {
+      "label": "Stability",
+      "heading": "32 crashes fixed",
+      "body": [
+        "Steadier timeline editing",
+        "Fixes for grouping, mixes and undo",
+        "Two security fixes for project files"
+      ]
+    },
+    {
+      "label": "Also new",
+      "heading": "Effects and titles",
+      "body": [
+        "New effects like Pixelsort and Slit Scan",
+        "Title Editor finally has undo",
+        "Multicam loses its nine-frame limit"
+      ]
+    },
+    {
+      "label": "Gone",
+      "heading": "Screen Grab dropped",
+      "body": [
+        "The built-in screen recorder is gone",
+        "Use OBS Studio instead"
+      ]
+    },
+    {
+      "label": "Verdict",
+      "heading": "Should you update?",
+      "body": [
+        "Yes: it's mostly fixes",
+        "Back up big projects first",
+        "New to editing? Start here"
+      ]
+    }
+  ],
+  "cta": "Every new feature, and how to get 26.12 on your distro.",
+  "music": {
+    "style": "tropical",
+    "pickedAt": "2026-12-16T03:20:05.357Z"
+  }
+}

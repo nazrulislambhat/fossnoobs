@@ -1,0 +1,59 @@
+---
+title: "Kdenlive 26.12 is out: automatic audio ducking, 32 crash fixes and a steadier timeline"
+deck: "The free video editor's last release of 2026 adds Auto Duck, which turns your music down when someone speaks, plus a pile of new effects and a big round of stability work. Here's what changes and whether to update."
+date: 2026-12-16
+section: apps
+level: beginner
+tags: [kdenlive, video-editing, kde, open-source]
+image: /images/kdenlive-26-12-released/cover.jpg
+imageAlt: ""
+reviewerNote: "Release details were checked against the Kdenlive team's 26.12.0 announcement of 15 December 2026, the project's release index and 9to5Linux's coverage of the same day. We haven't tested Kdenlive 26.12 in the FossNoobs lab."
+draft: true
+---
+
+[Kdenlive](https://kdenlive.org/), the free video editor from the KDE community, released version 26.12.0 on 15 December 2026. It's the project's last release of the year, and like the others in 2026 it puts stability first: the team says it "fixed 32 crashes and many bugs". It also brings a handful of genuinely useful new features, led by an automatic audio-ducking effect.
+
+If you edit videos on Linux, whether that's family clips, YouTube uploads or screen recordings, this is a release worth having.
+
+## What's new
+
+**Auto Duck.** This is the headline feature. "Ducking" is the trick of lowering background music while someone is talking, then bringing it back up afterwards. Until now you'd do it by hand with volume keyframes. Kdenlive 26.12 adds an Auto Duck effect that does it for you when narration or dialogue plays. The team calls it "an initial implementation", so expect it to improve in later versions.
+
+**A steadier timeline.** The timeline is where you arrange your clips, and it's where crashes hurt most. This release gives it special attention, with fixes for grouping clips, mixes between clips, ripple editing (where moving one clip shuffles the rest along), inserting and resizing clips, subtitles, and undo and redo.
+
+**Security fixes.** Two fixes close holes that a deliberately crafted project file could use to delete data or run code when you open it. That alone is a good reason to update if you ever open projects other people send you.
+
+**New effects.** There's a batch of new effects from the frei0r effects library, including Camera Shake Ultimate, Pixelsort, Slit Scan, Whirl and Pinch, Flare FX and a 3D Perspective effect. On Linux only, a new Shadertoy effect lets people who write GLSL shaders (small graphics programs that run on your graphics card) drop them straight into a video.
+
+**Smarter keyframes.** Automatic keyframing, which records changes as you play and adjust, now works with the Corners and Transform effects as well as rotoscoping. Time remapping, used for speed ramps and slow motion, gets more keyframe types and lets you choose how each keyframe eases in and out.
+
+**Small things that add up:**
+
+- The Multicam tool, for cutting between several cameras filming the same scene, loses its old nine-frame limit.
+- The Title Editor finally has undo (Ctrl+Z), and you can mix text styles in one block and drag images into it.
+- You can drag clip markers with the mouse.
+- The Project Bin, where your imported files live, gains a frame-rate column and a "select all clips in track" option.
+- Clicking a number field now selects its contents, so you can just type a new value.
+- The welcome screen opens faster, and scaling on low-resolution screens is better.
+
+One thing goes away: the built-in Screen Grab feature has been dropped. If you used it to record your screen, a dedicated recorder such as OBS Studio or your desktop's own screenshot tool will do the job.
+
+## Should you update?
+
+<Shot
+  src="/images/kdenlive-26-12-released/who-should.png"
+  alt="A chart with five rows. Already use Kdenlive: update, especially for the security fixes. Make videos with voice-over and music: try the new Auto Duck effect. Mid-way through a big project: finish it or back it up first. Used Screen Grab: switch to OBS Studio. New to video editing: Kdenlive is free and a good place to start."
+  caption="For most people, the answer is yes: this release is mostly fixes."
+/>
+
+For most people, yes. A release that is mostly crash and bug fixes is the kind you want, and the two security fixes make it more pressing if you open project files from other people.
+
+How you get it depends on how you installed Kdenlive. If it came from your distro's software centre, the update will arrive when your distro packages it. Rolling-release distros tend to get new versions first; fixed-release distros may keep the older version for a while. If you want 26.12 now, check the download page on the Kdenlive website for the options it offers for your system.
+
+If you're in the middle of a big project, it's sensible to finish it first, or at least keep a backup copy of the project file before opening it in the new version. That's good practice with any editor upgrade.
+
+## What it means for you
+
+Kdenlive has spent 2026 concentrating on reliability rather than piling on features, and 26.12 continues that. For a video editor, where a crash can cost you an evening's work, that's the right priority.
+
+Our advice: update when it reaches you, give Auto Duck a try on your next voice-over, and keep backups of important projects as you always should. If you've never edited video on Linux, Kdenlive is free, has no account to sign up for, and this is a good version to start with.

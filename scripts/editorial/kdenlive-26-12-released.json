@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "apps",
+    "level": "beginner",
+    "title": "Kdenlive <em>26.12</em>",
+    "art": {
+      "palette": "coffee",
+      "motif": "pills",
+      "seed": "kdenlive-26-12-released",
+      "pickedAt": "2026-12-16T03:19:46.744Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "Kdenlive 26.12: what should you do?",
+      "rows": [
+        {
+          "want": "Already use Kdenlive",
+          "pick": "Update: it has security fixes"
+        },
+        {
+          "want": "Videos with voice-over and music",
+          "pick": "Try the new Auto Duck effect"
+        },
+        {
+          "want": "Mid-way through a big project",
+          "pick": "Finish it or back it up first"
+        },
+        {
+          "want": "Used Screen Grab",
+          "pick": "Switch to OBS Studio"
+        },
+        {
+          "want": "New to video editing",
+          "pick": "It's free: a good place to start"
+        }
+      ],
+      "footer": "Released 15 December 2026 with 32 crash fixes"
+    }
+  ]
+}
