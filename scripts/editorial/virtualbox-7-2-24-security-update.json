@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "apps",
+    "level": "beginner",
+    "title": "VirtualBox <em>7.2.24</em>",
+    "art": {
+      "palette": "paper",
+      "motif": "cubes",
+      "seed": "virtualbox-7-2-24-security-update",
+      "pickedAt": "2026-12-19T03:18:38.800Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "VirtualBox 7.2.24: what should you do?",
+      "rows": [
+        {
+          "want": "Use VirtualBox today",
+          "pick": "Update to 7.2.24 now"
+        },
+        {
+          "want": "Use the Extension Pack",
+          "pick": "Update it to match"
+        },
+        {
+          "want": "Use remote display (RDP)",
+          "pick": "Update first, or turn it off"
+        },
+        {
+          "want": "Use a rolling-release distro",
+          "pick": "Expect kernel hiccups"
+        },
+        {
+          "want": "Starting fresh with VMs",
+          "pick": "Try GNOME Boxes or virt-manager"
+        }
+      ],
+      "footer": "Released 15 December 2026 with security fixes"
+    }
+  ]
+}

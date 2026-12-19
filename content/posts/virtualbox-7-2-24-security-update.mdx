@@ -1,0 +1,60 @@
+---
+title: "VirtualBox 7.2.24 is out with security fixes, but questions hang over its future"
+deck: "Oracle's free virtual machine app has a new release that closes a batch of security holes. At the same time, reports say development has slowed sharply. Here's what that means if you run VirtualBox on Linux."
+date: 2026-12-19
+section: apps
+level: beginner
+tags: [virtualbox, virtual-machines, security, oracle]
+image: /images/virtualbox-7-2-24-security-update/cover.jpg
+imageAlt: ""
+reviewerNote: "Release and vulnerability details were checked against BetaNews, Command Linux, Cyber Security News, Oracle-Base and OMG! Ubuntu's reports of 15 to 18 December 2026; where they disagreed we left the detail out. We haven't tested VirtualBox 7.2.24 in the FossNoobs lab."
+draft: true
+---
+
+Oracle released [VirtualBox](https://www.virtualbox.org/) 7.2.24 on 15 December 2026. VirtualBox is the free app many people use to run a second operating system, such as another Linux distro or Windows, in a window on their computer. This is a maintenance release, and its changelog has a single line: "Security-related fixes". It arrives as several reports suggest work on VirtualBox has slowed to a trickle, and Oracle hasn't said anything publicly about the project's plans.
+
+So there are two stories here: a security update you should install, and a bigger question about whether VirtualBox is still a safe long-term bet.
+
+## What's new
+
+There are no new features. Oracle's December security advisory lists a batch of vulnerabilities in VirtualBox 7.2.22, the previous version, and 7.2.24 is the release that follows it. BetaNews and Command Linux both count 15 of them; one other report gives a slightly different number.
+
+The details matter more than the count:
+
+- **Most need local access.** The majority can only be used by someone who can already run programs on your computer, the "host" that VirtualBox runs on. The most serious of these scores 8.6 out of 10 on the standard CVSS severity scale.
+- **A few can be reached over a network.** Reports say four don't need a password. Three of them involve VirtualBox's remote display feature, which uses RDP (the same remote desktop protocol Windows uses), and score 7.5.
+- **No sign of active attacks.** None of the reports we read say these holes are being exploited in the wild.
+
+Oracle doesn't say which fix closes which hole, which is frustrating but normal for VirtualBox. The installers for Windows, Mac and Linux were all updated, along with the Extension Pack and the Guest Additions, the drivers you install inside a virtual machine to get things like shared folders and proper screen resizing.
+
+## Is VirtualBox being wound down?
+
+This is the part that's got people talking. According to Command Linux, which counted commits (individual code changes) on VirtualBox's public code repository, activity fell from 104 commits by seven people in September to four commits by one person in November. Phoronix reported that several long-time VirtualBox developers are no longer at Oracle, including the person who looked after its Linux kernel modules, the small pieces of code that let VirtualBox talk directly to the Linux kernel.
+
+In a public discussion about VirtualBox on the Flathub app store, a VirtualBox engineer also said that none of the people being asked were able to update the official VirtualBox repository any more. Claims online that Oracle laid off the whole team are unconfirmed.
+
+What we can say for sure: Oracle hasn't announced that VirtualBox is ending, and it is still shipping security updates. But a project with very few active developers is slower to fix bugs and slower to support new things.
+
+That last point matters most on Linux. VirtualBox relies on its own kernel modules, and a brand-new Linux kernel can break them until VirtualBox catches up. If those updates arrive late, or not at all, people on fast-moving distros will feel it first.
+
+## Should you upgrade?
+
+<Shot
+  src="/images/virtualbox-7-2-24-security-update/who-should.png"
+  alt="A chart with five rows. Use VirtualBox today: update to 7.2.24 now. Use the Extension Pack: update it to match. Use remote display (RDP): update first, or turn it off. Use a rolling-release distro: expect kernel hiccups. Starting fresh with virtual machines: try GNOME Boxes or virt-manager."
+  caption="Update now; think about the long term later."
+/>
+
+Yes. If you use VirtualBox, install 7.2.24. If you use the Extension Pack, update that too: it must match your VirtualBox version. Then update the Guest Additions inside your virtual machines when it's convenient.
+
+If you installed VirtualBox from your distro's repositories, the update arrives when your distro packages it. If you used Oracle's own packages, get the new one from the VirtualBox website.
+
+If you use VirtualBox's remote display feature, treat this one as urgent, since that's where the network-reachable holes are.
+
+## What it means for you
+
+For now, nothing breaks. Your virtual machines keep working, and you don't need to panic or move everything this weekend.
+
+But if you're choosing a virtual machine app today, it makes sense to look at the alternatives built on KVM, the virtualisation technology that's part of the Linux kernel itself. GNOME Boxes is the simple option: point it at an ISO file and it does the rest. virt-manager gives you more control and suits people who like settings. Both come from projects with plenty of active developers, and because KVM lives in the kernel, a kernel update won't leave them stranded.
+
+Our advice: update VirtualBox today, keep an eye on news over the next few months, and if you're starting fresh, give GNOME Boxes a try first.

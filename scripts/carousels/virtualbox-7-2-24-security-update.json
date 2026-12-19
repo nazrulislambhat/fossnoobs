@@ -1,0 +1,56 @@
+{
+  "kicker": "Apps · Beginner",
+  "title": "VirtualBox 7.2.24: <em>update now</em>",
+  "slides": [
+    {
+      "label": "What's new",
+      "heading": "Security fixes only",
+      "body": [
+        "Released 15 December 2026",
+        "Changelog: \"Security-related fixes\"",
+        "No new features"
+      ]
+    },
+    {
+      "label": "The risk",
+      "heading": "15 holes reported",
+      "body": [
+        "Most need access to your computer",
+        "A few reachable over a network",
+        "No sign of active attacks"
+      ]
+    },
+    {
+      "label": "The worry",
+      "heading": "Development slowing",
+      "body": [
+        "Code changes fell to a trickle",
+        "Reports say key developers left",
+        "No word from Oracle on its plans"
+      ]
+    },
+    {
+      "label": "Alternatives",
+      "heading": "Built on KVM",
+      "body": [
+        "GNOME Boxes: simple, point at an ISO",
+        "virt-manager: more control",
+        "KVM is part of the Linux kernel"
+      ]
+    },
+    {
+      "label": "Verdict",
+      "heading": "What to do",
+      "body": [
+        "Update VirtualBox and Extension Pack",
+        "No need to panic or move yet",
+        "Starting fresh? Try GNOME Boxes"
+      ]
+    }
+  ],
+  "cta": "The full story on the slowdown, and what it means for Linux users.",
+  "music": {
+    "style": "lofi",
+    "pickedAt": "2026-12-19T03:18:46.821Z"
+  }
+}
