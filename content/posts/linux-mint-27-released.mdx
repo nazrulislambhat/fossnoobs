@@ -1,0 +1,62 @@
+---
+title: "Linux Mint 27 is out: what's new, and should you upgrade from 22.3?"
+deck: "The final release of Mint 27 \"Adrien\" landed on 18 December with full Wayland support, a new installer and a batch of Mint-made apps. Here's what changes, and why most 22.3 users can take their time."
+date: 2026-12-20
+section: news
+level: beginner
+tags: [linux-mint, cinnamon, ubuntu-26-04, wayland, release]
+image: /images/linux-mint-27-released/cover.jpg
+imageAlt: ""
+reviewerNote: "Release details were checked against the Linux Mint team's announcement of 18 December 2026 and coverage from OMG! Ubuntu, It's FOSS and CommandLinux. We haven't installed the final release in the FossNoobs lab."
+draft: true
+---
+
+[Linux Mint 27 "Adrien"](https://www.linuxmint.com/) was released on 18 December 2026, about three weeks after the beta. It comes in the usual three editions, Cinnamon, Xfce and MATE, and is built on Ubuntu 26.04 LTS with the Linux 7.0 kernel. It's a long-term support release, so it will get updates until 2031.
+
+If you read our [look at the beta](/posts/linux-mint-27-beta/), most of this will be familiar. The big news is that it's now the finished version, ready for everyday use.
+
+A quick word on the number: Mint now ships one major release a year, and the number follows the year ahead rather than counting up from 22. So Mint 27 is simply the next version after 22.3, and the next one will be Mint 28.
+
+## What's new
+
+**Wayland, properly.** Cinnamon 6.8 fully supports Wayland, the newer way Linux draws windows on screen. That includes HiDPI screens, fractional scaling (sizes like 125% or 150%) and touchpad gestures. A fresh install still starts the older X11 session by default, so nothing changes unless you choose Wayland at the login screen. The lock screen has also been rewritten so it works on Wayland.
+
+**A different installer.** Mint drops Ubuntu's installer and uses the Live Installer from Linux Mint Debian Edition instead. One thing to know if you want Mint alongside Windows: OMG! Ubuntu found there's no simple "install alongside" option, so you'll need to set up the partitions (the separate sections of your disk) yourself.
+
+**Mint's own apps.** Several GNOME apps are replaced with ones the Mint team built:
+
+- **Velocitty**, the new terminal, which turns its tab bar red when you're running commands as administrator
+- **Superlight**, a system monitor with graphs for your processor, memory, disk and more
+- **Calendar** (also called Clockenstein), which works on its own or with Google Calendar, Nextcloud and other CalDAV calendars
+- **Clocks**, for alarms
+- **Unfold**, an archive manager for zip and similar files
+- **Xepub**, an e-book reader
+- a new **screenshot tool** that can capture one window, one monitor or all of them
+
+**Hibernation is back.** A new Sleep Modes page in System Administration lets you turn on hibernation, which saves everything to disk and powers off. It needs enough swap space (disk space set aside for memory) to work. Kernel updates also move into System Administration.
+
+**Smaller things.** The Nemo file manager gets a preview pane (press F7) and search as you type, and you can now set a different wallpaper on each monitor.
+
+You'll need at least 2 GB of memory, 20 GB of disk space and a 64-bit computer.
+
+## Should you install or upgrade?
+
+<Shot
+  src="/images/linux-mint-27-released/who-should.png"
+  alt="A chart with four rows. New to Linux and installing fresh: install Mint 27. On Mint 22.3 and happy: no rush, supported until 2029. On Mint 22.3 and curious: wait for the official upgrade guide. Dual-booting with Windows: plan your partitions first."
+  caption="Mint 22.3 is supported until 2029, so there's no deadline."
+/>
+
+**New to Linux?** Start with Mint 27. It's the version that will be supported longest, and Cinnamon remains the friendliest of the three editions for people coming from Windows.
+
+**Already on Mint 22.3?** There's no hurry. Mint 22.3 is supported until April 2029, so your computer will keep getting security updates for years. The Mint team has said there will be a direct upgrade path from 22.3 to 27, but when the release went out, the official upgrade announcement hadn't been posted on the Mint blog yet, and different news sites describe the process differently. Our advice is to wait for Mint's own instructions rather than follow a guide that may be out of date.
+
+When you do upgrade, make a Timeshift snapshot first. Timeshift comes with Mint and takes a copy of your system you can roll back to if anything goes wrong.
+
+**On an older Mint, such as 21 or 22.1?** Update to 22.3 first. That's the starting point for the move to 27.
+
+## What it means for you
+
+Mint 27 is a big release, but it doesn't force big changes on you. X11 is still the default, the Cinnamon desktop looks and works as you'd expect, and the new apps replace old ones quietly. The parts most people will notice are the new terminal, the calendar and the return of hibernation.
+
+If you're installing Linux for the first time this Christmas, Mint 27 is a very good place to start. If you're happy on 22.3, enjoy the holidays and upgrade in the new year, once the official instructions are out and the first round of fixes has landed.

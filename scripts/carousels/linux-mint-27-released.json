@@ -1,0 +1,56 @@
+{
+  "kicker": "News · Beginner",
+  "title": "Linux Mint 27 is out: <em>should you upgrade?</em>",
+  "slides": [
+    {
+      "label": "The facts",
+      "heading": "Released 18 December",
+      "body": [
+        "Cinnamon, Xfce and MATE editions",
+        "Built on Ubuntu 26.04 LTS with Linux 7.0",
+        "Supported with updates until <em>2031</em>"
+      ]
+    },
+    {
+      "label": "What's new",
+      "heading": "Wayland, properly",
+      "body": [
+        "Cinnamon 6.8 fully supports Wayland",
+        "HiDPI, fractional scaling and gestures",
+        "X11 is still the default session"
+      ]
+    },
+    {
+      "label": "New apps",
+      "heading": "Mint makes its own",
+      "body": [
+        "Velocitty terminal, Superlight monitor",
+        "A calendar, Clocks, Unfold and Xepub",
+        "Plus a new screenshot tool"
+      ]
+    },
+    {
+      "label": "Also back",
+      "heading": "Hibernation returns",
+      "body": [
+        "Turn it on in System Administration",
+        "It needs enough swap space to work",
+        "Kernel updates move there too"
+      ]
+    },
+    {
+      "label": "Our verdict",
+      "heading": "Who should do what",
+      "body": [
+        "New to Linux? Start with <em>Mint 27</em>",
+        "On 22.3? No rush, it's supported to 2029",
+        "Wait for Mint's official upgrade guide"
+      ]
+    }
+  ],
+  "cta": "The full post covers every new app and how to upgrade safely.",
+  "music": {
+    "style": "garage",
+    "pickedAt": "2026-12-20T03:14:25.735Z"
+  }
+}
