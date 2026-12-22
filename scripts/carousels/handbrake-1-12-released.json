@@ -1,0 +1,55 @@
+{
+  "kicker": "Apps · Beginner",
+  "title": "HandBrake 1.12 <em>fixes your audio</em>",
+  "slides": [
+    {
+      "label": "New feature",
+      "heading": "11 audio filters",
+      "body": [
+        "Remove hiss, clicks and distortion",
+        "Make voices easier to hear",
+        "Even out loud and quiet parts"
+      ]
+    },
+    {
+      "label": "Video",
+      "heading": "Two clean-up filters",
+      "body": [
+        "BM3D cleans up grainy footage",
+        "Deband smooths stripes in skies",
+        "Both run while you convert"
+      ]
+    },
+    {
+      "label": "Hardware",
+      "heading": "Faster on more GPUs",
+      "body": [
+        "AMD: hardware decoding (experimental)",
+        "NVIDIA Blackwell: 10-bit H.264",
+        "Intel: new VP9 encoder"
+      ]
+    },
+    {
+      "label": "Before you update",
+      "heading": "Back up presets",
+      "body": [
+        "Clear your queue of pending encodes",
+        "Save any custom presets first"
+      ]
+    },
+    {
+      "label": "Verdict",
+      "heading": "Should you update?",
+      "body": [
+        "Yes: free, with useful new tools",
+        "Flathub has it already",
+        "New to it? Start here"
+      ]
+    }
+  ],
+  "cta": "Every new filter, and how to get 1.12 on your distro.",
+  "music": {
+    "style": "trap",
+    "pickedAt": "2026-12-22T03:14:14.470Z"
+  }
+}

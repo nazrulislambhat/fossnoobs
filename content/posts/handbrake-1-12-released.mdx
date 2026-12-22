@@ -1,0 +1,66 @@
+---
+title: "HandBrake 1.12 is out: 11 new audio filters, AMD hardware decoding and two clean-up filters for video"
+deck: "The free video converter's new release adds tools to tidy up noisy or quiet audio, experimental AMD hardware decoding and 10-bit H.264 encoding on NVIDIA's newest cards. Here's what changes and whether to update."
+date: 2026-12-22
+section: apps
+level: beginner
+tags: [handbrake, video, transcoding, flatpak, open-source]
+image: /images/handbrake-1-12-released/cover.jpg
+imageAlt: ""
+reviewerNote: "Release details were checked against the HandBrake team's 1.12.0 release notes on GitHub and coverage from OMG! Ubuntu and Linuxiac published on 20 December 2026. We haven't tested HandBrake 1.12 in the FossNoobs lab."
+draft: true
+---
+
+[HandBrake](https://handbrake.fr/), the free and open-source video converter for Linux, macOS and Windows, released version 1.12.0 on 20 December 2026. The big story is audio: there are 11 new audio filters for cleaning up and balancing sound. There's also experimental hardware decoding on AMD graphics cards, two new video filters and a long list of fixes.
+
+If you've never used it, HandBrake takes a video file, or a DVD or Blu-ray you own, and converts it into a different format or size. It's the go-to tool for shrinking a huge phone recording, making a file play on an older TV, or ripping a disc collection to a media server.
+
+## What's new
+
+**Eleven new audio filters.** This is the headline. You can now fix common sound problems while you convert, rather than opening a separate audio editor. The new filters are:
+
+- **Declick** and **Declip**, which remove clicks and repair sound that was recorded too loud and distorted
+- **FFT Denoiser** and **NLMeans Denoiser**, two ways to cut background hiss
+- **Noise Gate**, which silences quiet background noise between speech
+- **Compressor** and **Limiter**, which even out loud and quiet parts so you aren't reaching for the volume
+- **Dialogue Enhance**, to make voices easier to hear
+- **Headphone Crossfeed** and **Stereo Widening**, which change how stereo sounds on headphones and speakers
+- **Loudness Normalization**, which brings different files to a similar volume
+
+On macOS and Windows you can pick filters for each audio track separately.
+
+**Two new video filters.** A **BM3D denoiser** cleans up grainy footage, and a **Deband** filter smooths out the visible stripes of colour you sometimes see in skies and dark scenes.
+
+**More hardware support.** Hardware encoding and decoding means your graphics card does the heavy lifting, which is much faster than using the processor alone.
+
+- **AMD**: hardware video decoding (AMD calls it VCN) arrives, marked experimental for now.
+- **NVIDIA**: owners of the newest Blackwell cards get 10-bit H.264 encoding, which helps avoid banding in gradients. There's also a new preset for AV1 at 4K.
+- **Intel**: Quick Sync gains a VP9 encoder, with a new 1080p preset to match.
+
+**More surround options.** New 3.0, 4.0 and quadraphonic mixdowns, plus 6.1 and 7.1 when using the built-in AAC encoder.
+
+**Linux-specific changes.** The advanced options panel is now available for all encoders, HandBrake warns you if the temporary folder you set isn't available, and the duration shown in the Summary section now updates properly.
+
+**Fixes.** Several audio sync problems are fixed, along with a bug where the last few audio frames weren't encoded and some subtitle overlap issues. Under the hood it moves to newer libraries, including FFmpeg 9.1, x265 4.4 and SVT-AV1 4.3.1.
+
+One default changes: an x265 filter called MCSTF is now switched off by default. Most people won't notice.
+
+## Should you update?
+
+<Shot
+  src="/images/handbrake-1-12-released/who-should.png"
+  alt="A chart with five rows. Already use HandBrake: update, it brings fixes and new tools. Convert talks, lectures or home videos: try Dialogue Enhance and Noise Gate. Have an AMD graphics card: try hardware decoding, it's experimental. Have a long queue waiting: finish it first, and back up custom presets. Never used it: install it from Flathub."
+  caption="For most people, yes: the new audio filters alone are worth it."
+/>
+
+For most people, yes. HandBrake's release notes give one piece of advice before upgrading: clear your queue of pending encodes and back up any custom presets and preferences. If you've spent time tuning presets, that's worth two minutes.
+
+On Linux, HandBrake publishes its own Flatpak on Flathub. OMG! Ubuntu reports the Flathub version was updated to 1.12 on release day, so if you installed it that way, the update should already be waiting in your software centre. If you installed HandBrake from your distro's own repositories, you'll get 1.12 when your distro packages it, which can take a while on fixed-release distros. OMG! Ubuntu notes that Ubuntu 26.10's repositories still carry 1.11.2.
+
+If you have an AMD card, the new hardware decoding is worth a try, but it's labelled experimental for a reason. If a conversion fails or looks wrong, switch it off and try again.
+
+## What it means for you
+
+HandBrake has always been good at making video smaller and more compatible. With 1.12 it gets much better at sound, which is where a lot of home recordings fall down: a talk filmed at the back of a room, a phone video with wind noise, or a film where the dialogue is too quiet and the explosions too loud.
+
+Our advice: update through Flathub or wait for your distro, back up custom presets first, and next time you convert a home video, try Dialogue Enhance and Loudness Normalization. If you've never used HandBrake, it's free, has no account to sign up for, and this is a good version to start with.

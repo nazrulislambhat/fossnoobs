@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "apps",
+    "level": "beginner",
+    "title": "HandBrake <em>1.12</em>",
+    "art": {
+      "palette": "forest",
+      "motif": "diamonds",
+      "seed": "handbrake-1-12-released",
+      "pickedAt": "2026-12-22T03:13:43.303Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "HandBrake 1.12: what should you do?",
+      "rows": [
+        {
+          "want": "Already use HandBrake",
+          "pick": "Update: fixes and new tools"
+        },
+        {
+          "want": "Convert talks or home videos",
+          "pick": "Try Dialogue Enhance and Noise Gate"
+        },
+        {
+          "want": "Have an AMD graphics card",
+          "pick": "Try hardware decoding (experimental)"
+        },
+        {
+          "want": "Long queue waiting",
+          "pick": "Finish it, back up presets first"
+        },
+        {
+          "want": "Never used it",
+          "pick": "Install it from Flathub"
+        }
+      ],
+      "footer": "Released 20 December 2026 with 11 new audio filters"
+    }
+  ]
+}
