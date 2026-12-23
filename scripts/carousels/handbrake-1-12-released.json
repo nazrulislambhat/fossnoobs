@@ -1,0 +1,55 @@
+{
+  "kicker": "Apps · Beginner",
+  "title": "HandBrake 1.12 <em>fixes your sound</em>",
+  "slides": [
+    {
+      "label": "Headline",
+      "heading": "11 new audio filters",
+      "body": [
+        "Clean up sound while you convert",
+        "No separate audio editor needed",
+        "Cut hiss, clicks and distortion"
+      ]
+    },
+    {
+      "label": "Try these",
+      "heading": "Clearer voices",
+      "body": [
+        "Dialogue Enhance makes speech easier to hear",
+        "Noise Gate quiets the gaps between words",
+        "Loudness Normalization evens out volume"
+      ]
+    },
+    {
+      "label": "Video",
+      "heading": "Two clean-up filters",
+      "body": [
+        "BM3D cleans up grainy footage",
+        "Deband smooths stripes in skies and dark scenes"
+      ]
+    },
+    {
+      "label": "Hardware",
+      "heading": "Faster on more cards",
+      "body": [
+        "AMD: hardware decoding, experimental",
+        "NVIDIA Blackwell: 10-bit H.264",
+        "Intel Quick Sync: VP9 encoding"
+      ]
+    },
+    {
+      "label": "Verdict",
+      "heading": "Should you update?",
+      "body": [
+        "For most people, yes",
+        "Back up custom presets first",
+        "Flathub has it already"
+      ]
+    }
+  ],
+  "cta": "Every new filter, and how to get 1.12 on your distro.",
+  "music": {
+    "style": "dnb",
+    "pickedAt": "2026-12-23T09:10:11.573Z"
+  }
+}
