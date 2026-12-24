@@ -1,0 +1,172 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Hit:1 http://deb.debian.org/debian stable InRelease
+Get:2 http://deb.debian.org/debian stable-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security stable-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian stable/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian stable-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security stable-security/main amd64 Packages [322 kB]
+Fetched 10.1 MB in 1s (12.6 MB/s)
+Reading package lists...
+→ exit 0 in 1302ms
+
+### [02] Install e2fsprogs (step)
+$ pkg_install e2fsprogs
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  libcom-err2 libext2fs2t64 libss2 logsave
+Suggested packages:
+  gpart parted fuse2fs e2fsck-static libarchive13t64
+Recommended packages:
+  e2fsprogs-l10n
+The following NEW packages will be installed:
+  e2fsprogs libcom-err2 libext2fs2t64 libss2 logsave
+0 upgraded, 5 newly installed, 0 to remove and 0 not upgraded.
+Need to get 884 kB of archives.
+After this operation, 2352 kB of additional disk space will be used.
+Get:1 http://deb.debian.org/debian stable/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+Get:2 http://deb.debian.org/debian stable/main amd64 libext2fs2t64 amd64 1.47.2-3+b12 [213 kB]
+Get:3 http://deb.debian.org/debian stable/main amd64 libss2 amd64 1.47.2-3+b12 [29.7 kB]
+Get:4 http://deb.debian.org/debian stable/main amd64 logsave amd64 1.47.2-3+b12 [24.9 kB]
+Get:5 http://deb.debian.org/debian stable/main amd64 e2fsprogs amd64 1.47.2-3+b12 [591 kB]
+Fetched 884 kB in 0s (36.6 MB/s)
+Selecting previously unselected package libcom-err2:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 4950 files and directories currently installed.)
+Preparing to unpack .../libcom-err2_1.47.2-3+b12_amd64.deb ...
+Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+Selecting previously unselected package libext2fs2t64:amd64.
+Preparing to unpack .../libext2fs2t64_1.47.2-3+b12_amd64.deb ...
+Adding 'diversion of /lib/x86_64-linux-gnu/libe2p.so.2 to /lib/x86_64-linux-gnu/libe2p.so.2.usr-is-merged by libext2fs2t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libe2p.so.2.3 to /lib/x86_64-linux-gnu/libe2p.so.2.3.usr-is-merged by libext2fs2t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libext2fs.so.2 to /lib/x86_64-linux-gnu/libext2fs.so.2.usr-is-merged by libext2fs2t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libext2fs.so.2.4 to /lib/x86_64-linux-gnu/libext2fs.so.2.4.usr-is-merged by libext2fs2t64'
+Unpacking libext2fs2t64:amd64 (1.47.2-3+b12) ...
+Selecting previously unselected package libss2:amd64.
+Preparing to unpack .../libss2_1.47.2-3+b12_amd64.deb ...
+Unpacking libss2:amd64 (1.47.2-3+b12) ...
+Selecting previously unselected package logsave.
+Preparing to unpack .../logsave_1.47.2-3+b12_amd64.deb ...
+Unpacking logsave (1.47.2-3+b12) ...
+Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+Setting up libext2fs2t64:amd64 (1.47.2-3+b12) ...
+Setting up libss2:amd64 (1.47.2-3+b12) ...
+Selecting previously unselected package e2fsprogs.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 4985 files and directories currently installed.)
+Preparing to unpack .../e2fsprogs_1.47.2-3+b12_amd64.deb ...
+Unpacking e2fsprogs (1.47.2-3+b12) ...
+Setting up logsave (1.47.2-3+b12) ...
+Setting up e2fsprogs (1.47.2-3+b12) ...
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+→ exit 0 in 1715ms
+
+### [03] Check the e2fsprogs version (step)
+$ mke2fs -V
+mke2fs 1.47.2 (1-Jan-2025)
+	Using EXT2FS Library version 1.47.2
+→ exit 0 in 2ms
+
+### [04] Create a 256 MiB image and some files to put in it (step)
+$ bash -c truncate -s 256M /tmp/ext4.img && mkdir -p /tmp/seed && echo hello > /tmp/seed/hello.txt && head -c 4M /dev/urandom > /tmp/seed/big.bin
+
+→ exit 0 in 23ms
+
+### [05] Make an ext4 filesystem with the distro defaults (step)
+$ mkfs.ext4 -q -F -d /tmp/seed /tmp/ext4.img
+
+→ exit 0 in 26ms
+
+### [06] Show the superblock features (step)
+$ bash -c dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep -E "^Filesystem features|^Default mount options"
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Default mount options:    user_xattr acl
+→ exit 0 in 4ms
+
+### [07] Confirm no inline_data, encrypt or verity feature (step)
+$ bash -c ! dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep "^Filesystem features" | grep -wE "inline_data|encrypt|verity"
+
+→ exit 0 in 5ms
+
+### [08] Confirm a file is extent-mapped (step)
+$ bash -c debugfs -R "stat /big.bin" /tmp/ext4.img 2>/dev/null | grep -E "^Inode:|Flags:" && debugfs -R "ex /big.bin" /tmp/ext4.img
+Inode: 13   Type: regular    Mode:  0644   Flags: 0x80000
+debugfs 1.47.2 (1-Jan-2025)
+Level Entries       Logical        Physical Length Flags
+ 0/ 0   1/  2     0 -   142   8050 -   8192    143 
+ 0/ 0   2/  2   143 -  4095   8964 -  12916   3953 
+→ exit 0 in 7ms
+
+### [09] Make a second filesystem with the encrypt feature (step)
+$ mkfs.ext4 -q -F -O encrypt /tmp/ext4.img
+
+→ exit 0 in 7ms
+
+### [10] Show that the encrypt flag is now set (step)
+$ bash -c dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep "^Filesystem features" | grep -w encrypt
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed encrypt sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+→ exit 0 in 4ms
+
+### [11] Make an ext3 filesystem with files in it (step)
+$ mkfs.ext3 -q -F -d /tmp/seed /tmp/ext4.img
+
+→ exit 0 in 50ms
+
+### [12] Turn on the extent feature, as an ext3-to-ext4 upgrade does (step)
+$ tune2fs -O extent /tmp/ext4.img
+tune2fs 1.47.2 (1-Jan-2025)
+→ exit 0 in 4ms
+
+### [13] Ask for the old file's extent tree (step)
+$ debugfs -R ex /big.bin /tmp/ext4.img
+debugfs 1.47.2 (1-Jan-2025)
+/big.bin: does not uses extent block maps
+→ exit 0 in 3ms
+
+### [14] Show the old file's inode flags (step)
+$ bash -c debugfs -R "stat /big.bin" /tmp/ext4.img 2>/dev/null | grep -E "Flags:"
+Inode: 12   Type: regular    Mode:  0644   Flags: 0x0
+→ exit 0 in 6ms

@@ -1,0 +1,164 @@
+---
+title: "ext4's new buffered_iomap option in Linux 7.4: what it changes, and when to turn it on"
+deck: "Linux 7.4 can route ext4's buffered reads and writes through iomap instead of buffer heads. Large writes get much faster, small synced writes get a little slower, and a handful of ext4 features quietly switch it off. Here's how it works and how to try it safely."
+date: 2026-12-24
+section: deep-dives
+level: advanced
+tags: [ext4, filesystems, linux-kernel, kernel-7-4, iomap, performance]
+verdict: works
+testedOn:
+  - { distro: Fedora, version: "45", verdict: works }
+  - { distro: Ubuntu, version: "26.04", verdict: works }
+  - { distro: Debian, version: "13", verdict: works }
+  - { distro: Arch, version: "rolling", verdict: works }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/51499889289
+image: /images/ext4-buffered-iomap-linux-7-4/cover.jpg
+imageAlt: ""
+reviewerNote: "Option names, fallback rules and the crash trade-off were read directly from the merged kernel commits, Ted Ts'o's ext4 pull request for 7.4 and Zhang Yi's v6 cover letter, which is also the only source of the benchmark figures; Phoronix and Linuxiac confirmed the release details. The lab checked the on-disk eligibility steps on Fedora 45, Ubuntu 26.04, Debian 13 and Arch, where all passed, but couldn't mount with the option itself, so the mount and benchmarking steps weren't run."
+draft: true
+---
+
+Linux 7.4, released on 20 December 2026, gives ext4 a second way to do buffered I/O. With the new `buffered_iomap` mount option, regular files use the kernel's generic iomap code for reads, writes, writeback and mmap, instead of ext4's long-standing buffer-head path. It's off by default. The work is 31 patches from Zhang Yi at Huawei, merged through ext4 maintainer Ted Ts'o's [pull request of 22 October](https://lore.kernel.org/lkml/atoWDJDx6sFovvjp@mit.edu/), and it has been in development since an RFC in November 2023.
+
+This is the first big step in moving ext4 onto the same I/O plumbing XFS already uses. It's worth understanding before you add it to `/etc/fstab`, because what it gives up matters as much as what it gains.
+
+## Buffer heads versus iomap
+
+For every block of a cached page, the buffer-head path keeps a `struct buffer_head`: a small descriptor recording which disk block it maps to and whether it's dirty or up to date. It dates from when a page and a block were usually the same size, and it scales badly once the page cache works in large folios (multi-page chunks of memory) because the per-block bookkeeping grows with them.
+
+iomap turns that round. The filesystem answers one question, "what is the mapping for this byte range?", and the generic code handles the page cache, tracking dirty and up-to-date state per folio itself. Phoronix summed up the benefit as code that is "more efficient and better integrated with Linux's folios", without the memory overhead of buffer heads.
+
+For ext4, the conversion meant implementing iomap versions of the buffered read path, the buffered write path, writeback, mmap faults and partial-block zeroing, plus teaching `ext4_map_blocks()` to start its own journal transactions. The changes to `fs/ext4/inode.c` alone touch more than 1,400 lines.
+
+## The design trade-off: no data=ordered
+
+The most important detail is in the series' cover letter: inodes on the iomap path **do not use `data=ordered` mode**. ext4's default `data=ordered` guarantees that file data reaches the disk before the journal commits the metadata pointing at it, so a crash can't expose stale blocks from someone else's deleted file.
+
+The iomap path can't keep that mechanism, for two reasons given by the author: it takes the folio lock and starts the journal transaction in the opposite order to the buffer-head path (so ordered mode would deadlock), and iomap writeback can't submit part of a folio, which ordered mode needs when the block size is smaller than the folio.
+
+Instead, the same guarantee is achieved another way:
+
+- **Appending writes always allocate unwritten extents**, the behaviour you'd get from `dioread_nolock`. Blocks are only marked written once the data I/O completes, so a crash leaves unwritten extents that read back as zeros, never stale data. On the iomap path this is always on.
+- **Extending a file whose end isn't block-aligned** sets a new per-inode state, `DISKSIZE_GROW_PENDING`, after zeroing the tail of the last block. ext4 then holds back the on-disk size (`i_disksize`) until that zeroed block has been written.
+
+The cover letter is honest about the cost: "After a crash, i_disksize may be updated while the file content shows zeros." In other words, after a power cut a recently extended file can have the right length but zeros where the last data should be. The author calls that acceptable because it "does not break any existing guarantees". Applications that call `fsync()` before relying on their data don't see this.
+
+## When ext4 silently falls back
+
+The option is a request, not a switch. ext4 decides per inode, when the inode is set up in memory (`__ext4_new_inode()` or `__ext4_iget()`), and falls back to buffer heads without any message if something isn't supported. Reading the commit that enables it, the checks are:
+
+| Condition | Scope of the fallback |
+| --- | --- |
+| Superblock has the `inline_data` feature | Whole filesystem |
+| Superblock has the `encrypt` feature (fscrypt) | Whole filesystem |
+| Superblock has the `verity` feature (fs-verity) | Whole filesystem |
+| Mounted with `data=journal` | Whole filesystem |
+| File has the per-inode journal-data flag (`chattr +j`) | That file |
+| File isn't extent-mapped (left over from ext3) | That file |
+| Not a regular file (directories, symlinks, xattr inodes) | Always buffer heads |
+
+Two details matter here. First, the encryption, verity and inline-data checks look at the **superblock feature flags**, not at individual files. The commit explains this "avoids the complexity of toggling the path on individual inodes". So if you ever ran `tune2fs -O encrypt` to try fscrypt, no file on that filesystem will use iomap, encrypted or not. Second, `bigalloc` filesystems are supported.
+
+Online defragmentation is the odd one out: it isn't a reason to fall back. Instead, `e4defrag` (the `EXT4_IOC_MOVE_EXT` ioctl) is refused for files on the iomap path. Converting a file from extents back to block maps with `chattr -e` is also rejected for them.
+
+<Shot src="/images/ext4-buffered-iomap-linux-7-4/fallback.png" alt="Chart of ext4 setups and what buffered_iomap does on each: default ext4 uses iomap, filesystems with encrypt, verity or inline_data fall back entirely, data=journal falls back, old ext3 files fall back one by one, and e4defrag is refused." caption="What buffered_iomap actually does on different ext4 setups" />
+
+## What the benchmarks show
+
+The only published numbers are the author's own, from fio on a 4-core VM (Intel Xeon Platinum 8380) writing to a 150 GB RAM-backed virtio block device. That setup takes the storage almost entirely out of the picture, so it measures CPU and page-cache overhead, which is exactly where buffer heads cost the most. A selection, in MiB/s:
+
+| Workload | Block size | Buffer heads | iomap | Change |
+| --- | --- | --- | --- | --- |
+| New writes, page cache only | 1 MiB | 4,295 | 5,780 | +35% |
+| New writes, with writeback | 64 KiB | 734 | 957 | +30% |
+| New writes, `RWF_DONTCACHE` | 1 MiB | 1,404 | 2,883 | +105% |
+| New writes, `RWF_DONTCACHE` | 4 KiB | 67.9 | 61.9 | −9% |
+| `fsync()` after every write | 1 KiB | 0.71 | 0.60 | −15% |
+| `fsync()` after every write | 1 MiB | 253 | 277 | +10% |
+| Reads, cold cache | 1 MiB | 1,143 | 1,210 | +6% |
+
+The author's summary: large I/O shows "significant write performance improvement", small synchronous and uncached I/O sees "a slight regression", and reads show "no significant difference". So a machine that writes big files (video, backups, VM images, build artefacts) has most to gain, while a database doing small `fsync()`-heavy writes could lose a little.
+
+For testing, the series passed xfstests' `auto` group plus the `fast_commit` and 64k configurations with "no new test failures", apart from an occasional `generic/127` failure the author traces to large-folio splitting in the memory-management code, not ext4.
+
+## Is your filesystem eligible?
+
+Check the kernel and the superblock first. `dumpe2fs -h` reads the superblock and is safe on a mounted filesystem:
+
+```bash
+uname -r
+findmnt -no SOURCE,OPTIONS /home
+sudo dumpe2fs -h /dev/nvme0n1p3 2>/dev/null | grep -E '^Filesystem features'
+```
+
+If the features line includes `inline_data`, `encrypt` or `verity`, stop here: the option will do nothing on that filesystem. If `findmnt` shows `data=journal`, the same applies.
+
+For individual files, `lsattr` shows the inode flags:
+
+```bash
+lsattr ~/big-file.iso
+```
+
+An `e` in the flag column means the file is extent-mapped; a `j` means it has its own data-journalling flag and will stay on buffer heads.
+
+A filesystem upgraded from ext3 with `tune2fs -O extent` keeps its old files block-mapped until they're rewritten, so those files stay on buffer heads.
+
+## Trying it
+
+Do this on a scratch or data filesystem first, not `/`. Mount with the option:
+
+```bash
+sudo mount -o buffered_iomap /dev/sdb1 /mnt/test
+```
+
+On a kernel older than 7.4, ext4 rejects the option as unrecognised and the mount fails, which doubles as a quick check that your kernel has the feature. To turn it off again, use `nobuffered_iomap`.
+
+You can also change it on a mounted filesystem with `mount -o remount,buffered_iomap`, but the commit message is explicit that "the change of I/O path will not take effect immediately". Each inode only switches when it's next initialised, that is, after its last reference is dropped and it's read back from disk. Files that are open, or whose inodes are still cached, keep using the old path. For a clean comparison, unmount and mount again instead of remounting.
+
+To measure the difference on your own hardware, run the same fio job with and without the option on a freshly mounted filesystem:
+
+```bash
+fio --name=seqwrite --directory=/mnt/test --rw=write --bs=1M --size=4G --end_fsync=1
+fio --name=smallsync --directory=/mnt/test --rw=write --bs=4k --size=64M --fsync=1
+```
+
+The first approximates the large-write case the patches target; the second is the small synced pattern where the author saw regressions. If you want to watch the new path at work, the series adds ext4 tracepoints for iomap block mapping and the disksize-grow logic; `ls /sys/kernel/tracing/events/ext4/ | grep iomap` lists them on a 7.4 kernel.
+
+Only when you're happy should you make it permanent in `/etc/fstab`:
+
+```bash
+UUID=0a1b2c3d-...  /data  ext4  defaults,buffered_iomap  0  2
+```
+
+Think about your fallback kernel before doing this for the root filesystem. If you ever boot an older kernel from the boot menu, it will refuse the unknown option and the root mount will fail.
+
+## What the lab found
+
+A container can't mount a filesystem with a 7.4 kernel, so the mount option itself wasn't run. What we could test is the on-disk side: does a filesystem made with each distro's own `mkfs.ext4` defaults qualify? We ran the checks in clean Fedora 45, Ubuntu 26.04, Debian 13 and Arch containers on 24 December 2026, building filesystems in image files.
+
+| Distro | e2fsprogs | `inline_data` / `encrypt` / `verity` by default? | New files extent-mapped? |
+| --- | --- | --- | --- |
+| Fedora 45 | 1.47.4 | None | Yes (`Flags: 0x80000`) |
+| Ubuntu 26.04 | 1.47.2 | None | Yes |
+| Debian 13 | 1.47.2 | None | Yes |
+| Arch (rolling) | 1.47.4 | None | Yes |
+
+All four produced the same feature set (`has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum`), so a freshly installed ext4 filesystem on any of them is eligible for the whole iomap path.
+
+The two failure cases behaved exactly as the kernel code predicts. Adding `-O encrypt` put `encrypt` in the superblock features on every distro, which on 7.4 keeps every file on buffer heads. And on a filesystem made with `mkfs.ext3` and then upgraded with `tune2fs -O extent`, the existing file still showed `Flags: 0x0` and debugfs reported it "does not uses extent block maps", so it would stay on the old path until rewritten.
+
+If you want to run the same check on a spare image yourself, `debugfs -R "stat /path/in/fs" image.img` shows the inode flags without mounting anything.
+
+## Should you turn it on?
+
+For most desktops, not yet. It's new code on the path almost every write goes through, it changes crash behaviour at the end of extended files, and the gains are largest on workloads that ordinary desktop use rarely hits.
+
+It's worth testing if you:
+
+- write large files to a dedicated ext4 data volume (media, backups, VM images, CI caches)
+- don't use fscrypt, fs-verity, inline data or `data=journal` on that filesystem
+- can benchmark before and after, and live with an occasional slightly slower small `fsync()`
+
+Leave it off if the filesystem is your root and you keep older kernels around, if you rely on `e4defrag`, or if your workload is dominated by small synchronous writes such as databases and mail spools.
+
+The cover letter points at where this is heading: some of today's restrictions "will eventually go away once everything is converted to iomap", inline data support is being prepared for, online defragmentation "needs further consideration", and the `dioread_nolock` mount option may be phased out. For now, `buffered_iomap` is a good experiment for big-write data volumes and something to watch for everything else.

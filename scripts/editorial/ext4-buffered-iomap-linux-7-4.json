@@ -1,0 +1,46 @@
+{
+  "cover": {
+    "section": "deep-dives",
+    "level": "advanced",
+    "title": "ext4 and <em>buffered_iomap</em>",
+    "art": {
+      "palette": "plum",
+      "motif": "globe",
+      "seed": "ext4-buffered-iomap-linux-7-4",
+      "pickedAt": "2026-12-24T03:23:47.958Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "fallback",
+      "title": "buffered_iomap in Linux 7.4: does it apply?",
+      "rows": [
+        {
+          "want": "Default ext4, extent-mapped files",
+          "pick": "Uses iomap"
+        },
+        {
+          "want": "encrypt, verity or inline_data feature",
+          "pick": "Whole filesystem falls back"
+        },
+        {
+          "want": "Mounted with data=journal",
+          "pick": "Whole filesystem falls back"
+        },
+        {
+          "want": "File with chattr +j, or old ext3 file",
+          "pick": "That file falls back"
+        },
+        {
+          "want": "Running e4defrag on an iomap file",
+          "pick": "Refused"
+        },
+        {
+          "want": "Changed with mount -o remount",
+          "pick": "Applies as inodes are re-read"
+        }
+      ],
+      "footer": "Off by default; enable with the buffered_iomap mount option"
+    }
+  ]
+}

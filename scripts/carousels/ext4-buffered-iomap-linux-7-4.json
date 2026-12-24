@@ -1,0 +1,48 @@
+{
+  "kicker": "Deep Dives · Advanced",
+  "title": "ext4's new <em>buffered_iomap</em> option",
+  "slides": [
+    {
+      "label": "What's new",
+      "heading": "iomap for ext4 writes",
+      "body": [
+        "Linux 7.4 can skip ext4's buffer heads",
+        "Reads, writes and mmap go through iomap",
+        "Off by default: you opt in per mount"
+      ]
+    },
+    {
+      "label": "The numbers",
+      "heading": "Big writes win",
+      "body": [
+        "1 MiB writes: <em>+35%</em> in the author's fio tests",
+        "1 KiB writes with fsync: 15% slower",
+        "Reads: no significant difference"
+      ]
+    },
+    {
+      "label": "The catch",
+      "heading": "It quietly falls back",
+      "body": [
+        "encrypt, verity or inline_data: no iomap",
+        "data=journal and old ext3 files: no iomap",
+        "e4defrag is refused on iomap files"
+      ]
+    },
+    {
+      "label": "Try it",
+      "heading": "Test on a data volume",
+      "body": [
+        "Older kernels reject the option",
+        "Remount changes apply only as inodes reload",
+        "Not on root if you boot older kernels"
+      ],
+      "code": "mount -o buffered_iomap /dev/sdb1 /mnt"
+    }
+  ],
+  "cta": "How it replaces data=ordered, eligibility checks and fio tests.",
+  "music": {
+    "style": "trap",
+    "pickedAt": "2026-12-24T03:24:14.222Z"
+  }
+}

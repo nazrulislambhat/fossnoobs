@@ -1,0 +1,104 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Metadata cache created.
+→ exit 0 in 6284ms
+
+### [02] Install e2fsprogs (step)
+$ pkg_install e2fsprogs
+Updating and loading repositories:
+Repositories loaded.
+Package         Arch   Version         Repository      Size
+Installing:
+ e2fsprogs      x86_64 0:1.47.4-2.fc45 fedora       4.6 MiB
+Installing dependencies:
+ e2fsprogs-libs x86_64 0:1.47.4-2.fc45 fedora     555.1 KiB
+ fuse3-libs     x86_64 0:3.18.3-1.fc45 fedora     297.8 KiB
+ libss          x86_64 0:1.47.4-2.fc45 fedora      75.1 KiB
+
+Transaction Summary:
+ Installing:         4 packages
+
+Total size of inbound packages is 1 MiB. Need to download 1 MiB.
+After this operation, 6 MiB extra will be used (install 6 MiB, remove 0 B).
+[1/4] fuse3-libs-0:3.18.3-1.fc45.x86_64 100% | 347.5 KiB/s | 102.2 KiB |  00m00s
+[2/4] libss-0:1.47.4-2.fc45.x86_64      100% | 374.7 KiB/s |  32.2 KiB |  00m00s
+[3/4] e2fsprogs-libs-0:1.47.4-2.fc45.x8 100% | 615.9 KiB/s | 239.0 KiB |  00m00s
+[4/4] e2fsprogs-0:1.47.4-2.fc45.x86_64  100% |   2.0 MiB/s |   1.1 MiB |  00m01s
+--------------------------------------------------------------------------------
+[4/4] Total                             100% |   1.8 MiB/s |   1.4 MiB |  00m01s
+Running transaction
+[1/6] Verify package files              100% | 800.0   B/s |   4.0   B |  00m00s
+[2/6] Prepare transaction               100% | 250.0   B/s |   4.0   B |  00m00s
+[3/6] Installing libss-0:1.47.4-2.fc45. 100% |  18.6 MiB/s |  76.2 KiB |  00m00s
+[4/6] Installing fuse3-libs-0:3.18.3-1. 100% |  97.3 MiB/s | 298.9 KiB |  00m00s
+[5/6] Installing e2fsprogs-libs-0:1.47. 100% | 108.7 MiB/s | 556.8 KiB |  00m00s
+[6/6] Installing e2fsprogs-0:1.47.4-2.f 100% |  44.4 MiB/s |   4.7 MiB |  00m00s
+Complete!
+→ exit 0 in 3063ms
+
+### [03] Check the e2fsprogs version (step)
+$ mke2fs -V
+mke2fs 1.47.4 (6-Mar-2025)
+	Using EXT2FS Library version 1.47.4
+→ exit 0 in 3ms
+
+### [04] Create a 256 MiB image and some files to put in it (step)
+$ bash -c truncate -s 256M /tmp/ext4.img && mkdir -p /tmp/seed && echo hello > /tmp/seed/hello.txt && head -c 4M /dev/urandom > /tmp/seed/big.bin
+
+→ exit 0 in 23ms
+
+### [05] Make an ext4 filesystem with the distro defaults (step)
+$ mkfs.ext4 -q -F -d /tmp/seed /tmp/ext4.img
+
+→ exit 0 in 28ms
+
+### [06] Show the superblock features (step)
+$ bash -c dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep -E "^Filesystem features|^Default mount options"
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Default mount options:    user_xattr acl
+→ exit 0 in 4ms
+
+### [07] Confirm no inline_data, encrypt or verity feature (step)
+$ bash -c ! dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep "^Filesystem features" | grep -wE "inline_data|encrypt|verity"
+
+→ exit 0 in 5ms
+
+### [08] Confirm a file is extent-mapped (step)
+$ bash -c debugfs -R "stat /big.bin" /tmp/ext4.img 2>/dev/null | grep -E "^Inode:|Flags:" && debugfs -R "ex /big.bin" /tmp/ext4.img
+Inode: 13   Type: regular    Mode:  0644   Flags: 0x80000
+debugfs 1.47.4 (6-Mar-2025)
+Level Entries       Logical        Physical Length Flags
+ 0/ 0   1/  1     0 -  4095   9013 -  13108   4096 
+→ exit 0 in 7ms
+
+### [09] Make a second filesystem with the encrypt feature (step)
+$ mkfs.ext4 -q -F -O encrypt /tmp/ext4.img
+
+→ exit 0 in 8ms
+
+### [10] Show that the encrypt flag is now set (step)
+$ bash -c dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep "^Filesystem features" | grep -w encrypt
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed encrypt sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+→ exit 0 in 5ms
+
+### [11] Make an ext3 filesystem with files in it (step)
+$ mkfs.ext3 -q -F -d /tmp/seed /tmp/ext4.img
+
+→ exit 0 in 53ms
+
+### [12] Turn on the extent feature, as an ext3-to-ext4 upgrade does (step)
+$ tune2fs -O extent /tmp/ext4.img
+tune2fs 1.47.4 (6-Mar-2025)
+→ exit 0 in 4ms
+
+### [13] Ask for the old file's extent tree (step)
+$ debugfs -R ex /big.bin /tmp/ext4.img
+debugfs 1.47.4 (6-Mar-2025)
+/big.bin: does not uses extent block maps
+→ exit 0 in 4ms
+
+### [14] Show the old file's inode flags (step)
+$ bash -c debugfs -R "stat /big.bin" /tmp/ext4.img 2>/dev/null | grep -E "Flags:"
+Inode: 12   Type: regular    Mode:  0644   Flags: 0x0
+→ exit 0 in 5ms
