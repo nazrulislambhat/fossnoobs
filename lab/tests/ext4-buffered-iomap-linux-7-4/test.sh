@@ -26,3 +26,9 @@ step "Turn on the extent feature, as an ext3-to-ext4 upgrade does" -- tune2fs -O
 step "Ask for the old file's extent tree" -- debugfs -R "ex /big.bin" /tmp/ext4.img
 step "Show the old file's inode flags" -- bash -c 'debugfs -R "stat /big.bin" /tmp/ext4.img 2>/dev/null | grep -E "Flags:"'
 note "e2fsprogs $(mke2fs -V 2>&1 | head -1 | awk '{print $2}') on $FN_PRETTY"
+
+# Also print the full step log and raw step records into the CI job log, so the results can be read
+# from the run page even when the results commit can't be pushed.
+echo "::group::FN full log"; cat "$FN_OUT/log.txt"; echo "::endgroup::"
+echo "FN_STEPS_BEGIN"; cat "$FN_OUT/steps.jsonl"; echo "FN_STEPS_END"
+echo "FN_NOTES_BEGIN"; cat "$FN_OUT/notes.txt"; echo "FN_NOTES_END"
