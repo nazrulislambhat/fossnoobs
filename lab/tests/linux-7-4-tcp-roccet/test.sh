@@ -45,3 +45,9 @@ PY
 
 step "Pick reno for one socket and confirm with ss -ti" -- python3 /tmp/cc.py reno
 try "Ask for roccet on one socket" -- python3 /tmp/cc.py roccet
+
+# Also print the full step log and raw step records into the CI job log, so the results can be read
+# from the run page even when the results commit can't be pushed.
+echo "::group::FN full log"; cat "$FN_OUT/log.txt"; echo "::endgroup::"
+echo "FN_STEPS_BEGIN"; cat "$FN_OUT/steps.jsonl"; echo "FN_STEPS_END"
+echo "FN_NOTES_BEGIN"; cat "$FN_OUT/notes.txt"; echo "FN_NOTES_END"
