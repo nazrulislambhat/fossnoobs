@@ -1,0 +1,48 @@
+{
+  "kicker": "Guides · Intermediate",
+  "title": "Try Linux 7.4's <em>TCP ROCCET</em>",
+  "slides": [
+    {
+      "label": "What's new",
+      "heading": "A CUBIC for mobile data",
+      "body": [
+        "New TCP congestion control in Linux 7.4",
+        "Watches round-trip times and ACK rate",
+        "Aims to cut lag on 4G and 5G links"
+      ]
+    },
+    {
+      "label": "Step 1",
+      "heading": "See what you run now",
+      "body": [
+        "CUBIC is still the default",
+        "ROCCET may be a module you must load"
+      ],
+      "code": "sysctl net.ipv4.tcp_congestion_control"
+    },
+    {
+      "label": "Step 2",
+      "heading": "Load it and switch",
+      "body": [
+        "sudo modprobe tcp_roccet",
+        "Then set the sysctl to roccet",
+        "Only new connections use it"
+      ],
+      "code": "ss -ti"
+    },
+    {
+      "label": "Who it's for",
+      "heading": "Senders, not receivers",
+      "body": [
+        "It changes how your machine sends",
+        "Helps uploads and servers on mobile links",
+        "Downloads depend on the far end"
+      ]
+    }
+  ],
+  "cta": "Per-route and per-app switching, making it stick, and how to undo it.",
+  "music": {
+    "style": "dnb",
+    "pickedAt": "2026-12-25T03:33:42.011Z"
+  }
+}

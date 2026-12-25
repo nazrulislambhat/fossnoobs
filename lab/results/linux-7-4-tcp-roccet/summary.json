@@ -1,0 +1,39 @@
+{
+  "test": "linux-7-4-tcp-roccet",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/51717340115",
+  "date": "2026-12-25T03:31:30Z",
+  "distros": [
+    {
+      "distro": "fedora",
+      "version": "45",
+      "pretty": "Fedora Linux 45 (Container Image)",
+      "verdict": "works",
+      "steps": 8,
+      "failed": 1
+    },
+    {
+      "distro": "ubuntu",
+      "version": "26.04",
+      "pretty": "Ubuntu 26.04.1 LTS",
+      "verdict": "works",
+      "steps": 8,
+      "failed": 1
+    },
+    {
+      "distro": "debian",
+      "version": "13",
+      "pretty": "Debian GNU/Linux 13 (trixie)",
+      "verdict": "works",
+      "steps": 8,
+      "failed": 1
+    },
+    {
+      "distro": "arch",
+      "version": "rolling",
+      "pretty": "Arch Linux",
+      "verdict": "works",
+      "steps": 8,
+      "failed": 1
+    }
+  ]
+}

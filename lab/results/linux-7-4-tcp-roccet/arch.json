@@ -1,0 +1,82 @@
+{
+  "distro": "arch",
+  "version": "rolling",
+  "pretty": "Arch Linux",
+  "verdict": "works",
+  "date": "2026-12-25T03:31:30Z",
+  "steps": [
+    {
+      "n": 1,
+      "kind": "step",
+      "label": "Refresh package lists",
+      "cmd": "pkg_refresh",
+      "exit": 0,
+      "ms": 381,
+      "output": ":: Synchronizing package databases...\n core downloading...\n extra downloading..."
+    },
+    {
+      "n": 2,
+      "kind": "step",
+      "label": "Install iproute2 and Python",
+      "cmd": "pkg_install iproute2 python procps-ng",
+      "exit": 0,
+      "ms": 966,
+      "output": "warning: procps-ng-4.0.8-1 is up to date -- skipping\nresolving dependencies...\nlooking for conflicting packages...\n\nPackage (4)     Old Version  New Version  Net Change  Download Size\n\ncore/mpdecimal               4.0.1-3        0.32 MiB       0.10 MiB\ncore/openssl-3               3.5.10-1       8.54 MiB       2.48 MiB\ncore/iproute2   7.3.0-1      7.4.0-1        0.02 MiB       1.19 MiB\ncore/python                  3.14.10-1     74.02 MiB      13.60 MiB\n\nTotal Download Size:   17.37 MiB\nTotal Installed Size:  86.01 MiB\nNet Upgrade Size:      82.90 MiB\n\n:: Proceed with installation? [Y/n] \n:: Retrieving packages...\n python-3.14.10-1-x86_64 downloading...\n openssl-3-3.5.10-1-x86_64 downloading...\n iproute2-7.4.0-1-x86_64 downloading...\n mpdecimal-4.0.1-3-x86_64 downloading...\nchecking keyring...\nchecking package integrity...\nloading package files...\nchecking for file conflicts...\n:: Processing package changes...\nupgrading iproute2...\ninstalling openssl-3...\ninstalling mpdecimal...\ninstalling python...\nOptional dependencies for python\n    python-setuptools: for building Python packages using tooling that is usually bundled with Python\n    python-pip: for installing Python packages using tooling that is usually bundled with Python\n    python-pipx: for installing Python software not packaged on Arch Linux\n    sqlite: for a default database integration [installed]\n    xz: for lzma [installed]\n    tk: for tkinter\n:: Running post-transaction hooks...\n(1/1) Arming ConditionNeedsUpdate..."
+    },
+    {
+      "n": 3,
+      "kind": "step",
+      "label": "Show the running kernel",
+      "cmd": "uname -r",
+      "exit": 0,
+      "ms": 4,
+      "output": "7.0.0-1024-azure"
+    },
+    {
+      "n": 4,
+      "kind": "step",
+      "label": "List registered algorithms",
+      "cmd": "cat /proc/sys/net/ipv4/tcp_available_congestion_control",
+      "exit": 0,
+      "ms": 4,
+      "output": "reno cubic"
+    },
+    {
+      "n": 5,
+      "kind": "step",
+      "label": "List algorithms unprivileged programs may pick",
+      "cmd": "cat /proc/sys/net/ipv4/tcp_allowed_congestion_control",
+      "exit": 0,
+      "ms": 4,
+      "output": "reno cubic"
+    },
+    {
+      "n": 6,
+      "kind": "step",
+      "label": "Show the default for new connections",
+      "cmd": "sysctl net.ipv4.tcp_congestion_control",
+      "exit": 0,
+      "ms": 4,
+      "output": "net.ipv4.tcp_congestion_control = cubic"
+    },
+    {
+      "n": 7,
+      "kind": "step",
+      "label": "Pick reno for one socket and confirm with ss -ti",
+      "cmd": "python3 /tmp/cc.py reno",
+      "exit": 0,
+      "ms": 52,
+      "output": "getsockopt says: reno\nState Recv-Q Send-Q Local Address:Port  Peer Address:Port\nESTAB 0      0          127.0.0.1:43506    127.0.0.1:49111\n\t reno wscale:10,10 rto:201 rtt:0.036/0.018 mss:32741 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_acked:1 segs_out:2 segs_in:1 send 72757777778bps lastsnd:22 lastrcv:22 lastack:22 pacing_rate 145515555552bps delivered:1 app_limited rcv_space:65495 rcv_ssthresh:65495 minrtt:0.036 snd_wnd:65483 rcv_wnd:65536"
+    },
+    {
+      "n": 8,
+      "kind": "try",
+      "label": "Ask for roccet on one socket",
+      "cmd": "python3 /tmp/cc.py roccet",
+      "exit": 1,
+      "ms": 25,
+      "output": "setsockopt TCP_CONGESTION 'roccet' failed: [Errno 2] No such file or directory"
+    }
+  ],
+  "notes": "Kernel under test: 7.0.0-1024-azure (the CI runner's kernel, shared by every container).\nroccet is not registered on kernel 7.0.0-1024-azure, as expected before Linux 7.4."
+}
