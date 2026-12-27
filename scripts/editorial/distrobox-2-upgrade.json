@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "guides",
+    "level": "intermediate",
+    "title": "Distrobox <em>2.0</em>",
+    "art": {
+      "palette": "sage",
+      "motif": "bars",
+      "seed": "distrobox-2-upgrade",
+      "pickedAt": "2026-12-27T03:21:44.058Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "upgrade-paths",
+      "title": "Distrobox 2.0: which upgrade path?",
+      "rows": [
+        {
+          "want": "You're on Arch",
+          "pick": "Update with pacman"
+        },
+        {
+          "want": "Fedora, Ubuntu or Debian, no rush",
+          "pick": "Wait for your distro"
+        },
+        {
+          "want": "Want 2.0 today",
+          "pick": "Upstream script, ask for 2.0.0"
+        },
+        {
+          "want": "Copy-pasting the old one-liner",
+          "pick": "That installs 1.8.2.6"
+        },
+        {
+          "want": "Have 1.x containers",
+          "pick": "Preview the migration first"
+        }
+      ],
+      "footer": "Tested on Fedora 45, Ubuntu 26.04, Debian 13 and Arch, 27 December 2026"
+    }
+  ]
+}

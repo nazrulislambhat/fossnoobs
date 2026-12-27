@@ -1,0 +1,56 @@
+{
+  "kicker": "Guides · Intermediate",
+  "title": "Distrobox 2.0: <em>upgrade it right</em>",
+  "slides": [
+    {
+      "label": "What's new",
+      "heading": "One Go binary now",
+      "body": [
+        "Shell scripts replaced by one program",
+        "create, enter and co. are subcommands",
+        "Your 1.x containers keep working"
+      ]
+    },
+    {
+      "label": "Who has it",
+      "heading": "Only Arch ships it",
+      "body": [
+        "Arch: 2.0.0 in extra",
+        "Fedora 45: 1.8.2.6 · Ubuntu 26.04: 1.8.2.4",
+        "Debian 13: 1.8.1.2"
+      ]
+    },
+    {
+      "label": "The catch",
+      "heading": "Old one-liner = 1.8",
+      "body": [
+        "The usual install script gives you 1.8.2.6",
+        "Pass the version to get the 2.0.0 release"
+      ],
+      "code": "sh -s -- --version 2.0.0"
+    },
+    {
+      "label": "Check it",
+      "heading": "Use --version",
+      "body": [
+        "'distrobox version' fails on 2.0",
+        "Use the flag instead, on any version"
+      ],
+      "code": "distrobox --version"
+    },
+    {
+      "label": "Migrate",
+      "heading": "Preview it first",
+      "body": [
+        "Migrate recreates your containers",
+        "Keep your files in your home folder"
+      ],
+      "code": "distrobox migrate --all --dry-run"
+    }
+  ],
+  "cta": "Full install steps, migrate options and what to do if it goes wrong.",
+  "music": {
+    "style": "garage",
+    "pickedAt": "2026-12-27T03:22:49.171Z"
+  }
+}

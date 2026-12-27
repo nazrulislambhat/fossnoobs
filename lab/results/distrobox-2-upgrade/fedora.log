@@ -1,0 +1,489 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Metadata cache created.
+→ exit 0 in 6749ms
+
+### [02] Install curl, tar and certificates (step)
+$ pkg_install curl tar ca-certificates
+Updating and loading repositories:
+Repositories loaded.
+Package "curl-8.21.0-8.fc45.x86_64" is already installed.
+Package "tar-2:1.35-10.fc45.x86_64" is already installed.
+Package "ca-certificates-2026.2.92_v9.0.319-2.fc45.noarch" is already installed.
+
+Nothing to do.
+→ exit 0 in 2095ms
+
+### [03] Install distrobox from the distro repos (try)
+$ pkg_install distrobox
+Updating and loading repositories:
+Repositories loaded.
+Package                  Arch   Version                      Repository      Size
+Installing:
+ distrobox               noarch 0:1.8.2.6-1.fc45             updates    480.3 KiB
+Installing dependencies:
+ aardvark-dns            x86_64 2:2.1.0-1.fc45               fedora       2.0 MiB
+ catatonit               x86_64 0:0.2.1-6.fc45               fedora     800.1 KiB
+ composefs-libs          x86_64 0:1.0.8-7.fc45               fedora     142.1 KiB
+ conmon                  x86_64 2:2.2.1-2.fc45               fedora     183.2 KiB
+ containers-common       noarch 5:0.70.0-1.fc45              updates    136.3 KiB
+ containers-common-extra noarch 5:0.70.0-1.fc45              updates      0.0   B
+ criu                    x86_64 0:4.3.1-1.fc45               updates      1.8 MiB
+ crun                    x86_64 0:1.32-1.fc45                updates    748.7 KiB
+ fuse-common             x86_64 0:3.18.3-1.fc45              fedora      38.0   B
+ fuse3                   x86_64 0:3.18.3-1.fc45              fedora     139.1 KiB
+ fuse3-libs              x86_64 0:3.18.3-1.fc45              fedora     297.8 KiB
+ gpgme                   x86_64 0:2.3.1-1.fc45               updates    629.2 KiB
+ hicolor-icon-theme      noarch 0:0.18-6.fc45                fedora      72.4 KiB
+ iptables-libs           x86_64 0:1.8.13-3.fc45              fedora       1.4 MiB
+ jansson                 x86_64 0:2.14-5.fc45                fedora      89.0 KiB
+ kmod                    x86_64 0:34.2-6.fc45                fedora     255.1 KiB
+ libbsd                  x86_64 0:0.12.2-8.fc45              fedora     423.1 KiB
+ libedit                 x86_64 0:3.1-60.20260512cvs.fc45    fedora     248.3 KiB
+ libmd                   x86_64 0:1.3.0-1.fc45               updates    131.6 KiB
+ libmnl                  x86_64 0:1.0.5-10.fc45              fedora      51.0 KiB
+ libnet                  x86_64 0:1.3-8.fc45                 fedora     144.4 KiB
+ libnetfilter_conntrack  x86_64 0:1.1.1-2.fc45               fedora     143.9 KiB
+ libnfnetlink            x86_64 0:1.0.2-2.fc45               fedora      50.5 KiB
+ libnftnl                x86_64 0:1.3.1-3.fc45               fedora     237.2 KiB
+ libnl3                  x86_64 0:3.12.0-4.fc45              fedora       1.1 MiB
+ libpkgconf              x86_64 0:2.5.1-2.fc45               fedora      90.1 KiB
+ libseccomp              x86_64 0:2.6.1-3.fc45               fedora     222.2 KiB
+ netavark                x86_64 2:2.1.0-1.fc45               fedora      12.3 MiB
+ nftables                x86_64 1:1.1.6-4.fc45               fedora       1.1 MiB
+ nftables-services       noarch 1:1.1.6-4.fc45               fedora      32.1 KiB
+ passt                   x86_64 0:0^20261204.ga39d958-1.fc45 updates      1.7 MiB
+ pkgconf                 x86_64 0:2.5.1-2.fc45               fedora      92.7 KiB
+ pkgconf-m4              noarch 0:2.5.1-2.fc45               fedora      14.3 KiB
+ pkgconf-pkg-config      x86_64 0:2.5.1-2.fc45               fedora     989.0   B
+ podman                  x86_64 5:6.2.1-1.fc45               updates     52.7 MiB
+ podman-sequoia          x86_64 0:0.3.2-4.fc45               fedora       7.0 MiB
+ protobuf3-c             x86_64 0:1.5.2-52.fc45              fedora      53.7 KiB
+ shadow-utils-subid      x86_64 2:4.20.5-1.fc45              updates     50.1 KiB
+Installing weak dependencies:
+ composefs               x86_64 0:1.0.8-7.fc45               fedora     167.8 KiB
+ criu-libs               x86_64 0:4.3.1-1.fc45               updates     97.8 KiB
+ fuse-overlayfs          x86_64 0:1.17-1.fc45                fedora     140.0 KiB
+ shared-mime-info        x86_64 0:2.5.1-3.fc45               fedora       6.6 MiB
+
+Transaction Summary:
+ Installing:        43 packages
+
+Total size of inbound packages is 29 MiB. Need to download 29 MiB.
+After this operation, 94 MiB extra will be used (install 94 MiB, remove 0 B).
+[ 1/43] distrobox-0:1.8.2.6-1.fc45.noar 100% |   2.5 MiB/s | 248.2 KiB |  00m00s
+[ 2/43] hicolor-icon-theme-0:0.18-6.fc4 100% | 307.7 KiB/s |  65.8 KiB |  00m00s
+[ 3/43] podman-5:6.2.1-1.fc45.x86_64    100% |  52.0 MiB/s |  16.5 MiB |  00m00s
+[ 4/43] conmon-2:2.2.1-2.fc45.x86_64    100% | 714.0 KiB/s |  56.4 KiB |  00m00s
+[ 5/43] containers-common-extra-5:0.70. 100% | 506.1 KiB/s |   9.1 KiB |  00m00s
+[ 6/43] catatonit-0:0.2.1-6.fc45.x86_64 100% | 948.9 KiB/s | 336.8 KiB |  00m00s
+[ 7/43] containers-common-5:0.70.0-1.fc 100% |   4.6 MiB/s | 108.4 KiB |  00m00s
+[ 8/43] libseccomp-0:2.6.1-3.fc45.x86_6 100% | 355.1 KiB/s |  75.6 KiB |  00m00s
+[ 9/43] gpgme-0:2.3.1-1.fc45.x86_64     100% |   7.6 MiB/s | 233.9 KiB |  00m00s
+[10/43] aardvark-dns-2:2.1.0-1.fc45.x86 100% |   4.9 MiB/s | 809.6 KiB |  00m00s
+[11/43] shadow-utils-subid-2:4.20.5-1.f 100% |   1.6 MiB/s |  30.9 KiB |  00m00s
+[12/43] crun-0:1.32-1.fc45.x86_64       100% |  10.1 MiB/s | 332.2 KiB |  00m00s
+[13/43] netavark-2:2.1.0-1.fc45.x86_64  100% |   8.2 MiB/s |   3.5 MiB |  00m00s
+[14/43] passt-0:0^20261204.ga39d958-1.f 100% |  11.5 MiB/s | 352.8 KiB |  00m00s
+[15/43] nftables-1:1.1.6-4.fc45.x86_64  100% |   4.6 MiB/s | 449.1 KiB |  00m00s
+[16/43] iptables-libs-0:1.8.13-3.fc45.x 100% |   2.7 MiB/s | 405.7 KiB |  00m00s
+[17/43] jansson-0:2.14-5.fc45.x86_64    100% | 601.7 KiB/s |  46.9 KiB |  00m00s
+[18/43] podman-sequoia-0:0.3.2-4.fc45.x 100% |   6.4 MiB/s |   2.4 MiB |  00m00s
+[19/43] libedit-0:3.1-60.20260512cvs.fc 100% |   1.2 MiB/s | 110.0 KiB |  00m00s
+[20/43] libmnl-0:1.0.5-10.fc45.x86_64   100% | 372.6 KiB/s |  27.9 KiB |  00m00s
+[21/43] libnftnl-0:1.3.1-3.fc45.x86_64  100% |   1.1 MiB/s |  89.8 KiB |  00m00s
+[22/43] nftables-services-1:1.1.6-4.fc4 100% | 288.1 KiB/s |  21.3 KiB |  00m00s
+[23/43] libnetfilter_conntrack-0:1.1.1- 100% | 777.6 KiB/s |  62.2 KiB |  00m00s
+[24/43] libnfnetlink-0:1.0.2-2.fc45.x86 100% | 394.4 KiB/s |  29.2 KiB |  00m00s
+[25/43] composefs-0:1.0.8-7.fc45.x86_64 100% | 871.0 KiB/s |  63.6 KiB |  00m00s
+[26/43] shared-mime-info-0:2.5.1-3.fc45 100% |   4.8 MiB/s | 481.7 KiB |  00m00s
+[27/43] composefs-libs-0:1.0.8-7.fc45.x 100% | 755.1 KiB/s |  55.9 KiB |  00m00s
+[28/43] fuse-overlayfs-0:1.17-1.fc45.x8 100% | 850.5 KiB/s |  68.9 KiB |  00m00s
+[29/43] fuse3-0:3.18.3-1.fc45.x86_64    100% | 790.8 KiB/s |  63.3 KiB |  00m00s
+[30/43] fuse3-libs-0:3.18.3-1.fc45.x86_ 100% |   1.2 MiB/s | 102.2 KiB |  00m00s
+[31/43] fuse-common-0:3.18.3-1.fc45.x86 100% | 111.9 KiB/s |   8.1 KiB |  00m00s
+[32/43] kmod-0:34.2-6.fc45.x86_64       100% |   1.6 MiB/s | 137.2 KiB |  00m00s
+[33/43] pkgconf-pkg-config-0:2.5.1-2.fc 100% | 132.2 KiB/s |   9.5 KiB |  00m00s
+[34/43] pkgconf-0:2.5.1-2.fc45.x86_64   100% | 635.8 KiB/s |  49.0 KiB |  00m00s
+[35/43] pkgconf-m4-0:2.5.1-2.fc45.noarc 100% | 186.6 KiB/s |  13.8 KiB |  00m00s
+[36/43] criu-libs-0:4.3.1-1.fc45.x86_64 100% |   1.9 MiB/s |  37.2 KiB |  00m00s
+[37/43] criu-0:4.3.1-1.fc45.x86_64      100% |  24.2 MiB/s | 669.4 KiB |  00m00s
+[38/43] libpkgconf-0:2.5.1-2.fc45.x86_6 100% | 568.1 KiB/s |  42.6 KiB |  00m00s
+[39/43] libnet-0:1.3-8.fc45.x86_64      100% | 853.6 KiB/s |  64.0 KiB |  00m00s
+[40/43] libbsd-0:0.12.2-8.fc45.x86_64   100% |   1.4 MiB/s | 123.3 KiB |  00m00s
+[41/43] libmd-0:1.3.0-1.fc45.x86_64     100% |   2.9 MiB/s |  56.8 KiB |  00m00s
+[42/43] libnl3-0:3.12.0-4.fc45.x86_64   100% |   3.9 MiB/s | 377.3 KiB |  00m00s
+[43/43] protobuf3-c-0:1.5.2-52.fc45.x86 100% | 436.3 KiB/s |  33.2 KiB |  00m00s
+--------------------------------------------------------------------------------
+[43/43] Total                           100% |  11.1 MiB/s |  28.6 MiB |  00m03s
+Running transaction
+[ 1/45] Verify package files            100% | 401.0   B/s |  43.0   B |  00m00s
+[ 2/45] Prepare transaction             100% |   1.0 KiB/s |  43.0   B |  00m00s
+[ 3/45] Installing libmnl-0:1.0.5-10.fc 100% |  10.2 MiB/s |  52.4 KiB |  00m00s
+[ 4/45] Installing libseccomp-0:2.6.1-3 100% |  72.9 MiB/s | 224.0 KiB |  00m00s
+[ 5/45] Installing protobuf3-c-0:1.5.2- 100% |  27.0 MiB/s |  55.2 KiB |  00m00s
+[ 6/45] Installing fuse3-libs-0:3.18.3- 100% |  97.3 MiB/s | 298.9 KiB |  00m00s
+[ 7/45] Installing conmon-2:2.2.1-2.fc4 100% |   8.6 MiB/s | 184.6 KiB |  00m00s
+[ 8/45] Installing crun-0:1.32-1.fc45.x 100% |  33.3 MiB/s | 749.9 KiB |  00m00s
+[ 9/45] Installing libnftnl-0:1.3.1-3.f 100% |  77.6 MiB/s | 238.3 KiB |  00m00s
+[10/45] Installing libmd-0:1.3.0-1.fc45 100% |  65.1 MiB/s | 133.2 KiB |  00m00s
+[11/45] Installing libbsd-0:0.12.2-8.fc 100% | 138.2 MiB/s | 424.6 KiB |  00m00s
+[12/45] Installing libnl3-0:3.12.0-4.fc 100% | 118.9 MiB/s |   1.1 MiB |  00m00s
+[13/45] Installing libnet-0:1.3-8.fc45. 100% |  47.5 MiB/s | 145.9 KiB |  00m00s
+[14/45] Installing libpkgconf-0:2.5.1-2 100% |  44.6 MiB/s |  91.3 KiB |  00m00s
+[15/45] Installing pkgconf-0:2.5.1-2.fc 100% |   4.7 MiB/s |  95.2 KiB |  00m00s
+[16/45] Installing pkgconf-m4-0:2.5.1-2 100% |   7.2 MiB/s |  14.7 KiB |  00m00s
+[17/45] Installing pkgconf-pkg-config-0 100% |  98.5 KiB/s |   1.8 KiB |  00m00s
+[18/45] Installing kmod-0:34.2-6.fc45.x 100% |  11.1 MiB/s | 261.0 KiB |  00m00s
+[19/45] Installing fuse-common-0:3.18.3 100% | 285.2 KiB/s | 292.0   B |  00m00s
+[20/45] Installing fuse3-0:3.18.3-1.fc4 100% |   6.9 MiB/s | 141.5 KiB |  00m00s
+[21/45] Installing fuse-overlayfs-0:1.1 100% |   4.2 MiB/s | 141.6 KiB |  00m00s
+[22/45] Installing containers-common-5: 100% |  17.8 MiB/s | 145.6 KiB |  00m00s
+[23/45] Installing composefs-libs-0:1.0 100% |  46.9 MiB/s | 143.9 KiB |  00m00s
+[24/45] Installing libnfnetlink-0:1.0.2 100% |  25.3 MiB/s |  51.9 KiB |  00m00s
+[25/45] Installing libnetfilter_conntra 100% |  47.2 MiB/s | 145.1 KiB |  00m00s
+[26/45] Installing iptables-libs-0:1.8. 100% |  36.9 MiB/s |   1.5 MiB |  00m00s
+[27/45] Installing libedit-0:3.1-60.202 100% |  81.4 MiB/s | 250.0 KiB |  00m00s
+[28/45] Installing jansson-0:2.14-5.fc4 100% |  44.1 MiB/s |  90.3 KiB |  00m00s
+[29/45] Installing nftables-1:1.1.6-4.f 100% |  44.4 MiB/s |   1.1 MiB |  00m00s
+[30/45] Installing nftables-services-1: 100% |   2.7 MiB/s |  33.3 KiB |  00m00s
+[31/45] Installing criu-0:4.3.1-1.fc45. 100% |  48.1 MiB/s |   1.8 MiB |  00m00s
+[32/45] Installing passt-0:0^20261204.g 100% |  66.4 MiB/s |   1.7 MiB |  00m00s
+[33/45] Installing shadow-utils-subid-2 100% |   2.4 MiB/s |  51.5 KiB |  00m00s
+[34/45] Installing podman-sequoia-0:0.3 100% | 305.5 MiB/s |   7.0 MiB |  00m00s
+[35/45] Installing gpgme-0:2.3.1-1.fc45 100% |  26.8 MiB/s | 632.2 KiB |  00m00s
+[36/45] Installing aardvark-dns-2:2.1.0 100% | 222.1 MiB/s |   2.0 MiB |  00m00s
+[37/45] Installing netavark-2:2.1.0-1.f 100% | 351.6 MiB/s |  12.3 MiB |  00m00s
+[38/45] Installing containers-common-ex 100% | 121.1 KiB/s | 124.0   B |  00m00s
+[39/45] Installing catatonit-0:0.2.1-6. 100% | 130.5 MiB/s | 801.8 KiB |  00m00s
+[40/45] Installing podman-5:6.2.1-1.fc4 100% | 329.8 MiB/s |  52.8 MiB |  00m00s
+[41/45] Installing hicolor-icon-theme-0 100% |   3.0 MiB/s | 179.7 KiB |  00m00s
+[42/45] Installing distrobox-0:1.8.2.6- 100% |  17.8 MiB/s | 491.2 KiB |  00m00s
+[43/45] Installing criu-libs-0:4.3.1-1. 100% |  48.1 MiB/s |  98.6 KiB |  00m00s
+[44/45] Installing composefs-0:1.0.8-7. 100% |   7.6 MiB/s | 171.1 KiB |  00m00s
+[45/45] Installing shared-mime-info-0:2 100% |   3.4 MiB/s |   3.2 MiB |  00m01s
+Complete!
+→ exit 0 in 5467ms
+
+### [04] Check the distro package's version (try)
+$ distrobox version
+distrobox: 1.8.2.5
+→ exit 0 in 3ms
+
+### [05] Download the upstream install script (step)
+$ curl -sSfL -o /tmp/install https://raw.githubusercontent.com/89luca89/distrobox/main/install
+
+→ exit 0 in 108ms
+
+### [06] Run the install script with no options (step)
+$ sh /tmp/install --prefix /opt/dbx-default
+ Installing distrobox v1 1.8.2.6 (legacy) into /opt/dbx-default
+ Downloading source tarball...
+ Installation successful!
+ distrobox is at /opt/dbx-default/bin/distrobox
+ Note: add /opt/dbx-default/bin to your $PATH
+→ exit 0 in 738ms
+
+### [07] Check which version the default install gave (step)
+$ /opt/dbx-default/bin/distrobox version
+distrobox: 1.8.2.5
+→ exit 0 in 4ms
+
+### [08] Install distrobox 2.0.0 with --version (step)
+$ sh /tmp/install --version 2.0.0
+ Installing distrobox v2 2.0.0 for linux-amd64 into /usr/local
+ Downloading source tarball...
+ Downloading bundled binary...
+ Installation successful!
+ distrobox is at /usr/local/bin/distrobox
+→ exit 0 in 1284ms
+
+### [09] Check the installed version (step)
+$ distrobox --version
+distrobox version 2.0.0
+→ exit 0 in 5ms
+
+### [10] List the v1 compatibility links (step)
+$ bash -c ls -l /usr/local/bin/ | grep distrobox
+-rwxr-xr-x 1 root root 13434762 Dec 27 03:19 distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-assemble -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-create -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-enter -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-ephemeral -> distrobox
+-rwxr-xr-x 1 root root    22858 Dec 27 03:19 distrobox-export
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-generate-entry -> distrobox
+-rwxr-xr-x 1 root root     7073 Dec 27 03:19 distrobox-host-exec
+-rwxr-xr-x 1 root root    94105 Dec 27 03:19 distrobox-init
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-list -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-ls -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-rm -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-stop -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-upgrade -> distrobox
+→ exit 0 in 4ms
+
+### [11] Show the top-level commands (step)
+$ distrobox --help
+NAME:
+   distrobox - Use any Linux distribution inside your terminal
+
+USAGE:
+   distrobox [global options] [command [command options]]
+
+VERSION:
+   2.0.0
+
+COMMANDS:
+   assemble        
+   create          create a new distrobox container
+   enter           Enter a distrobox
+   ephemeral       create a temporary distrobox container that is automatically removed on exit
+   generate-entry  Generate or delete distrobox entries
+   list, ls        List distroboxes
+   migrate         migrate an old (v1) distrobox container to work with v2
+   rm              Remove distroboxes
+   stop            stop running distrobox containers
+   upgrade         upgrade packages inside distrobox containers
+   help, h         Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --verbose, -v  show more verbosity
+   --help, -h     show help
+   --version, -V  print the version
+→ exit 0 in 6ms
+
+### [12] Show the migrate options (step)
+$ distrobox migrate --help
+NAME:
+   distrobox migrate - migrate an old (v1) distrobox container to work with v2
+
+USAGE:
+   distrobox migrate [container-name | --all] [options]
+
+   Examples:
+       distrobox migrate my-box
+       distrobox migrate --all
+       distrobox migrate --dry-run my-box
+       distrobox migrate --force --yes my-box
+
+   Migrate containers created with distrobox v1 to work with v2.
+   This recreates the container with updated mount points for the v2 script locations.
+
+OPTIONS:
+   --all, -a      migrate all distrobox containers that need it
+   --force        skip the already-migrated check and recreate anyway
+   --dry-run, -d  print the commands that would be executed, do nothing
+   --yes, -Y      non-interactive, do not ask for confirmation
+   --root, -r     launch podman/docker/lilipod with root privileges. Note that if you need root this is the preferred
+      way over "sudo distrobox" (note: if using a program other than 'sudo' for root privileges is necessary,
+      specify it through the DBX_SUDO_PROGRAM env variable, or 'distrobox_sudo_program' config variable)
+   --help, -h  show help
+
+GLOBAL OPTIONS:
+   --verbose, -v  show more verbosity
+→ exit 0 in 6ms
+
+### [13] Run create with no container manager installed (try)
+$ distrobox create --dry-run --image debian:stable --name test
+Missing dependency: we need a container manager.
+Please install one of podman, podman-launcher, or docker.
+You can follow the documentation on:
+	man distrobox-compatibility
+or:
+	https://github.com/89luca89/distrobox/blob/main/docs/compatibility.md
+2026/12/27 03:19:10 failed to auto-detect container manager: no container manager found
+→ exit 1 in 6ms
+
+### [14] Install podman (step)
+$ pkg_install podman
+Updating and loading repositories:
+Repositories loaded.
+Package                  Arch   Version                      Repository      Size
+Installing:
+ podman                  x86_64 5:6.2.1-1.fc45               updates     52.7 MiB
+Installing dependencies:
+ aardvark-dns            x86_64 2:2.1.0-1.fc45               fedora       2.0 MiB
+ catatonit               x86_64 0:0.2.1-6.fc45               fedora     800.1 KiB
+ composefs-libs          x86_64 0:1.0.8-7.fc45               fedora     142.1 KiB
+ conmon                  x86_64 2:2.2.1-2.fc45               fedora     183.2 KiB
+ containers-common       noarch 5:0.70.0-1.fc45              updates    136.3 KiB
+ containers-common-extra noarch 5:0.70.0-1.fc45              updates      0.0   B
+ criu                    x86_64 0:4.3.1-1.fc45               updates      1.8 MiB
+ crun                    x86_64 0:1.32-1.fc45                updates    748.7 KiB
+ fuse-common             x86_64 0:3.18.3-1.fc45              fedora      38.0   B
+ fuse3                   x86_64 0:3.18.3-1.fc45              fedora     139.1 KiB
+ fuse3-libs              x86_64 0:3.18.3-1.fc45              fedora     297.8 KiB
+ gpgme                   x86_64 0:2.3.1-1.fc45               updates    629.2 KiB
+ iptables-libs           x86_64 0:1.8.13-3.fc45              fedora       1.4 MiB
+ jansson                 x86_64 0:2.14-5.fc45                fedora      89.0 KiB
+ kmod                    x86_64 0:34.2-6.fc45                fedora     255.1 KiB
+ libbsd                  x86_64 0:0.12.2-8.fc45              fedora     423.1 KiB
+ libedit                 x86_64 0:3.1-60.20260512cvs.fc45    fedora     248.3 KiB
+ libmd                   x86_64 0:1.3.0-1.fc45               updates    131.6 KiB
+ libmnl                  x86_64 0:1.0.5-10.fc45              fedora      51.0 KiB
+ libnet                  x86_64 0:1.3-8.fc45                 fedora     144.4 KiB
+ libnetfilter_conntrack  x86_64 0:1.1.1-2.fc45               fedora     143.9 KiB
+ libnfnetlink            x86_64 0:1.0.2-2.fc45               fedora      50.5 KiB
+ libnftnl                x86_64 0:1.3.1-3.fc45               fedora     237.2 KiB
+ libnl3                  x86_64 0:3.12.0-4.fc45              fedora       1.1 MiB
+ libpkgconf              x86_64 0:2.5.1-2.fc45               fedora      90.1 KiB
+ libseccomp              x86_64 0:2.6.1-3.fc45               fedora     222.2 KiB
+ netavark                x86_64 2:2.1.0-1.fc45               fedora      12.3 MiB
+ nftables                x86_64 1:1.1.6-4.fc45               fedora       1.1 MiB
+ nftables-services       noarch 1:1.1.6-4.fc45               fedora      32.1 KiB
+ passt                   x86_64 0:0^20261204.ga39d958-1.fc45 updates      1.7 MiB
+ pkgconf                 x86_64 0:2.5.1-2.fc45               fedora      92.7 KiB
+ pkgconf-m4              noarch 0:2.5.1-2.fc45               fedora      14.3 KiB
+ pkgconf-pkg-config      x86_64 0:2.5.1-2.fc45               fedora     989.0   B
+ podman-sequoia          x86_64 0:0.3.2-4.fc45               fedora       7.0 MiB
+ protobuf3-c             x86_64 0:1.5.2-52.fc45              fedora      53.7 KiB
+ shadow-utils-subid      x86_64 2:4.20.5-1.fc45              updates     50.1 KiB
+Installing weak dependencies:
+ composefs               x86_64 0:1.0.8-7.fc45               fedora     167.8 KiB
+ criu-libs               x86_64 0:4.3.1-1.fc45               updates     97.8 KiB
+ fuse-overlayfs          x86_64 0:1.17-1.fc45                fedora     140.0 KiB
+ shared-mime-info        x86_64 0:2.5.1-3.fc45               fedora       6.6 MiB
+
+Transaction Summary:
+ Installing:        41 packages
+
+Total size of inbound packages is 28 MiB. Need to download 28 MiB.
+After this operation, 93 MiB extra will be used (install 93 MiB, remove 0 B).
+[ 1/41] conmon-2:2.2.1-2.fc45.x86_64    100% | 940.1 KiB/s |  56.4 KiB |  00m00s
+[ 2/41] libseccomp-0:2.6.1-3.fc45.x86_6 100% |   2.0 MiB/s |  75.6 KiB |  00m00s
+[ 3/41] catatonit-0:0.2.1-6.fc45.x86_64 100% |   2.2 MiB/s | 336.8 KiB |  00m00s
+[ 4/41] containers-common-extra-5:0.70. 100% | 185.9 KiB/s |   9.1 KiB |  00m00s
+[ 5/41] netavark-2:2.1.0-1.fc45.x86_64  100% |  27.6 MiB/s |   3.5 MiB |  00m00s
+[ 6/41] aardvark-dns-2:2.1.0-1.fc45.x86 100% |  26.4 MiB/s | 809.6 KiB |  00m00s
+[ 7/41] containers-common-5:0.70.0-1.fc 100% | 641.4 KiB/s | 108.4 KiB |  00m00s
+[ 8/41] podman-sequoia-0:0.3.2-4.fc45.x 100% |  58.4 MiB/s |   2.4 MiB |  00m00s
+[ 9/41] shadow-utils-subid-2:4.20.5-1.f 100% | 541.4 KiB/s |  30.9 KiB |  00m00s
+[10/41] podman-5:6.2.1-1.fc45.x86_64    100% |  28.7 MiB/s |  16.5 MiB |  00m01s
+[11/41] gpgme-0:2.3.1-1.fc45.x86_64     100% | 924.3 KiB/s | 233.9 KiB |  00m00s
+[12/41] crun-0:1.32-1.fc45.x86_64       100% |   2.2 MiB/s | 332.2 KiB |  00m00s
+[13/41] nftables-1:1.1.6-4.fc45.x86_64  100% |  15.7 MiB/s | 449.1 KiB |  00m00s
+[14/41] passt-0:0^20261204.ga39d958-1.f 100% |   6.9 MiB/s | 352.8 KiB |  00m00s
+[15/41] jansson-0:2.14-5.fc45.x86_64    100% |   1.8 MiB/s |  46.9 KiB |  00m00s
+[16/41] iptables-libs-0:1.8.13-3.fc45.x 100% |   7.1 MiB/s | 405.7 KiB |  00m00s
+[17/41] libnftnl-0:1.3.1-3.fc45.x86_64  100% |   4.4 MiB/s |  89.8 KiB |  00m00s
+[18/41] libmnl-0:1.0.5-10.fc45.x86_64   100% |   1.1 MiB/s |  27.9 KiB |  00m00s
+[19/41] nftables-services-1:1.1.6-4.fc4 100% |   1.2 MiB/s |  21.3 KiB |  00m00s
+[20/41] libnetfilter_conntrack-0:1.1.1- 100% |   2.4 MiB/s |  62.2 KiB |  00m00s
+[21/41] libnfnetlink-0:1.0.2-2.fc45.x86 100% |   1.6 MiB/s |  29.2 KiB |  00m00s
+[22/41] shared-mime-info-0:2.5.1-3.fc45 100% |  16.8 MiB/s | 481.7 KiB |  00m00s
+[23/41] composefs-0:1.0.8-7.fc45.x86_64 100% |   3.1 MiB/s |  63.6 KiB |  00m00s
+[24/41] fuse-overlayfs-0:1.17-1.fc45.x8 100% |   3.5 MiB/s |  68.9 KiB |  00m00s
+[25/41] composefs-libs-0:1.0.8-7.fc45.x 100% |   2.2 MiB/s |  55.9 KiB |  00m00s
+[26/41] libedit-0:3.1-60.20260512cvs.fc 100% |   1.1 MiB/s | 110.0 KiB |  00m00s
+[27/41] fuse3-0:3.18.3-1.fc45.x86_64    100% |   3.4 MiB/s |  63.3 KiB |  00m00s
+[28/41] fuse3-libs-0:3.18.3-1.fc45.x86_ 100% |   4.0 MiB/s | 102.2 KiB |  00m00s
+[29/41] fuse-common-0:3.18.3-1.fc45.x86 100% | 447.5 KiB/s |   8.1 KiB |  00m00s
+[30/41] kmod-0:34.2-6.fc45.x86_64       100% |   2.9 MiB/s | 137.2 KiB |  00m00s
+[31/41] pkgconf-pkg-config-0:2.5.1-2.fc 100% | 380.7 KiB/s |   9.5 KiB |  00m00s
+[32/41] pkgconf-0:2.5.1-2.fc45.x86_64   100% |   2.4 MiB/s |  49.0 KiB |  00m00s
+[33/41] libpkgconf-0:2.5.1-2.fc45.x86_6 100% |   2.2 MiB/s |  42.6 KiB |  00m00s
+[34/41] pkgconf-m4-0:2.5.1-2.fc45.noarc 100% | 552.3 KiB/s |  13.8 KiB |  00m00s
+[35/41] criu-libs-0:4.3.1-1.fc45.x86_64 100% | 758.5 KiB/s |  37.2 KiB |  00m00s
+[36/41] libbsd-0:0.12.2-8.fc45.x86_64   100% |   4.6 MiB/s | 123.3 KiB |  00m00s
+[37/41] libnet-0:1.3-8.fc45.x86_64      100% |   2.4 MiB/s |  64.0 KiB |  00m00s
+[38/41] libnl3-0:3.12.0-4.fc45.x86_64   100% |  13.6 MiB/s | 377.3 KiB |  00m00s
+[39/41] protobuf3-c-0:1.5.2-52.fc45.x86 100% |   1.3 MiB/s |  33.2 KiB |  00m00s
+[40/41] libmd-0:1.3.0-1.fc45.x86_64     100% |   1.2 MiB/s |  56.8 KiB |  00m00s
+[41/41] criu-0:4.3.1-1.fc45.x86_64      100% |   5.5 MiB/s | 669.4 KiB |  00m00s
+--------------------------------------------------------------------------------
+[41/41] Total                           100% |  14.8 MiB/s |  28.3 MiB |  00m02s
+Running transaction
+[ 1/43] Verify package files            100% | 390.0   B/s |  41.0   B |  00m00s
+[ 2/43] Prepare transaction             100% |   1.0 KiB/s |  41.0   B |  00m00s
+[ 3/43] Installing libmnl-0:1.0.5-10.fc 100% |  17.0 MiB/s |  52.4 KiB |  00m00s
+[ 4/43] Installing libseccomp-0:2.6.1-3 100% | 109.4 MiB/s | 224.0 KiB |  00m00s
+[ 5/43] Installing protobuf3-c-0:1.5.2- 100% |  27.0 MiB/s |  55.2 KiB |  00m00s
+[ 6/43] Installing fuse3-libs-0:3.18.3- 100% |  97.3 MiB/s | 298.9 KiB |  00m00s
+[ 7/43] Installing conmon-2:2.2.1-2.fc4 100% |   9.0 MiB/s | 184.6 KiB |  00m00s
+[ 8/43] Installing crun-0:1.32-1.fc45.x 100% |  33.3 MiB/s | 749.9 KiB |  00m00s
+[ 9/43] Installing libnftnl-0:1.3.1-3.f 100% | 116.4 MiB/s | 238.3 KiB |  00m00s
+[10/43] Installing libmd-0:1.3.0-1.fc45 100% |  65.1 MiB/s | 133.2 KiB |  00m00s
+[11/43] Installing libbsd-0:0.12.2-8.fc 100% | 138.2 MiB/s | 424.6 KiB |  00m00s
+[12/43] Installing libnl3-0:3.12.0-4.fc 100% | 133.8 MiB/s |   1.1 MiB |  00m00s
+[13/43] Installing libnet-0:1.3-8.fc45. 100% |  71.2 MiB/s | 145.9 KiB |  00m00s
+[14/43] Installing libpkgconf-0:2.5.1-2 100% |  44.6 MiB/s |  91.3 KiB |  00m00s
+[15/43] Installing pkgconf-0:2.5.1-2.fc 100% |   4.7 MiB/s |  95.2 KiB |  00m00s
+[16/43] Installing pkgconf-m4-0:2.5.1-2 100% |  14.4 MiB/s |  14.7 KiB |  00m00s
+[17/43] Installing pkgconf-pkg-config-0 100% |  98.5 KiB/s |   1.8 KiB |  00m00s
+[18/43] Installing kmod-0:34.2-6.fc45.x 100% |  11.6 MiB/s | 261.0 KiB |  00m00s
+[19/43] Installing fuse-common-0:3.18.3 100% | 142.6 KiB/s | 292.0   B |  00m00s
+[20/43] Installing fuse3-0:3.18.3-1.fc4 100% |   6.3 MiB/s | 141.5 KiB |  00m00s
+[21/43] Installing fuse-overlayfs-0:1.1 100% |   4.3 MiB/s | 141.6 KiB |  00m00s
+[22/43] Installing containers-common-5: 100% |  20.3 MiB/s | 145.6 KiB |  00m00s
+[23/43] Installing composefs-libs-0:1.0 100% |  46.9 MiB/s | 143.9 KiB |  00m00s
+[24/43] Installing libnfnetlink-0:1.0.2 100% |  25.3 MiB/s |  51.9 KiB |  00m00s
+[25/43] Installing libnetfilter_conntra 100% |  47.2 MiB/s | 145.1 KiB |  00m00s
+[26/43] Installing iptables-libs-0:1.8. 100% |  41.0 MiB/s |   1.5 MiB |  00m00s
+[27/43] Installing libedit-0:3.1-60.202 100% |  81.4 MiB/s | 250.0 KiB |  00m00s
+[28/43] Installing jansson-0:2.14-5.fc4 100% |  44.1 MiB/s |  90.3 KiB |  00m00s
+[29/43] Installing nftables-1:1.1.6-4.f 100% |  42.6 MiB/s |   1.1 MiB |  00m00s
+[30/43] Installing nftables-services-1: 100% |   2.5 MiB/s |  33.3 KiB |  00m00s
+[31/43] Installing criu-0:4.3.1-1.fc45. 100% |  48.1 MiB/s |   1.8 MiB |  00m00s
+[32/43] Installing passt-0:0^20261204.g 100% |  69.1 MiB/s |   1.7 MiB |  00m00s
+[33/43] Installing shadow-utils-subid-2 100% |   2.5 MiB/s |  51.5 KiB |  00m00s
+[34/43] Installing podman-sequoia-0:0.3 100% | 292.8 MiB/s |   7.0 MiB |  00m00s
+[35/43] Installing gpgme-0:2.3.1-1.fc45 100% |  28.1 MiB/s | 632.2 KiB |  00m00s
+[36/43] Installing aardvark-dns-2:2.1.0 100% | 222.1 MiB/s |   2.0 MiB |  00m00s
+[37/43] Installing netavark-2:2.1.0-1.f 100% | 315.6 MiB/s |  12.3 MiB |  00m00s
+[38/43] Installing containers-common-ex 100% | 121.1 KiB/s | 124.0   B |  00m00s
+[39/43] Installing catatonit-0:0.2.1-6. 100% | 130.5 MiB/s | 801.8 KiB |  00m00s
+[40/43] Installing podman-5:6.2.1-1.fc4 100% | 331.9 MiB/s |  52.8 MiB |  00m00s
+[41/43] Installing criu-libs-0:4.3.1-1. 100% |  48.1 MiB/s |  98.6 KiB |  00m00s
+[42/43] Installing composefs-0:1.0.8-7. 100% |   8.0 MiB/s | 171.1 KiB |  00m00s
+[43/43] Installing shared-mime-info-0:2 100% |   4.2 MiB/s |   3.2 MiB |  00m01s
+Complete!
+→ exit 0 in 4507ms
+
+### [15] Print the create command without running it (step)
+$ distrobox create --dry-run --image debian:stable --name test
+sudo podman pull debian:stable
+Creating 'test' using image debian:stable	sudo podman create --hostname 3584ced879d9 --name test --privileged --security-opt label=disable --security-opt apparmor=unconfined --pids-limit=-1 --user root:root --ipc host --network host --pid host --label manager=distrobox --label distrobox.unshare_groups=0 --label distrobox.version=2 --env SHELL=bash --env HOME=/github/home --env container=podman --env TERMINFO_DIRS=/usr/share/terminfo:/run/host/usr/share/terminfo --env CONTAINER_ID=test --volume /tmp:/tmp:rslave --volume /usr/local/bin/distrobox-export:/usr/bin/distrobox-export:ro --volume /usr/local/bin/distrobox-host-exec:/usr/bin/distrobox-host-exec:ro --volume /github/home:/github/home:rslave --volume /:/run/host/:rslave --volume /dev:/dev:rslave --volume /sys:/sys:rslave --volume /dev/pts --volume /dev/null:/dev/ptmx --volume /var/log/journal --volume /run/user/0:/run/user/0:rslave --volume /etc/hosts:/etc/hosts:ro --volume /etc/resolv.conf:/etc/resolv.conf:ro --volume /etc/hostname:/etc/hostname:ro --runtime=crun --annotation run.oci.keep_original_groups=1 --ulimit host --volume /usr/local/bin/distrobox-init:/usr/bin/entrypoint:ro --entrypoint /usr/bin/entrypoint debian:stable --verbose --name root --user 0 --group 0 --home /github/home --init 0 --nvidia 0 --pre-init-hooks  --additional-packages  -- 
+[32m[ OK ] [0m
+→ exit 0 in 44ms
+
+### [16] Show the first images in the compatibility list (step)
+$ bash -c distrobox create --compatibility | head -n 10
+cgr.dev/chainguard/wolfi-base:latest
+container-registry.oracle.com/os/oraclelinux:10
+container-registry.oracle.com/os/oraclelinux:10-slim
+container-registry.oracle.com/os/oraclelinux:8
+container-registry.oracle.com/os/oraclelinux:8-slim
+container-registry.oracle.com/os/oraclelinux:9
+container-registry.oracle.com/os/oraclelinux:9-slim
+docker.io/blackarchlinux/blackarch:latest
+docker.io/chimeralinux/chimera:latest
+docker.io/gentoo/stage3:latest
+→ exit 0 in 170ms
+
+### [17] Create a real distrobox with podman (try)
+$ distrobox create --yes --image docker.io/library/alpine:latest --name labbox
+time="2026-12-27T03:19:15Z" level=warning msg="\"/\" is not a shared mount, this could cause issues or missing mounts with rootless containers"
+cannot clone: Operation not permitted
+Error: cannot re-exec process
+2026/12/27 03:19:15 create command failed: failed to pull image 'docker.io/library/alpine:latest': command execution failed: time="2026-12-27T03:19:15Z" level=warning msg="\"/\" is not a shared mount, this could cause issues or missing mounts with rootless containers"
+cannot clone: Operation not permitted
+Error: cannot re-exec process
+→ exit 1 in 104ms
+
+### [18] Run a command inside it (try)
+$ distrobox enter labbox -- cat /etc/os-release
+Create it now, out of image registry.fedoraproject.org/fedora-toolbox:latest? [Y/n] Creating the container labbox
+time="2026-12-27T03:19:15Z" level=warning msg="\"/\" is not a shared mount, this could cause issues or missing mounts with rootless containers"
+cannot clone: Operation not permitted
+Error: cannot re-exec process
+2026/12/27 03:19:15 failed to create container labbox: failed to pull image 'registry.fedoraproject.org/fedora-toolbox:latest': command execution failed: time="2026-12-27T03:19:15Z" level=warning msg="\"/\" is not a shared mount, this could cause issues or missing mounts with rootless containers"
+cannot clone: Operation not permitted
+Error: cannot re-exec process
+→ exit 1 in 133ms
+
+### [19] Preview a migration of every container (try)
+$ distrobox migrate --all --dry-run
+2026/12/27 03:19:15 failed to execute migrate command: failed to list containers: failed while listing containers: command execution failed: time="2026-12-27T03:19:15Z" level=warning msg="\"/\" is not a shared mount, this could cause issues or missing mounts with rootless containers"
+cannot clone: Operation not permitted
+Error: cannot re-exec process
+→ exit 1 in 39ms

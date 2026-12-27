@@ -1,0 +1,145 @@
+---
+title: "Distrobox 2.0 is out: how to upgrade, and why the usual install command still gives you 1.8"
+deck: "The container tool is now a single Go binary, and your old containers keep working. But only Arch ships it so far, and the upstream one-liner still installs the old version unless you ask for 2.0.0."
+date: 2026-12-27
+section: guides
+level: intermediate
+tags: [distrobox, containers, podman, command-line]
+verdict: works
+testedOn:
+  - { distro: Fedora, version: "45", verdict: works }
+  - { distro: Ubuntu, version: "26.04", verdict: works }
+  - { distro: Debian, version: "13", verdict: works }
+  - { distro: Arch, version: "rolling", verdict: works }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/52049653167
+image: /images/distrobox-2-upgrade/cover.jpg
+imageAlt: ""
+reviewerNote: "Release details match the project's 2.0.0 notes on GitHub and the reports from Linuxiac, Phoronix and Debugpoint, all from 25 December 2026. Every install and version step passed in the lab on Fedora 45, Ubuntu 26.04, Debian 13 and Arch; its containers can't start containers of their own, so the create, enter and migrate steps are taken from the project's documentation and built-in help rather than a test run."
+draft: true
+---
+
+[Distrobox](https://distrobox.it/) 2.0 was released on 25 December 2026, after five release candidates. Distrobox lets you run another distro's userland in a container that shares your home folder, so you can use Ubuntu packages on Fedora or the AUR on Debian. Version 2.0 is a full rewrite: the old collection of POSIX shell scripts has become one `distrobox` program written in Go, with `create`, `enter`, `assemble` and the rest as subcommands.
+
+The project says command-line options, config files and `assemble` manifests work exactly as before, and that containers made with 1.x keep working. There is a new `distrobox migrate` command to move old containers to the 2.0 layout.
+
+We installed 2.0.0 in clean Fedora 45, Ubuntu 26.04, Debian 13 and Arch containers on 27 December 2026. It installed and ran on all four, but we found two things that will trip people up: only Arch ships 2.0 so far, and the install one-liner most guides show still installs version 1.8.
+
+## What's new in 2.0
+
+- **One binary.** `distrobox create`, `distrobox enter` and friends are now subcommands of a single Go program. The old names such as `distrobox-enter` still work, so desktop shortcuts and scripts made by 1.x don't break.
+- **`distrobox migrate`.** Moves a 1.x container to the new layout, one at a time or all at once.
+- **Container managers.** Podman, Docker and podman-launcher are supported, and Distrobox picks whichever one it finds.
+- **GPUs.** Better integration with NVIDIA drivers and AMD's ROCm compute stack. The project now tests NVIDIA GPUs inside virtual machines as part of its test suite.
+- **Completions.** Tab completion for bash and zsh ships as one file per shell.
+- **`create --compatibility`.** Prints the list of container images the project supports, without creating anything.
+
+## Step 1: check what your distro ships
+
+Our lab installed the `distrobox` package from each distro's own repositories. Only Arch has 2.0 yet:
+
+| Distro | Package version | Version it reports |
+| --- | --- | --- |
+| Arch (rolling) | 2.0.0-2 | 2.0.0 |
+| Fedora 45 | 1.8.2.6 | 1.8.2.5 |
+| Ubuntu 26.04 | 1.8.2.4 | 1.8.2.4 |
+| Debian 13 | 1.8.1.2 | 1.8.1.2 |
+
+Fedora's 1.8.2.6 package reports itself as 1.8.2.5, and so did the upstream 1.8.2.6 install in our test. It's 1.x either way.
+
+One small catch when checking: the 1.x habit of running `distrobox version` doesn't work any more. On Arch's 2.0 package it printed `No help topic for 'version'` and exited with code 3. Use the flag instead, which works on both versions:
+
+```bash
+$ distrobox --version
+distrobox version 2.0.0
+```
+
+On Arch, a normal `sudo pacman -Syu` gets you 2.0. On the other three, you either wait for your distro to package it or install it from upstream, as below.
+
+<Shot src="/images/distrobox-2-upgrade/upgrade-paths.png" alt="Chart: on Arch, update with pacman; on Fedora, Ubuntu or Debian, wait for the package or install 2.0.0 from upstream with --version 2.0.0; have 1.x containers, preview with distrobox migrate --all --dry-run; copy-pasting the old one-liner gives you 1.8.2.6." caption="Which upgrade path fits you" />
+
+## Step 2: install 2.0.0 from upstream (the right way)
+
+Distrobox's website still gives this one-liner:
+
+```bash
+$ curl -s https://raw.githubusercontent.com/89luca89/distrobox/main/install | sudo sh
+```
+
+On all four distros, that installed **1.8.2.6**, not 2.0:
+
+```bash
+ Installing distrobox v1 1.8.2.6 (legacy) into /usr/local
+```
+
+That's on purpose. The install script on 27 December 2026 still treats v1 as the default "recommended for production" and only installs v2 when you ask for it. Its `--v2` option without a version picks the last release candidate (`2.0.0-rc.4`), not the final release. To get the final release, name the version:
+
+```bash
+$ curl -s https://raw.githubusercontent.com/89luca89/distrobox/main/install | sudo sh -s -- --version 2.0.0
+ Installing distrobox v2 2.0.0 for linux-amd64 into /usr/local
+ Downloading source tarball...
+ Downloading bundled binary...
+ Installation successful!
+$ distrobox --version
+distrobox version 2.0.0
+```
+
+This passed on Fedora 45, Ubuntu 26.04, Debian 13 and Arch. To install just for your user without sudo, add a prefix and make sure `~/.local/bin` is on your `PATH`:
+
+```bash
+$ curl -s https://raw.githubusercontent.com/89luca89/distrobox/main/install | sh -s -- --prefix ~/.local --version 2.0.0
+```
+
+The prebuilt binary only exists for 64-bit x86 (`amd64`) and 64-bit ARM (`arm64`). If you already have the distro package installed, remove it first so you don't end up with two versions on your `PATH`.
+
+The script also puts the old command names in place as links to the new binary. Our lab saw `distrobox-create`, `distrobox-enter`, `distrobox-rm` and the rest in `/usr/local/bin` pointing at `distrobox`, plus the three helper scripts that run inside containers (`distrobox-init`, `distrobox-export` and `distrobox-host-exec`).
+
+## Step 3: you still need Podman or Docker
+
+Distrobox is a wrapper; it does nothing without a container manager. In the lab, 2.0 refused to run even a dry run until one was installed:
+
+```bash
+$ distrobox create --dry-run --image debian:stable --name test
+Missing dependency: we need a container manager.
+Please install one of podman, podman-launcher, or docker.
+```
+
+Fedora's, Ubuntu's and Debian's distrobox packages pull in Podman for you. Arch only lists Docker and Podman as optional, so install one yourself (`sudo pacman -S podman`).
+
+With Podman in place, `--dry-run` prints the full `podman create` command without running it. That's a handy way to see what a new container will mount. The command 2.0 generates labels the container `distrobox.version=2`, which is how it tells new containers from old ones.
+
+## Step 4: migrate your 1.x containers
+
+Containers you made with 1.x keep working with 2.0, so there's no rush. When you're ready, `distrobox migrate` moves them to the new layout. Its built-in help says it "recreates the container with updated mount points for the v2 script locations", so preview first:
+
+```bash
+$ distrobox migrate --dry-run my-box     # print what it would run, change nothing
+$ distrobox migrate my-box               # migrate one container
+$ distrobox migrate --all                # migrate every container that needs it
+```
+
+Other options from `distrobox migrate --help`:
+
+- `--yes` (`-Y`): don't ask for confirmation, for scripts.
+- `--force`: recreate the container even if it already looks migrated.
+- `--root` (`-r`): for rootful containers. The help says to use this rather than `sudo distrobox`.
+
+Because migration recreates the container, keep anything important in your home folder, which Distrobox shares with the host by default, rather than elsewhere inside the container. Then check the `--dry-run` output before you run it for real.
+
+## If it goes wrong
+
+- **`distrobox --version` still says 1.8.** You ran the plain one-liner, or an older copy comes first on your `PATH`. Run `which -a distrobox`, remove the old one, and reinstall with `--version 2.0.0`.
+- **`No help topic for 'version'`.** You're on 2.0 and used the 1.x command. Use `distrobox --version`.
+- **"Missing dependency: we need a container manager".** Install Podman or Docker. With Docker, your user needs to be able to run it without sudo.
+- **You want 1.8 back.** Run the plain one-liner again, which installs 1.8.2.6, or reinstall your distro's package. Remove the 2.0 copy first with the project's `uninstall` script, which sits next to `install` in the repository.
+
+## What the lab couldn't test
+
+Our test containers can't start containers of their own, so we couldn't create a real box, enter it or migrate one. Every attempt stopped at the container manager. On Fedora, Podman couldn't start inside the CI container. On the others, Distrobox stopped earlier: run as root, it calls Podman through `sudo`, and these minimal images don't include it. The create, enter and migrate steps above come from the 2.0 release notes and the program's own help, not from a test run. The full logs are linked at the top of this post.
+
+## Should you upgrade now?
+
+**On Arch:** you probably already have it. Check with `distrobox --version`, and migrate your containers when convenient.
+
+**On Fedora, Ubuntu or Debian with working boxes:** nothing forces you to move. Waiting for your distro's package is the low-effort choice, and your containers will keep working when it arrives.
+
+**If you want it today:** install with `--version 2.0.0` as shown above, check the version, then preview a migration with `distrobox migrate --all --dry-run` before running it for real.

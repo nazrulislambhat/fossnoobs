@@ -1,0 +1,818 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [850 kB]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1073 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [977 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1345 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [40.9 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1023 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Fetched 29.2 MB in 3s (10.9 MB/s)
+Reading package lists...
+→ exit 0 in 3779ms
+
+### [02] Install curl, tar and certificates (step)
+$ pkg_install curl tar ca-certificates
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following additional packages will be installed:
+  libbrotli1 libcurl4t64 libffi8 libgnutls30t64 libgssapi-krb5-2
+  libhogweed6t64 libidn2-0 libk5crypto3 libkeyutils1 libkrb5-3 libkrb5support0
+  libldap-common libldap2 libnettle8t64 libnghttp2-14 libp11-kit0 libpsl5t64
+  librtmp1 libsasl2-2 libsasl2-modules-db libssh2-1t64 libssl3t64 libtasn1-6
+  libunistring5 openssl openssl-provider-legacy
+Suggested packages:
+  gnutls-bin krb5-doc krb5-user
+Recommended packages:
+  bash-completion krb5-locales publicsuffix libsasl2-modules
+The following NEW packages will be installed:
+  ca-certificates curl libbrotli1 libcurl4t64 libffi8 libgnutls30t64
+  libgssapi-krb5-2 libhogweed6t64 libidn2-0 libk5crypto3 libkeyutils1
+  libkrb5-3 libkrb5support0 libldap-common libldap2 libnettle8t64
+  libnghttp2-14 libp11-kit0 libpsl5t64 librtmp1 libsasl2-2 libsasl2-modules-db
+  libssh2-1t64 libtasn1-6 libunistring5 openssl
+The following packages will be upgraded:
+  libssl3t64 openssl-provider-legacy tar
+3 upgraded, 26 newly installed, 0 to remove and 23 not upgraded.
+Need to get 8821 kB of archives.
+After this operation, 17.1 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 tar amd64 1.35+dfsg-4ubuntu0.5 [260 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 openssl-provider-legacy amd64 3.5.5-1ubuntu3.8 [39.7 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libssl3t64 amd64 3.5.5-1ubuntu3.8 [2368 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 openssl amd64 3.5.5-1ubuntu3.8 [1243 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 ca-certificates all 20261130ubuntu0.26.04.1 [131 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 libffi8 amd64 3.5.2-4 [26.3 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/main amd64 libnettle8t64 amd64 3.10.2-1 [185 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 libhogweed6t64 amd64 3.10.2-1 [201 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute/main amd64 libunistring5 amd64 1.3-2build1 [610 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 libidn2-0 amd64 2.3.8-4build1 [67.6 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 libp11-kit0 amd64 0.26.2-2 [313 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/main amd64 libtasn1-6 amd64 4.21.0-2 [45.3 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libgnutls30t64 amd64 3.8.12-2ubuntu1.1 [1029 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libkrb5support0 amd64 1.22.1-2ubuntu4.4 [35.1 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libk5crypto3 amd64 1.22.1-2ubuntu4.4 [82.0 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute/main amd64 libkeyutils1 amd64 1.6.3-6ubuntu3 [10.6 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libkrb5-3 amd64 1.22.1-2ubuntu4.4 [361 kB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libgssapi-krb5-2 amd64 1.22.1-2ubuntu4.4 [147 kB]
+Get:19 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libnghttp2-14 amd64 1.68.0-2ubuntu0.3 [71.2 kB]
+Get:20 http://archive.ubuntu.com/ubuntu resolute/main amd64 libpsl5t64 amd64 0.21.2-1.1build2 [59.5 kB]
+Get:21 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libbrotli1 amd64 1.2.0-3ubuntu0.1 [343 kB]
+Get:22 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9ubuntu3.1 [18.5 kB]
+Get:23 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9ubuntu3.1 [54.0 kB]
+Get:24 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libldap-common all 2.6.13+dfsg-0ubuntu0.26.04.1 [25.8 kB]
+Get:25 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libldap2 amd64 2.6.13+dfsg-0ubuntu0.26.04.1 [194 kB]
+Get:26 http://archive.ubuntu.com/ubuntu resolute/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-3 [59.0 kB]
+Get:27 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libssh2-1t64 amd64 1.11.1-1ubuntu0.26.04.4 [138 kB]
+Get:28 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libcurl4t64 amd64 8.18.0-1ubuntu2.9 [431 kB]
+Get:29 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 curl amd64 8.18.0-1ubuntu2.9 [272 kB]
+Preconfiguring packages ...
+Fetched 8821 kB in 2s (5841 kB/s)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7789 files and directories currently installed.)
+Preparing to unpack .../tar_1.35+dfsg-4ubuntu0.5_amd64.deb ...
+Unpacking tar (1.35+dfsg-4ubuntu0.5) over (1.35+dfsg-4ubuntu0.4) ...
+Setting up tar (1.35+dfsg-4ubuntu0.5) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7789 files and directories currently installed.)
+Preparing to unpack .../openssl-provider-legacy_3.5.5-1ubuntu3.8_amd64.deb ...
+Unpacking openssl-provider-legacy (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+Setting up openssl-provider-legacy (3.5.5-1ubuntu3.8) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7789 files and directories currently installed.)
+Preparing to unpack .../libssl3t64_3.5.5-1ubuntu3.8_amd64.deb ...
+Unpacking libssl3t64:amd64 (3.5.5-1ubuntu3.8) over (3.5.5-1ubuntu3.7) ...
+Setting up libssl3t64:amd64 (3.5.5-1ubuntu3.8) ...
+Selecting previously unselected package openssl.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 7789 files and directories currently installed.)
+Preparing to unpack .../00-openssl_3.5.5-1ubuntu3.8_amd64.deb ...
+Unpacking openssl (3.5.5-1ubuntu3.8) ...
+Selecting previously unselected package ca-certificates.
+Preparing to unpack .../01-ca-certificates_20261130ubuntu0.26.04.1_all.deb ...
+Unpacking ca-certificates (20261130ubuntu0.26.04.1) ...
+Selecting previously unselected package libffi8:amd64.
+Preparing to unpack .../02-libffi8_3.5.2-4_amd64.deb ...
+Unpacking libffi8:amd64 (3.5.2-4) ...
+Selecting previously unselected package libnettle8t64:amd64.
+Preparing to unpack .../03-libnettle8t64_3.10.2-1_amd64.deb ...
+Unpacking libnettle8t64:amd64 (3.10.2-1) ...
+Selecting previously unselected package libhogweed6t64:amd64.
+Preparing to unpack .../04-libhogweed6t64_3.10.2-1_amd64.deb ...
+Unpacking libhogweed6t64:amd64 (3.10.2-1) ...
+Selecting previously unselected package libunistring5:amd64.
+Preparing to unpack .../05-libunistring5_1.3-2build1_amd64.deb ...
+Unpacking libunistring5:amd64 (1.3-2build1) ...
+Selecting previously unselected package libidn2-0:amd64.
+Preparing to unpack .../06-libidn2-0_2.3.8-4build1_amd64.deb ...
+Unpacking libidn2-0:amd64 (2.3.8-4build1) ...
+Selecting previously unselected package libp11-kit0:amd64.
+Preparing to unpack .../07-libp11-kit0_0.26.2-2_amd64.deb ...
+Unpacking libp11-kit0:amd64 (0.26.2-2) ...
+Selecting previously unselected package libtasn1-6:amd64.
+Preparing to unpack .../08-libtasn1-6_4.21.0-2_amd64.deb ...
+Unpacking libtasn1-6:amd64 (4.21.0-2) ...
+Selecting previously unselected package libgnutls30t64:amd64.
+Preparing to unpack .../09-libgnutls30t64_3.8.12-2ubuntu1.1_amd64.deb ...
+Unpacking libgnutls30t64:amd64 (3.8.12-2ubuntu1.1) ...
+Selecting previously unselected package libkrb5support0:amd64.
+Preparing to unpack .../10-libkrb5support0_1.22.1-2ubuntu4.4_amd64.deb ...
+Unpacking libkrb5support0:amd64 (1.22.1-2ubuntu4.4) ...
+Selecting previously unselected package libk5crypto3:amd64.
+Preparing to unpack .../11-libk5crypto3_1.22.1-2ubuntu4.4_amd64.deb ...
+Unpacking libk5crypto3:amd64 (1.22.1-2ubuntu4.4) ...
+Selecting previously unselected package libkeyutils1:amd64.
+Preparing to unpack .../12-libkeyutils1_1.6.3-6ubuntu3_amd64.deb ...
+Unpacking libkeyutils1:amd64 (1.6.3-6ubuntu3) ...
+Selecting previously unselected package libkrb5-3:amd64.
+Preparing to unpack .../13-libkrb5-3_1.22.1-2ubuntu4.4_amd64.deb ...
+Unpacking libkrb5-3:amd64 (1.22.1-2ubuntu4.4) ...
+Selecting previously unselected package libgssapi-krb5-2:amd64.
+Preparing to unpack .../14-libgssapi-krb5-2_1.22.1-2ubuntu4.4_amd64.deb ...
+Unpacking libgssapi-krb5-2:amd64 (1.22.1-2ubuntu4.4) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../15-libnghttp2-14_1.68.0-2ubuntu0.3_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.68.0-2ubuntu0.3) ...
+Selecting previously unselected package libpsl5t64:amd64.
+Preparing to unpack .../16-libpsl5t64_0.21.2-1.1build2_amd64.deb ...
+Unpacking libpsl5t64:amd64 (0.21.2-1.1build2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../17-libbrotli1_1.2.0-3ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.2.0-3ubuntu0.1) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../18-libsasl2-modules-db_2.1.28+dfsg1-9ubuntu3.1_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../19-libsasl2-2_2.1.28+dfsg1-9ubuntu3.1_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../20-libldap-common_2.6.13+dfsg-0ubuntu0.26.04.1_all.deb ...
+Unpacking libldap-common (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+Selecting previously unselected package libldap2:amd64.
+Preparing to unpack .../21-libldap2_2.6.13+dfsg-0ubuntu0.26.04.1_amd64.deb ...
+Unpacking libldap2:amd64 (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../22-librtmp1_2.4+20151223.gitfa8646d.1-3_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-3) ...
+Selecting previously unselected package libssh2-1t64:amd64.
+Preparing to unpack .../23-libssh2-1t64_1.11.1-1ubuntu0.26.04.4_amd64.deb ...
+Unpacking libssh2-1t64:amd64 (1.11.1-1ubuntu0.26.04.4) ...
+Selecting previously unselected package libcurl4t64:amd64.
+Preparing to unpack .../24-libcurl4t64_8.18.0-1ubuntu2.9_amd64.deb ...
+Unpacking libcurl4t64:amd64 (8.18.0-1ubuntu2.9) ...
+Selecting previously unselected package curl.
+Preparing to unpack .../25-curl_8.18.0-1ubuntu2.9_amd64.deb ...
+Unpacking curl (8.18.0-1ubuntu2.9) ...
+Setting up libkeyutils1:amd64 (1.6.3-6ubuntu3) ...
+Setting up libbrotli1:amd64 (1.2.0-3ubuntu0.1) ...
+Setting up libnghttp2-14:amd64 (1.68.0-2ubuntu0.3) ...
+Setting up libldap-common (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+Setting up libkrb5support0:amd64 (1.22.1-2ubuntu4.4) ...
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+Setting up libnettle8t64:amd64 (3.10.2-1) ...
+Setting up libunistring5:amd64 (1.3-2build1) ...
+Setting up libk5crypto3:amd64 (1.22.1-2ubuntu4.4) ...
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
+Setting up libffi8:amd64 (3.5.2-4) ...
+Setting up libhogweed6t64:amd64 (3.10.2-1) ...
+Setting up libtasn1-6:amd64 (4.21.0-2) ...
+Setting up libkrb5-3:amd64 (1.22.1-2ubuntu4.4) ...
+Setting up libssh2-1t64:amd64 (1.11.1-1ubuntu0.26.04.4) ...
+Setting up openssl (3.5.5-1ubuntu3.8) ...
+Setting up libldap2:amd64 (2.6.13+dfsg-0ubuntu0.26.04.1) ...
+Setting up libidn2-0:amd64 (2.3.8-4build1) ...
+Setting up ca-certificates (20261130ubuntu0.26.04.1) ...
+Updating certificates in /etc/ssl/certs...
+112 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+Setting up libp11-kit0:amd64 (0.26.2-2) ...
+Setting up libgssapi-krb5-2:amd64 (1.22.1-2ubuntu4.4) ...
+Setting up libgnutls30t64:amd64 (3.8.12-2ubuntu1.1) ...
+Setting up libpsl5t64:amd64 (0.21.2-1.1build2) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-3) ...
+Setting up libcurl4t64:amd64 (8.18.0-1ubuntu2.9) ...
+Setting up curl (8.18.0-1ubuntu2.9) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+→ exit 0 in 6650ms
+
+### [03] Install distrobox from the distro repos (try)
+$ pkg_install distrobox
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following additional packages will be installed:
+  adduser conmon crun dirmngr gcc-16-base gnupg
+  golang-github-containers-common golang-github-containers-image gpg gpg-agent
+  gpgconf gpgsm libassuan9 libatomic1 libcap2 libgcc-s1 libglib2.0-0t64
+  libgpgme45 libksba8 libnpth0t64 libreadline8t64 libsqlite3-0 libstdc++6
+  libsubid5 libyajl2 login.defs netavark passwd pinentry-curses podman
+  readline-common uidmap
+Suggested packages:
+  liblocale-gettext-perl perl cron quota ecryptfs-utils libwasmedge0
+  dbus-user-session libpam-systemd pinentry-gnome3 tor gpg-wks-server
+  parcimonie xloadimage scdaemon tpm2daemon low-memory-monitor pinentry-doc
+  containernetworking-plugins docker-compose iptables readline-doc
+Recommended packages:
+  libcriu2 gnupg-l10n gnupg-utils gpg-wks-client libglib2.0-data
+  shared-mime-info xdg-user-dirs aardvark-dns nftables buildah catatonit
+  | tini | dumb-init containers-storage criu dbus-user-session passt
+  slirp4netns
+The following NEW packages will be installed:
+  adduser conmon crun dirmngr distrobox gnupg golang-github-containers-common
+  golang-github-containers-image gpg gpg-agent gpgconf gpgsm libassuan9
+  libatomic1 libcap2 libglib2.0-0t64 libgpgme45 libksba8 libnpth0t64
+  libreadline8t64 libsqlite3-0 libsubid5 libyajl2 netavark pinentry-curses
+  podman readline-common uidmap
+The following packages will be upgraded:
+  gcc-16-base libgcc-s1 libstdc++6 login.defs passwd
+5 upgraded, 28 newly installed, 0 to remove and 18 not upgraded.
+Need to get 38.6 MB of archives.
+After this operation, 119 MB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 gcc-16-base amd64 16-20260322-1ubuntu1.1 [38.4 kB]
+Get:2 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libstdc++6 amd64 16-20260322-1ubuntu1.1 [843 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libgcc-s1 amd64 16-20260322-1ubuntu1.1 [80.3 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 login.defs all 1:4.17.4-2ubuntu3.2 [61.2 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 passwd amd64 1:4.17.4-2ubuntu3.2 [1133 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/main amd64 adduser all 3.153ubuntu1 [194 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libatomic1 amd64 16-20260322-1ubuntu1.1 [11.4 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 libcap2 amd64 1:2.75-10ubuntu2 [29.3 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libglib2.0-0t64 amd64 2.88.0-1ubuntu0.1 [1598 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute/main amd64 readline-common all 8.3-4 [61.5 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 libreadline8t64 amd64 8.3-4 [164 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libsqlite3-0 amd64 3.46.1-9ubuntu0.5 [720 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute/universe amd64 conmon amd64 2.1.13+ds1-2 [36.7 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute/main amd64 libyajl2 amd64 2.1.0-5.1 [20.9 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute/universe amd64 crun amd64 1.21-1ubuntu3 [455 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute/main amd64 libassuan9 amd64 3.0.2-2build1 [41.3 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 gpgconf amd64 2.4.8-4ubuntu3.2 [107 kB]
+Get:18 http://archive.ubuntu.com/ubuntu resolute/main amd64 libksba8 amd64 1.6.7-2build1 [125 kB]
+Get:19 http://archive.ubuntu.com/ubuntu resolute/main amd64 libnpth0t64 amd64 1.8-3build1 [9302 B]
+Get:20 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 dirmngr amd64 2.4.8-4ubuntu3.2 [327 kB]
+Get:21 http://archive.ubuntu.com/ubuntu resolute/universe amd64 netavark amd64 1.16.1-3.1 [4832 kB]
+Get:22 http://archive.ubuntu.com/ubuntu resolute/universe amd64 golang-github-containers-image all 5.38.0+ds2-2 [34.7 kB]
+Get:23 http://archive.ubuntu.com/ubuntu resolute/universe amd64 golang-github-containers-common all 0.66.0+ds2-3 [46.4 kB]
+Get:24 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 gpg amd64 2.4.8-4ubuntu3.2 [637 kB]
+Get:25 http://archive.ubuntu.com/ubuntu resolute/main amd64 pinentry-curses amd64 1.3.2-3ubuntu1 [41.1 kB]
+Get:26 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 gpg-agent amd64 2.4.8-4ubuntu3.2 [236 kB]
+Get:27 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 gpgsm amd64 2.4.8-4ubuntu3.2 [239 kB]
+Get:28 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 gnupg all 2.4.8-4ubuntu3.2 [311 kB]
+Get:29 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libgpgme45 amd64 2.0.1-2ubuntu0.1 [140 kB]
+Get:30 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 libsubid5 amd64 1:4.17.4-2ubuntu3.2 [24.4 kB]
+Get:31 http://archive.ubuntu.com/ubuntu resolute/universe amd64 podman amd64 5.7.0+ds2-3build1 [25.8 MB]
+Get:32 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 uidmap amd64 1:4.17.4-2ubuntu3.2 [34.1 kB]
+Get:33 http://archive.ubuntu.com/ubuntu resolute/universe amd64 distrobox all 1.8.2.4-1 [201 kB]
+Fetched 38.6 MB in 3s (15.1 MB/s)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8496 files and directories currently installed.)
+Preparing to unpack .../gcc-16-base_16-20260322-1ubuntu1.1_amd64.deb ...
+Unpacking gcc-16-base:amd64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
+Setting up gcc-16-base:amd64 (16-20260322-1ubuntu1.1) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8496 files and directories currently installed.)
+Preparing to unpack .../libstdc++6_16-20260322-1ubuntu1.1_amd64.deb ...
+Unpacking libstdc++6:amd64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
+Setting up libstdc++6:amd64 (16-20260322-1ubuntu1.1) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8496 files and directories currently installed.)
+Preparing to unpack .../libgcc-s1_16-20260322-1ubuntu1.1_amd64.deb ...
+Unpacking libgcc-s1:amd64 (16-20260322-1ubuntu1.1) over (16-20260322-1ubuntu1) ...
+Setting up libgcc-s1:amd64 (16-20260322-1ubuntu1.1) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8496 files and directories currently installed.)
+Preparing to unpack .../login.defs_1%3a4.17.4-2ubuntu3.2_all.deb ...
+Unpacking login.defs (1:4.17.4-2ubuntu3.2) over (1:4.17.4-2ubuntu3) ...
+Setting up login.defs (1:4.17.4-2ubuntu3.2) ...
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8496 files and directories currently installed.)
+Preparing to unpack .../passwd_1%3a4.17.4-2ubuntu3.2_amd64.deb ...
+Unpacking passwd (1:4.17.4-2ubuntu3.2) over (1:4.17.4-2ubuntu3) ...
+Setting up passwd (1:4.17.4-2ubuntu3.2) ...
+Selecting previously unselected package adduser.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8496 files and directories currently installed.)
+Preparing to unpack .../adduser_3.153ubuntu1_all.deb ...
+Unpacking adduser (3.153ubuntu1) ...
+Setting up adduser (3.153ubuntu1) ...
+Selecting previously unselected package libatomic1:amd64.
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 8580 files and directories currently installed.)
+Preparing to unpack .../00-libatomic1_16-20260322-1ubuntu1.1_amd64.deb ...
+Unpacking libatomic1:amd64 (16-20260322-1ubuntu1.1) ...
+Selecting previously unselected package libcap2:amd64.
+Preparing to unpack .../01-libcap2_1%3a2.75-10ubuntu2_amd64.deb ...
+Unpacking libcap2:amd64 (1:2.75-10ubuntu2) ...
+Selecting previously unselected package libglib2.0-0t64:amd64.
+Preparing to unpack .../02-libglib2.0-0t64_2.88.0-1ubuntu0.1_amd64.deb ...
+Unpacking libglib2.0-0t64:amd64 (2.88.0-1ubuntu0.1) ...
+Selecting previously unselected package readline-common.
+Preparing to unpack .../03-readline-common_8.3-4_all.deb ...
+Unpacking readline-common (8.3-4) ...
+Selecting previously unselected package libreadline8t64:amd64.
+Preparing to unpack .../04-libreadline8t64_8.3-4_amd64.deb ...
+Adding 'diversion of /lib/x86_64-linux-gnu/libhistory.so.8 to /lib/x86_64-linux-gnu/libhistory.so.8.usr-is-merged by libreadline8t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libhistory.so.8.2 to /lib/x86_64-linux-gnu/libhistory.so.8.2.usr-is-merged by libreadline8t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libreadline.so.8 to /lib/x86_64-linux-gnu/libreadline.so.8.usr-is-merged by libreadline8t64'
+Adding 'diversion of /lib/x86_64-linux-gnu/libreadline.so.8.2 to /lib/x86_64-linux-gnu/libreadline.so.8.2.usr-is-merged by libreadline8t64'
+Unpacking libreadline8t64:amd64 (8.3-4) ...
+Selecting previously unselected package libsqlite3-0:amd64.
+Preparing to unpack .../05-libsqlite3-0_3.46.1-9ubuntu0.5_amd64.deb ...
+Unpacking libsqlite3-0:amd64 (3.46.1-9ubuntu0.5) ...
+Selecting previously unselected package conmon.
+Preparing to unpack .../06-conmon_2.1.13+ds1-2_amd64.deb ...
+Unpacking conmon (2.1.13+ds1-2) ...
+Selecting previously unselected package libyajl2:amd64.
+Preparing to unpack .../07-libyajl2_2.1.0-5.1_amd64.deb ...
+Unpacking libyajl2:amd64 (2.1.0-5.1) ...
+Selecting previously unselected package crun.
+Preparing to unpack .../08-crun_1.21-1ubuntu3_amd64.deb ...
+Unpacking crun (1.21-1ubuntu3) ...
+Selecting previously unselected package libassuan9:amd64.
+Preparing to unpack .../09-libassuan9_3.0.2-2build1_amd64.deb ...
+Unpacking libassuan9:amd64 (3.0.2-2build1) ...
+Selecting previously unselected package gpgconf.
+Preparing to unpack .../10-gpgconf_2.4.8-4ubuntu3.2_amd64.deb ...
+Unpacking gpgconf (2.4.8-4ubuntu3.2) ...
+Selecting previously unselected package libksba8:amd64.
+Preparing to unpack .../11-libksba8_1.6.7-2build1_amd64.deb ...
+Unpacking libksba8:amd64 (1.6.7-2build1) ...
+Selecting previously unselected package libnpth0t64:amd64.
+Preparing to unpack .../12-libnpth0t64_1.8-3build1_amd64.deb ...
+Unpacking libnpth0t64:amd64 (1.8-3build1) ...
+Selecting previously unselected package dirmngr.
+Preparing to unpack .../13-dirmngr_2.4.8-4ubuntu3.2_amd64.deb ...
+Unpacking dirmngr (2.4.8-4ubuntu3.2) ...
+Selecting previously unselected package netavark.
+Preparing to unpack .../14-netavark_1.16.1-3.1_amd64.deb ...
+Unpacking netavark (1.16.1-3.1) ...
+Selecting previously unselected package golang-github-containers-image.
+Preparing to unpack .../15-golang-github-containers-image_5.38.0+ds2-2_all.deb ...
+Unpacking golang-github-containers-image (5.38.0+ds2-2) ...
+Selecting previously unselected package golang-github-containers-common.
+Preparing to unpack .../16-golang-github-containers-common_0.66.0+ds2-3_all.deb ...
+Unpacking golang-github-containers-common (0.66.0+ds2-3) ...
+Selecting previously unselected package gpg.
+Preparing to unpack .../17-gpg_2.4.8-4ubuntu3.2_amd64.deb ...
+Unpacking gpg (2.4.8-4ubuntu3.2) ...
+Selecting previously unselected package pinentry-curses.
+Preparing to unpack .../18-pinentry-curses_1.3.2-3ubuntu1_amd64.deb ...
+Unpacking pinentry-curses (1.3.2-3ubuntu1) ...
+Selecting previously unselected package gpg-agent.
+Preparing to unpack .../19-gpg-agent_2.4.8-4ubuntu3.2_amd64.deb ...
+Unpacking gpg-agent (2.4.8-4ubuntu3.2) ...
+Selecting previously unselected package gpgsm.
+Preparing to unpack .../20-gpgsm_2.4.8-4ubuntu3.2_amd64.deb ...
+Unpacking gpgsm (2.4.8-4ubuntu3.2) ...
+Selecting previously unselected package gnupg.
+Preparing to unpack .../21-gnupg_2.4.8-4ubuntu3.2_all.deb ...
+Unpacking gnupg (2.4.8-4ubuntu3.2) ...
+Selecting previously unselected package libgpgme45:amd64.
+Preparing to unpack .../22-libgpgme45_2.0.1-2ubuntu0.1_amd64.deb ...
+Unpacking libgpgme45:amd64 (2.0.1-2ubuntu0.1) ...
+Selecting previously unselected package libsubid5:amd64.
+Preparing to unpack .../23-libsubid5_1%3a4.17.4-2ubuntu3.2_amd64.deb ...
+Unpacking libsubid5:amd64 (1:4.17.4-2ubuntu3.2) ...
+Selecting previously unselected package podman.
+Preparing to unpack .../24-podman_5.7.0+ds2-3build1_amd64.deb ...
+Unpacking podman (5.7.0+ds2-3build1) ...
+Selecting previously unselected package uidmap.
+Preparing to unpack .../25-uidmap_1%3a4.17.4-2ubuntu3.2_amd64.deb ...
+Unpacking uidmap (1:4.17.4-2ubuntu3.2) ...
+Selecting previously unselected package distrobox.
+Preparing to unpack .../26-distrobox_1.8.2.4-1_all.deb ...
+Unpacking distrobox (1.8.2.4-1) ...
+Setting up libksba8:amd64 (1.6.7-2build1) ...
+Setting up libnpth0t64:amd64 (1.8-3build1) ...
+Setting up libsqlite3-0:amd64 (3.46.1-9ubuntu0.5) ...
+Setting up libyajl2:amd64 (2.1.0-5.1) ...
+Setting up libsubid5:amd64 (1:4.17.4-2ubuntu3.2) ...
+Setting up libcap2:amd64 (1:2.75-10ubuntu2) ...
+Setting up golang-github-containers-image (5.38.0+ds2-2) ...
+Setting up netavark (1.16.1-3.1) ...
+Setting up libatomic1:amd64 (16-20260322-1ubuntu1.1) ...
+Setting up libassuan9:amd64 (3.0.2-2build1) ...
+Setting up golang-github-containers-common (0.66.0+ds2-3) ...
+Setting up readline-common (8.3-4) ...
+Setting up pinentry-curses (1.3.2-3ubuntu1) ...
+Setting up crun (1.21-1ubuntu3) ...
+Setting up uidmap (1:4.17.4-2ubuntu3.2) ...
+Setting up libglib2.0-0t64:amd64 (2.88.0-1ubuntu0.1) ...
+No schema files found: doing nothing.
+Setting up conmon (2.1.13+ds1-2) ...
+Setting up libreadline8t64:amd64 (8.3-4) ...
+Setting up gpgconf (2.4.8-4ubuntu3.2) ...
+Setting up gpg (2.4.8-4ubuntu3.2) ...
+Setting up gpg-agent (2.4.8-4ubuntu3.2) ...
+Setting up gpgsm (2.4.8-4ubuntu3.2) ...
+Setting up dirmngr (2.4.8-4ubuntu3.2) ...
+Setting up gnupg (2.4.8-4ubuntu3.2) ...
+Setting up libgpgme45:amd64 (2.0.1-2ubuntu0.1) ...
+Setting up podman (5.7.0+ds2-3build1) ...
+Setting up distrobox (1.8.2.4-1) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+→ exit 0 in 7978ms
+
+### [04] Check the distro package's version (try)
+$ distrobox version
+distrobox: 1.8.2.4
+→ exit 0 in 58ms
+
+### [05] Download the upstream install script (step)
+$ curl -sSfL -o /tmp/install https://raw.githubusercontent.com/89luca89/distrobox/main/install
+
+→ exit 0 in 54ms
+
+### [06] Run the install script with no options (step)
+$ sh /tmp/install --prefix /opt/dbx-default
+ Installing distrobox v1 1.8.2.6 (legacy) into /opt/dbx-default
+ Downloading source tarball...
+ Installation successful!
+ distrobox is at /opt/dbx-default/bin/distrobox
+ Note: add /opt/dbx-default/bin to your $PATH
+→ exit 0 in 424ms
+
+### [07] Check which version the default install gave (step)
+$ /opt/dbx-default/bin/distrobox version
+distrobox: 1.8.2.5
+→ exit 0 in 6ms
+
+### [08] Install distrobox 2.0.0 with --version (step)
+$ sh /tmp/install --version 2.0.0
+ Installing distrobox v2 2.0.0 for linux-amd64 into /usr/local
+ Downloading source tarball...
+ Downloading bundled binary...
+ Installation successful!
+ distrobox is at /usr/local/bin/distrobox
+→ exit 0 in 600ms
+
+### [09] Check the installed version (step)
+$ distrobox --version
+distrobox version 2.0.0
+→ exit 0 in 6ms
+
+### [10] List the v1 compatibility links (step)
+$ bash -c ls -l /usr/local/bin/ | grep distrobox
+-rwxr-xr-x 1 root root 13434762 Dec 27 03:19 distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-assemble -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-create -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-enter -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-ephemeral -> distrobox
+-rwxr-xr-x 1 root root    22858 Dec 27 03:19 distrobox-export
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-generate-entry -> distrobox
+-rwxr-xr-x 1 root root     7073 Dec 27 03:19 distrobox-host-exec
+-rwxr-xr-x 1 root root    94105 Dec 27 03:19 distrobox-init
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-list -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-ls -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-rm -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-stop -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-upgrade -> distrobox
+→ exit 0 in 8ms
+
+### [11] Show the top-level commands (step)
+$ distrobox --help
+NAME:
+   distrobox - Use any Linux distribution inside your terminal
+
+USAGE:
+   distrobox [global options] [command [command options]]
+
+VERSION:
+   2.0.0
+
+COMMANDS:
+   assemble        
+   create          create a new distrobox container
+   enter           Enter a distrobox
+   ephemeral       create a temporary distrobox container that is automatically removed on exit
+   generate-entry  Generate or delete distrobox entries
+   list, ls        List distroboxes
+   migrate         migrate an old (v1) distrobox container to work with v2
+   rm              Remove distroboxes
+   stop            stop running distrobox containers
+   upgrade         upgrade packages inside distrobox containers
+   help, h         Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --verbose, -v  show more verbosity
+   --help, -h     show help
+   --version, -V  print the version
+→ exit 0 in 6ms
+
+### [12] Show the migrate options (step)
+$ distrobox migrate --help
+NAME:
+   distrobox migrate - migrate an old (v1) distrobox container to work with v2
+
+USAGE:
+   distrobox migrate [container-name | --all] [options]
+
+   Examples:
+       distrobox migrate my-box
+       distrobox migrate --all
+       distrobox migrate --dry-run my-box
+       distrobox migrate --force --yes my-box
+
+   Migrate containers created with distrobox v1 to work with v2.
+   This recreates the container with updated mount points for the v2 script locations.
+
+OPTIONS:
+   --all, -a      migrate all distrobox containers that need it
+   --force        skip the already-migrated check and recreate anyway
+   --dry-run, -d  print the commands that would be executed, do nothing
+   --yes, -Y      non-interactive, do not ask for confirmation
+   --root, -r     launch podman/docker/lilipod with root privileges. Note that if you need root this is the preferred
+      way over "sudo distrobox" (note: if using a program other than 'sudo' for root privileges is necessary,
+      specify it through the DBX_SUDO_PROGRAM env variable, or 'distrobox_sudo_program' config variable)
+   --help, -h  show help
+
+GLOBAL OPTIONS:
+   --verbose, -v  show more verbosity
+→ exit 0 in 6ms
+
+### [13] Run create with no container manager installed (try)
+$ distrobox create --dry-run --image debian:stable --name test
+sudo podman pull debian:stable
+Creating 'test' using image debian:stable	sudo podman create --hostname 21d2b31b6491 --name test --privileged --security-opt label=disable --security-opt apparmor=unconfined --pids-limit=-1 --user root:root --ipc host --network host --pid host --label manager=distrobox --label distrobox.unshare_groups=0 --label distrobox.version=2 --env SHELL=bash --env HOME=/github/home --env container=podman --env TERMINFO_DIRS=/usr/share/terminfo:/run/host/usr/share/terminfo --env CONTAINER_ID=test --volume /tmp:/tmp:rslave --volume /usr/local/bin/distrobox-export:/usr/bin/distrobox-export:ro --volume /usr/local/bin/distrobox-host-exec:/usr/bin/distrobox-host-exec:ro --volume /github/home:/github/home:rslave --volume /:/run/host/:rslave --volume /dev:/dev:rslave --volume /sys:/sys:rslave --volume /dev/pts --volume /dev/null:/dev/ptmx --volume /var/log/journal --volume /etc/hosts:/etc/hosts:ro --volume /etc/resolv.conf:/etc/resolv.conf:ro --volume /etc/hostname:/etc/hostname:ro --runtime=crun --annotation run.oci.keep_original_groups=1 --ulimit host --volume /usr/local/bin/distrobox-init:/usr/bin/entrypoint:ro --entrypoint /usr/bin/entrypoint debian:stable --verbose --name root --user 0 --group 0 --home /github/home --init 0 --nvidia 0 --pre-init-hooks  --additional-packages  -- 
+[32m[ OK ] [0m
+→ exit 0 in 9ms
+
+### [14] Install podman (step)
+$ pkg_install podman
+Reading package lists...
+Building dependency tree...
+Reading state information...
+podman is already the newest version (5.7.0+ds2-3build1).
+podman set to manually installed.
+Solving dependencies...
+0 upgraded, 0 newly installed, 0 to remove and 18 not upgraded.
+→ exit 0 in 880ms
+
+### [15] Print the create command without running it (step)
+$ distrobox create --dry-run --image debian:stable --name test
+sudo podman pull debian:stable
+Creating 'test' using image debian:stable	sudo podman create --hostname 21d2b31b6491 --name test --privileged --security-opt label=disable --security-opt apparmor=unconfined --pids-limit=-1 --user root:root --ipc host --network host --pid host --label manager=distrobox --label distrobox.unshare_groups=0 --label distrobox.version=2 --env SHELL=bash --env HOME=/github/home --env container=podman --env TERMINFO_DIRS=/usr/share/terminfo:/run/host/usr/share/terminfo --env CONTAINER_ID=test --volume /tmp:/tmp:rslave --volume /usr/local/bin/distrobox-export:/usr/bin/distrobox-export:ro --volume /usr/local/bin/distrobox-host-exec:/usr/bin/distrobox-host-exec:ro --volume /github/home:/github/home:rslave --volume /:/run/host/:rslave --volume /dev:/dev:rslave --volume /sys:/sys:rslave --volume /dev/pts --volume /dev/null:/dev/ptmx --volume /var/log/journal --volume /etc/hosts:/etc/hosts:ro --volume /etc/resolv.conf:/etc/resolv.conf:ro --volume /etc/hostname:/etc/hostname:ro --runtime=crun --annotation run.oci.keep_original_groups=1 --ulimit host --volume /usr/local/bin/distrobox-init:/usr/bin/entrypoint:ro --entrypoint /usr/bin/entrypoint debian:stable --verbose --name root --user 0 --group 0 --home /github/home --init 0 --nvidia 0 --pre-init-hooks  --additional-packages  -- 
+[32m[ OK ] [0m
+→ exit 0 in 9ms
+
+### [16] Show the first images in the compatibility list (step)
+$ bash -c distrobox create --compatibility | head -n 10
+cgr.dev/chainguard/wolfi-base:latest
+container-registry.oracle.com/os/oraclelinux:10
+container-registry.oracle.com/os/oraclelinux:10-slim
+container-registry.oracle.com/os/oraclelinux:8
+container-registry.oracle.com/os/oraclelinux:8-slim
+container-registry.oracle.com/os/oraclelinux:9
+container-registry.oracle.com/os/oraclelinux:9-slim
+docker.io/blackarchlinux/blackarch:latest
+docker.io/chimeralinux/chimera:latest
+docker.io/gentoo/stage3:latest
+→ exit 0 in 42ms
+
+### [17] Create a real distrobox with podman (try)
+$ distrobox create --yes --image docker.io/library/alpine:latest --name labbox
+2026/12/27 03:19:10 create command failed: failed to pull image 'docker.io/library/alpine:latest': command execution failed: exec: "sudo": executable file not found in $PATH
+→ exit 1 in 6ms
+
+### [18] Run a command inside it (try)
+$ distrobox enter labbox -- cat /etc/os-release
+Create it now, out of image registry.fedoraproject.org/fedora-toolbox:latest? [Y/n] Creating the container labbox
+2026/12/27 03:19:10 failed to create container labbox: failed to pull image 'registry.fedoraproject.org/fedora-toolbox:latest': command execution failed: exec: "sudo": executable file not found in $PATH
+→ exit 1 in 6ms
+
+### [19] Preview a migration of every container (try)
+$ distrobox migrate --all --dry-run
+2026/12/27 03:19:10 failed to execute migrate command: failed to list containers: failed while listing containers: command execution failed: exec: "sudo": executable file not found in $PATH
+→ exit 1 in 9ms

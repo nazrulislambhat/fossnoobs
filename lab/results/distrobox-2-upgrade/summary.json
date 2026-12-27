@@ -1,0 +1,39 @@
+{
+  "test": "distrobox-2-upgrade",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/52049653167",
+  "date": "2026-12-27T03:19:15Z",
+  "distros": [
+    {
+      "distro": "fedora",
+      "version": "45",
+      "pretty": "Fedora Linux 45 (Container Image)",
+      "verdict": "works",
+      "steps": 19,
+      "failed": 4
+    },
+    {
+      "distro": "ubuntu",
+      "version": "26.04",
+      "pretty": "Ubuntu 26.04.1 LTS",
+      "verdict": "works",
+      "steps": 19,
+      "failed": 3
+    },
+    {
+      "distro": "debian",
+      "version": "13",
+      "pretty": "Debian GNU/Linux 13 (trixie)",
+      "verdict": "works",
+      "steps": 19,
+      "failed": 3
+    },
+    {
+      "distro": "arch",
+      "version": "rolling",
+      "pretty": "Arch Linux",
+      "verdict": "works",
+      "steps": 19,
+      "failed": 5
+    }
+  ]
+}

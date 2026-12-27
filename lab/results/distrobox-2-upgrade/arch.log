@@ -1,0 +1,346 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+:: Synchronizing package databases...
+ core downloading...
+ extra downloading...
+→ exit 0 in 357ms
+
+### [02] Install curl, tar and certificates (step)
+$ pkg_install curl tar ca-certificates
+warning: curl-8.24.0-1 is up to date -- skipping
+warning: tar-1.35-5 is up to date -- skipping
+warning: ca-certificates-20240618-1 is up to date -- skipping
+ there is nothing to do
+→ exit 0 in 13ms
+
+### [03] Install distrobox from the distro repos (try)
+$ pkg_install distrobox
+resolving dependencies...
+looking for conflicting packages...
+
+Package (2)               New Version  Net Change  Download Size
+
+extra/hicolor-icon-theme  0.18-1         0.05 MiB       0.01 MiB
+extra/distrobox           2.0.0-2       10.58 MiB       3.49 MiB
+
+Total Download Size:    3.50 MiB
+Total Installed Size:  10.63 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ distrobox-2.0.0-2-x86_64 downloading...
+ hicolor-icon-theme-0.18-1-any downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing hicolor-icon-theme...
+installing distrobox...
+Optional dependencies for distrobox
+    docker: Docker support
+    podman: Podman support
+:: Running post-transaction hooks...
+(1/1) Arming ConditionNeedsUpdate...
+→ exit 0 in 519ms
+
+### [04] Check the distro package's version (try)
+$ distrobox version
+No help topic for 'version'
+→ exit 3 in 4ms
+
+### [05] Download the upstream install script (step)
+$ curl -sSfL -o /tmp/install https://raw.githubusercontent.com/89luca89/distrobox/main/install
+
+→ exit 0 in 69ms
+
+### [06] Run the install script with no options (step)
+$ sh /tmp/install --prefix /opt/dbx-default
+ Installing distrobox v1 1.8.2.6 (legacy) into /opt/dbx-default
+ Downloading source tarball...
+ Installation successful!
+ distrobox is at /opt/dbx-default/bin/distrobox
+ Note: add /opt/dbx-default/bin to your $PATH
+→ exit 0 in 408ms
+
+### [07] Check which version the default install gave (step)
+$ /opt/dbx-default/bin/distrobox version
+distrobox: 1.8.2.5
+→ exit 0 in 5ms
+
+### [08] Install distrobox 2.0.0 with --version (step)
+$ sh /tmp/install --version 2.0.0
+ Installing distrobox v2 2.0.0 for linux-amd64 into /usr/local
+ Downloading source tarball...
+ Downloading bundled binary...
+ Installation successful!
+ distrobox is at /usr/local/bin/distrobox
+→ exit 0 in 590ms
+
+### [09] Check the installed version (step)
+$ distrobox --version
+distrobox version 2.0.0
+→ exit 0 in 4ms
+
+### [10] List the v1 compatibility links (step)
+$ bash -c ls -l /usr/local/bin/ | grep distrobox
+-rwxr-xr-x 1 root root 13434762 Dec 27 03:19 distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-assemble -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-create -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-enter -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-ephemeral -> distrobox
+-rwxr-xr-x 1 root root    22858 Dec 27 03:19 distrobox-export
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-generate-entry -> distrobox
+-rwxr-xr-x 1 root root     7073 Dec 27 03:19 distrobox-host-exec
+-rwxr-xr-x 1 root root    94105 Dec 27 03:19 distrobox-init
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-list -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-ls -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-rm -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-stop -> distrobox
+lrwxrwxrwx 1 root root        9 Dec 27 03:19 distrobox-upgrade -> distrobox
+→ exit 0 in 6ms
+
+### [11] Show the top-level commands (step)
+$ distrobox --help
+NAME:
+   distrobox - Use any Linux distribution inside your terminal
+
+USAGE:
+   distrobox [global options] [command [command options]]
+
+VERSION:
+   2.0.0
+
+COMMANDS:
+   assemble        
+   create          create a new distrobox container
+   enter           Enter a distrobox
+   ephemeral       create a temporary distrobox container that is automatically removed on exit
+   generate-entry  Generate or delete distrobox entries
+   list, ls        List distroboxes
+   migrate         migrate an old (v1) distrobox container to work with v2
+   rm              Remove distroboxes
+   stop            stop running distrobox containers
+   upgrade         upgrade packages inside distrobox containers
+   help, h         Shows a list of commands or help for one command
+
+GLOBAL OPTIONS:
+   --verbose, -v  show more verbosity
+   --help, -h     show help
+   --version, -V  print the version
+→ exit 0 in 5ms
+
+### [12] Show the migrate options (step)
+$ distrobox migrate --help
+NAME:
+   distrobox migrate - migrate an old (v1) distrobox container to work with v2
+
+USAGE:
+   distrobox migrate [container-name | --all] [options]
+
+   Examples:
+       distrobox migrate my-box
+       distrobox migrate --all
+       distrobox migrate --dry-run my-box
+       distrobox migrate --force --yes my-box
+
+   Migrate containers created with distrobox v1 to work with v2.
+   This recreates the container with updated mount points for the v2 script locations.
+
+OPTIONS:
+   --all, -a      migrate all distrobox containers that need it
+   --force        skip the already-migrated check and recreate anyway
+   --dry-run, -d  print the commands that would be executed, do nothing
+   --yes, -Y      non-interactive, do not ask for confirmation
+   --root, -r     launch podman/docker/lilipod with root privileges. Note that if you need root this is the preferred
+      way over "sudo distrobox" (note: if using a program other than 'sudo' for root privileges is necessary,
+      specify it through the DBX_SUDO_PROGRAM env variable, or 'distrobox_sudo_program' config variable)
+   --help, -h  show help
+
+GLOBAL OPTIONS:
+   --verbose, -v  show more verbosity
+→ exit 0 in 5ms
+
+### [13] Run create with no container manager installed (try)
+$ distrobox create --dry-run --image debian:stable --name test
+Missing dependency: we need a container manager.
+Please install one of podman, podman-launcher, or docker.
+You can follow the documentation on:
+	man distrobox-compatibility
+or:
+	https://github.com/89luca89/distrobox/blob/main/docs/compatibility.md
+2026/12/27 03:19:05 failed to auto-detect container manager: no container manager found
+→ exit 1 in 4ms
+
+### [14] Install podman (step)
+$ pkg_install podman
+resolving dependencies...
+:: There are 3 providers available for oci-runtime:
+:: Repository extra
+   1) crun  2) krun  3) runc
+
+Enter a number (default=1): 
+looking for conflicting packages...
+
+Package (25)             New Version           Net Change  Download Size
+
+extra/aardvark-dns       2.1.0-3                 2.33 MiB       0.78 MiB
+extra/abseil-cpp         20260817.0-2            7.15 MiB       1.35 MiB
+extra/catatonit          0.2.1-2                 0.81 MiB       0.31 MiB
+extra/conmon             1:2.2.1-1               0.16 MiB       0.04 MiB
+extra/containers-common  1:0.70.0-2              0.16 MiB       0.12 MiB
+extra/criu               4.3.1-2                 3.32 MiB       0.89 MiB
+extra/crun               1.32-3                  0.87 MiB       0.35 MiB
+extra/gtest              1.18.0-1                1.67 MiB       0.39 MiB
+extra/hwloc              2.16.0-1                1.71 MiB       0.57 MiB
+extra/libblake3          1.8.7-1                 0.11 MiB       0.03 MiB
+extra/libbsd             0.12.2-2                0.33 MiB       0.16 MiB
+extra/libdrm             2.4.134-1               1.28 MiB       0.35 MiB
+extra/libmd              1.3.0-1                 0.13 MiB       0.06 MiB
+extra/libnet             2:1.3-2                 1.47 MiB       0.28 MiB
+extra/libpciaccess       0.19.1-1                0.06 MiB       0.02 MiB
+core/mpdecimal           4.0.1-3                 0.32 MiB       0.10 MiB
+extra/netavark           2.1.0-3                10.40 MiB       3.08 MiB
+extra/onetbb             2023.3.0-1              2.15 MiB       0.44 MiB
+core/openssl-3           3.5.10-1                8.54 MiB       2.48 MiB
+extra/passt              2026_12_23.4f22a85-1    0.90 MiB       0.31 MiB
+extra/protobuf           37.1-1                 19.38 MiB       4.03 MiB
+extra/protobuf-c         1.5.2-18                0.41 MiB       0.14 MiB
+core/python              3.14.10-1              74.02 MiB      13.60 MiB
+extra/python-protobuf    37.1-1                  3.89 MiB       0.52 MiB
+extra/podman             6.2.1-1                85.92 MiB      25.80 MiB
+
+Total Download Size:    56.19 MiB
+Total Installed Size:  227.49 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ podman-6.2.1-1-x86_64 downloading...
+ python-3.14.10-1-x86_64 downloading...
+ protobuf-37.1-1-x86_64 downloading...
+ netavark-2.1.0-3-x86_64 downloading...
+ openssl-3-3.5.10-1-x86_64 downloading...
+ abseil-cpp-20260817.0-2-x86_64 downloading...
+ criu-4.3.1-2-x86_64 downloading...
+ aardvark-dns-2.1.0-3-x86_64 downloading...
+ hwloc-2.16.0-1-x86_64 downloading...
+ python-protobuf-37.1-1-x86_64 downloading...
+ onetbb-2023.3.0-1-x86_64 downloading...
+ gtest-1.18.0-1-x86_64 downloading...
+ libdrm-2.4.134-1-x86_64 downloading...
+ crun-1.32-3-x86_64 downloading...
+ passt-2026_12_23.4f22a85-1-x86_64 downloading...
+ catatonit-0.2.1-2-x86_64 downloading...
+ libnet-2:1.3-2-x86_64 downloading...
+ libbsd-0.12.2-2-x86_64 downloading...
+ protobuf-c-1.5.2-18-x86_64 downloading...
+ containers-common-1:0.70.0-2-any downloading...
+ mpdecimal-4.0.1-3-x86_64 downloading...
+ libmd-1.3.0-1-x86_64 downloading...
+ conmon-1:2.2.1-1-x86_64 downloading...
+ libblake3-1.8.7-1-x86_64 downloading...
+ libpciaccess-0.19.1-1-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing catatonit...
+installing conmon...
+installing aardvark-dns...
+installing netavark...
+installing containers-common...
+installing libmd...
+installing libbsd...
+installing libpciaccess...
+installing libdrm...
+Optional dependencies for libdrm
+    cairo: needed for modetest tool
+installing libnet...
+installing gtest...
+Optional dependencies for gtest
+    python: gmock generator [pending]
+installing abseil-cpp...
+installing protobuf...
+installing protobuf-c...
+installing openssl-3...
+installing mpdecimal...
+installing python...
+Optional dependencies for python
+    python-setuptools: for building Python packages using tooling that is usually bundled with Python
+    python-pip: for installing Python packages using tooling that is usually bundled with Python
+    python-pipx: for installing Python software not packaged on Arch Linux
+    sqlite: for a default database integration [installed]
+    xz: for lzma [installed]
+    tk: for tkinter
+installing python-protobuf...
+installing criu...
+installing hwloc...
+Optional dependencies for hwloc
+    cairo: PDF, Postscript, and PNG export support
+    libxml2: full XML import/export support [installed]
+installing onetbb...
+Optional dependencies for onetbb
+    python: for Python module [installed]
+installing libblake3...
+installing crun...
+installing passt...
+Optional dependencies for passt
+    sh: for demo script [installed]
+installing podman...
+Optional dependencies for podman
+    apparmor: for AppArmor support
+    btrfs-progs: support btrfs backend devices
+    fuse-overlayfs: for deprecated storage driver in rootless environment
+    podlet: Generate Podman Quadlet files from a Podman command, compose file, or existing object
+    podman-compose: for docker-compose compatibility
+    podman-desktop: GUI and tray to manage Podman containers (and Kubernetes pods)
+    podman-docker: for Docker-compatible CLI
+:: Running post-transaction hooks...
+(1/4) Creating temporary files...
+/usr/lib/tmpfiles.d/journal-nocow.conf:26: Failed to resolve specifier: uninitialized /etc/ detected, skipping.
+All rules containing unresolvable specifiers will be skipped.
+(2/4) Reloading system manager configuration...
+  Skipped: Current root is not booted.
+(3/4) Reloading user manager configuration...
+  Skipped: Current root is not booted.
+(4/4) Arming ConditionNeedsUpdate...
+→ exit 0 in 1954ms
+
+### [15] Print the create command without running it (step)
+$ distrobox create --dry-run --image debian:stable --name test
+sudo podman pull debian:stable
+Creating 'test' using image debian:stable	sudo podman create --hostname bb570be3b416 --name test --privileged --security-opt label=disable --security-opt apparmor=unconfined --pids-limit=-1 --user root:root --ipc host --network host --pid host --label manager=distrobox --label distrobox.unshare_groups=0 --label distrobox.version=2 --env SHELL=bash --env HOME=/github/home --env container=podman --env TERMINFO_DIRS=/usr/share/terminfo:/run/host/usr/share/terminfo --env CONTAINER_ID=test --volume /tmp:/tmp:rslave --volume /usr/local/bin/distrobox-export:/usr/bin/distrobox-export:ro --volume /usr/local/bin/distrobox-host-exec:/usr/bin/distrobox-host-exec:ro --volume /github/home:/github/home:rslave --volume /:/run/host/:rslave --volume /dev:/dev:rslave --volume /sys:/sys:rslave --volume /dev/pts --volume /dev/null:/dev/ptmx --volume /var/log/journal --volume /etc/hosts:/etc/hosts:ro --volume /etc/resolv.conf:/etc/resolv.conf:ro --volume /etc/hostname:/etc/hostname:ro --runtime=crun --annotation run.oci.keep_original_groups=1 --ulimit host --volume /usr/local/bin/distrobox-init:/usr/bin/entrypoint:ro --entrypoint /usr/bin/entrypoint debian:stable --verbose --name root --user 0 --group 0 --home /github/home --init 0 --nvidia 0 --pre-init-hooks  --additional-packages  -- 
+[32m[ OK ] [0m
+→ exit 0 in 7ms
+
+### [16] Show the first images in the compatibility list (step)
+$ bash -c distrobox create --compatibility | head -n 10
+cgr.dev/chainguard/wolfi-base:latest
+container-registry.oracle.com/os/oraclelinux:10
+container-registry.oracle.com/os/oraclelinux:10-slim
+container-registry.oracle.com/os/oraclelinux:8
+container-registry.oracle.com/os/oraclelinux:8-slim
+container-registry.oracle.com/os/oraclelinux:9
+container-registry.oracle.com/os/oraclelinux:9-slim
+docker.io/blackarchlinux/blackarch:latest
+docker.io/chimeralinux/chimera:latest
+docker.io/gentoo/stage3:latest
+→ exit 0 in 29ms
+
+### [17] Create a real distrobox with podman (try)
+$ distrobox create --yes --image docker.io/library/alpine:latest --name labbox
+2026/12/27 03:19:07 create command failed: failed to pull image 'docker.io/library/alpine:latest': command execution failed: exec: "sudo": executable file not found in $PATH
+→ exit 1 in 4ms
+
+### [18] Run a command inside it (try)
+$ distrobox enter labbox -- cat /etc/os-release
+Create it now, out of image registry.fedoraproject.org/fedora-toolbox:latest? [Y/n] Creating the container labbox
+2026/12/27 03:19:07 failed to create container labbox: failed to pull image 'registry.fedoraproject.org/fedora-toolbox:latest': command execution failed: exec: "sudo": executable file not found in $PATH
+→ exit 1 in 4ms
+
+### [19] Preview a migration of every container (try)
+$ distrobox migrate --all --dry-run
+2026/12/27 03:19:07 failed to execute migrate command: failed to list containers: failed while listing containers: command execution failed: exec: "sudo": executable file not found in $PATH
+→ exit 1 in 7ms
