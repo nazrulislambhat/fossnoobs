@@ -43,3 +43,8 @@ step "Show the first images in the compatibility list" -- bash -c 'distrobox cre
 try "Create a real distrobox with podman" -- distrobox create --yes --image docker.io/library/alpine:latest --name labbox
 try "Run a command inside it" -- distrobox enter labbox -- cat /etc/os-release
 try "Preview a migration of every container" -- distrobox migrate --all --dry-run
+
+# The CI can't fetch artifacts from here, so also print the full log and result to the job log.
+_finish >/dev/null
+echo "::group::FN full log"; cat "$FN_OUT/log.txt"; echo "::endgroup::"
+echo "FN_RESULT_JSON $(tr -d '\n' < "$FN_OUT/result.json")"
