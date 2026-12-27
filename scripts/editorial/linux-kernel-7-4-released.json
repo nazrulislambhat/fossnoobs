@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "beginner",
+    "title": "Linux <em>7.4</em> is out",
+    "art": {
+      "palette": "forest",
+      "motif": "rings",
+      "seed": "linux-kernel-7-4-released",
+      "pickedAt": "2026-12-21T03:20:11.278Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "Linux 7.4: when will you get it?",
+      "rows": [
+        {
+          "want": "Arch, Tumbleweed or another rolling distro",
+          "pick": "It arrives in days"
+        },
+        {
+          "want": "Fedora",
+          "pick": "Expect it after the first fixes"
+        },
+        {
+          "want": "Ubuntu, Mint, Debian or Pop!_OS",
+          "pick": "Wait for your next release"
+        },
+        {
+          "want": "Radeon card and an HDMI 2.1 TV",
+          "pick": "Worth the wait"
+        },
+        {
+          "want": "New to Linux",
+          "pick": "Do nothing, keep updating"
+        }
+      ],
+      "footer": "Released 20 December 2026"
+    }
+  ]
+}

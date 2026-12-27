@@ -1,0 +1,39 @@
+{
+  "test": "ext4-buffered-iomap-linux-7-4",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/51499889289",
+  "date": "2026-12-24T03:23:53Z",
+  "distros": [
+    {
+      "distro": "arch",
+      "version": "rolling",
+      "pretty": "Arch Linux",
+      "verdict": "works",
+      "steps": 14,
+      "failed": 0
+    },
+    {
+      "distro": "debian",
+      "version": "13",
+      "pretty": "Debian GNU/Linux 13 (trixie)",
+      "verdict": "works",
+      "steps": 14,
+      "failed": 0
+    },
+    {
+      "distro": "fedora",
+      "version": "45",
+      "pretty": "Fedora Linux 45 (Container Image)",
+      "verdict": "works",
+      "steps": 14,
+      "failed": 0
+    },
+    {
+      "distro": "ubuntu",
+      "version": "26.04",
+      "pretty": "Ubuntu 26.04.1 LTS",
+      "verdict": "works",
+      "steps": 14,
+      "failed": 0
+    }
+  ]
+}

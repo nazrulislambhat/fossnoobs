@@ -64,15 +64,15 @@ export default async function PostPage({ params }: Params) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="site-frame grid grid-cols-1 gap-x-10 pt-6 md:pt-10 lg:grid-cols-[13rem_minmax(0,1fr)] xl:grid-cols-[13rem_minmax(0,44rem)_20rem] xl:justify-between">
-        {/* Header (in the reading column) */}
-        <header className="grid min-w-0 grid-cols-1 gap-6 lg:col-start-2">
+        {/* Header: full width of the grid, matching the cover below */}
+        <header className="col-span-full grid min-w-0 grid-cols-1 gap-6">
           <Breadcrumbs items={[...(cat ? [{ label: cat.label, href: `/category/${cat.slug}/` }] : []), { label: post.title }]} />
           <div className="flex flex-wrap gap-2">
             <CategoryBadge slug={post.section} linked />
             <LevelBadge level={post.level} />
           </div>
-          <h1 className="heading text-balance text-h1">{post.title}</h1>
-          {post.deck && <p className="text-lead text-fg-muted">{post.deck}</p>}
+          <h1 className="heading max-w-[22ch] text-balance text-display lg:max-w-[28ch]">{post.title}</h1>
+          {post.deck && <p className="max-w-3xl text-lead text-fg-muted">{post.deck}</p>}
           <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
             <Byline>
               <ArticleMeta post={post} />

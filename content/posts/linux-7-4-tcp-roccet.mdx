@@ -1,0 +1,150 @@
+---
+title: "Trying TCP ROCCET on Linux 7.4: check, switch and undo your congestion control"
+deck: "Linux 7.4 adds ROCCET, a CUBIC-based TCP congestion control built to cut lag on 4G and 5G links. Here's how to see what your machine uses now, switch to ROCCET system-wide, per route or per program, and put things back."
+date: 2026-12-25
+section: guides
+level: intermediate
+tags: [tcp, networking, linux-kernel, kernel-7-4, roccet, sysctl]
+verdict: works
+testedOn:
+  - { distro: Fedora, version: "45", verdict: works }
+  - { distro: Ubuntu, version: "26.04", verdict: works }
+  - { distro: Debian, version: "13", verdict: works }
+  - { distro: Arch, version: "rolling", verdict: works }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/51717340115
+image: /images/linux-7-4-tcp-roccet/cover.jpg
+imageAlt: ""
+reviewerNote: "ROCCET's design and names come from its authors' kernel patch, the Kernelnewbies Linux 7.4 page and Network World's release coverage, and the command syntax from the ip-route and tcp man pages and the kernel's sysctl documentation. The lab's inspection and per-socket steps passed on Fedora 45, Ubuntu 26.04, Debian 13 and Arch, but the CI kernel was 7.0, so loading ROCCET and the system-wide and per-route switches are written from the documentation rather than run."
+draft: true
+---
+
+Linux 7.4, released by Linus Torvalds on 20 December 2026, includes a new TCP congestion control algorithm called ROCCET. It's built on CUBIC, the Linux default, and is aimed at cellular networks: according to the [Kernelnewbies summary of Linux 7.4](https://kernelnewbies.org/Linux_7.4), it watches round-trip times and the rate at which acknowledgements arrive, and uses a modified slow start, to "reduce latency in cellular networks while maintaining high throughput". It's written by Lukas Prause and Tim Füchsel, and CUBIC stays the default, so nothing changes unless you ask for it.
+
+This guide shows how to check what your machine uses today, try ROCCET three different ways, and undo it. The read-only checks and the per-program switch were run in our test lab; the rest needs a 7.4 kernel, which the lab didn't have.
+
+## What ROCCET does differently
+
+Every TCP connection has to guess how fast it can send without overwhelming the network. CUBIC mostly waits for packet loss as its signal to back off. On mobile networks that's a problem, because operators put big buffers in the path: data piles up in them, latency climbs, and nothing is lost until the buffer finally overflows. That's bufferbloat, and it's why a video call stutters when your phone hotspot is also uploading photos. As Füchsel put it, quoted by [Network World](https://www.networkworld.com/article/4262743/linux-7-4-boosts-tcp-performance-and-advances-network-hardware-offload.html), "This is particularly a problem with large buffers in mobile networks."
+
+ROCCET keeps CUBIC's window growth but adds its own congestion signals. In the authors' patch, it tracks how far the current round-trip time has risen above the minimum it has seen, and compares how much it sent with how much was acknowledged. When delay is climbing and acknowledgements stop keeping up, it cuts its sending window before the buffer overflows. Its slow start (the patch calls it LAUNCH) doesn't treat a lost packet as a reason to stop ramping up; rising delay and a falling ACK rate end it instead.
+
+The name stands for "RTT-Oriented CUBIC Congestion Control Extension", from the authors' WONS 2026 paper. Kernelnewbies says that in real 5G measurements ROCCET reduced latency "while maintaining throughput comparable to CUBIC".
+
+One thing to keep in mind before you start: congestion control only affects data **your machine sends**. The patch describes ROCCET as "a sender-side only modification" of CUBIC. Switching it on helps uploads, backups, video calls and servers sending to people on mobile data. Your downloads are governed by whatever the server on the other end uses.
+
+## Step 1: see what you're using now
+
+These commands work on any kernel, and need no root. Here's what they printed in our lab containers (all four distros shared the CI machine's 7.0 kernel, so the output was the same):
+
+```bash
+$ uname -r
+7.0.0-1024-azure
+$ sysctl net.ipv4.tcp_congestion_control
+net.ipv4.tcp_congestion_control = cubic
+$ cat /proc/sys/net/ipv4/tcp_available_congestion_control
+reno cubic
+$ cat /proc/sys/net/ipv4/tcp_allowed_congestion_control
+reno cubic
+```
+
+The three files mean different things:
+
+- `tcp_congestion_control` is the default for **new** connections.
+- `tcp_available_congestion_control` lists the algorithms currently registered. The kernel docs note that more may exist as modules that aren't loaded yet.
+- `tcp_allowed_congestion_control` is the subset ordinary, unprivileged programs may pick for their own sockets.
+
+To see which algorithm each live connection uses, ask `ss` for TCP info. The algorithm's name is the first word on the second line:
+
+```bash
+$ ss -ti
+State Recv-Q Send-Q Local Address:Port  Peer Address:Port
+ESTAB 0      0          127.0.0.1:59042    127.0.0.1:43573
+	 reno wscale:10,10 rto:201 rtt:0.049/0.024 mss:32741 ...
+```
+
+## Step 2: check your kernel has ROCCET
+
+You need Linux 7.4 or newer, and a kernel built with `CONFIG_TCP_CONG_ROCCET`. It's off by default in the kernel's own config, so it's up to your distro or kernel build whether it's included, usually as a module called `tcp_roccet`:
+
+```bash
+$ grep ROCCET /boot/config-$(uname -r)     # Fedora, Debian, Ubuntu
+$ zgrep ROCCET /proc/config.gz             # Arch and others with /proc/config.gz
+CONFIG_TCP_CONG_ROCCET=m
+```
+
+`=m` means it's a module you can load, `=y` means it's built in, and no output means your kernel doesn't have it. Load the module and check it has registered:
+
+```bash
+$ sudo modprobe tcp_roccet
+$ cat /proc/sys/net/ipv4/tcp_available_congestion_control
+reno cubic roccet
+```
+
+The patch adds module parameters for ROCCET's thresholds; `modinfo -p tcp_roccet` lists them. Leave them at their defaults unless you're running your own measurements.
+
+## Step 3: pick where to switch it on
+
+You don't have to change the whole machine. There are three levels:
+
+<Shot src="/images/linux-7-4-tcp-roccet/where-to-set.png" alt="Chart of where to choose a TCP congestion control: the net.ipv4.tcp_congestion_control sysctl for every new connection, the congctl route attribute for one network or host, congctl lock so apps can't override it, the TCP_CONGESTION socket option for one program, and a sysctl.d file to keep the setting after a reboot." caption="The places Linux lets you choose a congestion control, from widest to narrowest" />
+
+**System-wide, for now.** This changes the default for new connections; existing ones keep their algorithm until they reconnect:
+
+```bash
+$ sudo sysctl -w net.ipv4.tcp_congestion_control=roccet
+net.ipv4.tcp_congestion_control = roccet
+```
+
+**Per route.** If only one path is cellular, say a mobile router on its own subnet, set the algorithm on that route with iproute2's `congctl` attribute. Look at the route first with `ip route show`, then repeat it with `congctl` added (the addresses and interface here are examples):
+
+```bash
+$ sudo ip route change 192.168.8.0/24 dev wwan0 congctl roccet
+```
+
+The ip-route man page says this "sets a specific TCP congestion control algorithm only for a given destination". Programs can still pick their own algorithm on that route; write `congctl lock roccet` to stop them overriding it. Route changes made this way vanish at reboot, so for a permanent version use your network manager's route settings.
+
+**Per program.** Software can choose for its own sockets with the `TCP_CONGESTION` socket option. Unprivileged programs are limited to the allowed list from Step 1. This is the switch our lab ran on all four distros, using reno as a stand-in because ROCCET wasn't available on the CI kernel:
+
+```python
+import socket
+s = socket.socket()
+s.setsockopt(socket.IPPROTO_TCP, socket.TCP_CONGESTION, b"roccet")
+```
+
+After connecting, `getsockopt` reported `reno` and `ss -ti` showed `reno` on that connection, as expected. To let unprivileged programs pick ROCCET, add it to the allowed list:
+
+```bash
+$ sudo sysctl -w net.ipv4.tcp_allowed_congestion_control="reno cubic roccet"
+```
+
+## Step 4: make it stick, or don't
+
+If ROCCET works for you, load the module at boot and set the default in a sysctl drop-in file:
+
+```bash
+$ echo tcp_roccet | sudo tee /etc/modules-load.d/roccet.conf
+$ echo "net.ipv4.tcp_congestion_control = roccet" | sudo tee /etc/sysctl.d/90-roccet.conf
+$ sudo sysctl --system
+```
+
+After the next reboot, check with `sysctl net.ipv4.tcp_congestion_control` and `ss -ti` that new connections say `roccet`.
+
+A fair test is simple: start a large upload, run `ping` to a nearby server at the same time, and compare the ping times with CUBIC and with ROCCET. If ROCCET is doing its job on a mobile link, ping should stay lower under load without the upload slowing down much.
+
+## If it goes wrong
+
+- **"No such file or directory" when you set the sysctl or the socket option.** The algorithm isn't registered. In our lab, asking for `roccet` on the 7.0 kernel failed with exactly this error on all four distros. Check your kernel version, then load the module.
+- **modprobe says the module isn't found.** Your kernel was built without ROCCET. You'd need a different kernel build; there's no package to install for it.
+- **A program can't select ROCCET but root can.** It isn't in `tcp_allowed_congestion_control`. Add it as shown in Step 3.
+- **Nothing seems different.** Only new connections change, and only traffic you send. Reconnect, and test with an upload rather than a download.
+
+To undo everything, set the default back and remove the files:
+
+```bash
+$ sudo sysctl -w net.ipv4.tcp_congestion_control=cubic
+$ sudo rm /etc/sysctl.d/90-roccet.conf /etc/modules-load.d/roccet.conf
+```
+
+## Should you switch?
+
+If your machine regularly sends a lot of data over 4G or 5G (a laptop on a phone hotspot, a home server behind a mobile broadband router, a backup box on a cellular link), ROCCET is worth an evening of testing, and per-route is the tidiest way to do it. On wired broadband or a data-centre server, stick with CUBIC, or BBR if you already use it: ROCCET was designed and measured for cellular links, and it's brand new in the kernel. Whatever you choose, measure before and after, and keep the undo commands handy.

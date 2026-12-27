@@ -1,0 +1,42 @@
+{
+  "cover": {
+    "section": "guides",
+    "level": "intermediate",
+    "title": "Try <em>TCP ROCCET</em> on Linux 7.4",
+    "art": {
+      "palette": "peach",
+      "motif": "diamonds",
+      "seed": "linux-7-4-tcp-roccet",
+      "pickedAt": "2026-12-25T03:31:07.977Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "where-to-set",
+      "title": "Where to choose a TCP congestion control",
+      "rows": [
+        {
+          "want": "Every new connection (net.ipv4.tcp_congestion_control)",
+          "pick": "sysctl"
+        },
+        {
+          "want": "Only traffic to one network or host",
+          "pick": "congctl route"
+        },
+        {
+          "want": "One route, and apps can't override it",
+          "pick": "congctl lock"
+        },
+        {
+          "want": "One program's own sockets (TCP_CONGESTION)",
+          "pick": "socket option"
+        },
+        {
+          "want": "Keep the sysctl after a reboot",
+          "pick": "sysctl.d file"
+        }
+      ],
+      "footer": "ROCCET only changes how your machine sends; CUBIC stays the default"
+    }
+  ]
+}

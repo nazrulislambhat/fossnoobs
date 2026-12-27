@@ -1,0 +1,56 @@
+---
+title: "Linux 7.4 is out: what's new in the kernel, and when you'll get it"
+deck: "Linus Torvalds released Linux 7.4 on 20 December. It turns on HDMI 2.1 for AMD Radeon cards by default, swaps an Android driver for one written in Rust, and starts early work on Apple's M4 chips. Here's what matters, and when it reaches your distro."
+date: 2026-12-21
+section: news
+level: beginner
+tags: [linux-kernel, kernel-7-4, amd, rust, apple-silicon]
+image: /images/linux-kernel-7-4-released/cover.jpg
+imageAlt: ""
+reviewerNote: "Release details were checked against coverage of the release published on 20 December 2026 and earlier feature previews from October and November 2026. We haven't run Linux 7.4 in the FossNoobs lab."
+draft: true
+---
+
+Linus Torvalds released [Linux 7.4](https://www.kernel.org/) on Sunday 20 December 2026, after seven test releases. He said the final week was busy, mostly with networking, graphics and virtualisation fixes, but nothing serious enough to delay it. Work on the next version, Linux 7.5, starts straight away, with the "merge window" (the two weeks when new features are accepted) opening on 21 December.
+
+The kernel is the core of every Linux system: the part that talks to your processor, graphics card, storage and Wi-Fi. You don't usually install it yourself. Your distro hands it to you as an ordinary update, sooner or later depending on which distro you use.
+
+## What's new
+
+**HDMI 2.1 on by default for AMD Radeon cards.** Support for HDMI 2.1's faster mode has been in the AMD graphics driver since Linux 7.2, but it was switched off unless you added a kernel setting. In 7.4 it's on by default, so Radeon cards can drive 4K screens at 120 Hz and above over HDMI without any fiddling. Variable refresh rate (FreeSync) and the auto low-latency mode that TVs use for gaming are part of the same work. If you've plugged a Radeon PC into a modern TV and wondered why you were stuck at 60 Hz, this is the fix.
+
+**A driver rewritten in Rust replaces the old one.** Binder, the system Android uses to let apps talk to each other, has had its original C driver removed. The version written in Rust, a programming language designed to prevent whole classes of memory bugs, is now the only one. Nothing changes for apps that use it. It matters because it's the first time a driver used in real products has been fully replaced by a Rust rewrite, after more than five years of work.
+
+**Early support for new chips.** Apple's M4 and A18 Pro processors get their first, very basic support. Every source is clear that this isn't usable as a daily system yet, so don't wipe your new Mac just yet. Google's Tensor G5, the chip in the Pixel 10, gets early support too, along with more laptops built on Qualcomm's Snapdragon X2 chips.
+
+**Groundwork for the future.** AMD's next processors (Zen 6) and NVIDIA's new open-source "Nova" driver both get more preparation work. You won't notice it today, but it's how new hardware ends up working on Linux on day one.
+
+**Faster writes on EXT4, if you opt in.** EXT4, the file system most distros use by default, gains a new way of handling writes. It's switched off unless you turn it on with a mount option, and it doesn't work alongside a few features such as EXT4's built-in encryption. Most people should leave it alone for now.
+
+**Better mobile connections.** A new method of managing network traffic, called ROCCET, aims to reduce lag on mobile data connections, where data tends to pile up and slow everything down.
+
+<Shot
+  src="/images/linux-kernel-7-4-released/who-should.png"
+  alt="A chart with five rows. You use Arch, openSUSE Tumbleweed or another rolling distro: it arrives in days. You use Fedora: expect it after the first fixes. You use Ubuntu, Mint, Debian or Pop!_OS: wait for your next release. You have a Radeon card and an HDMI 2.1 TV: worth the wait. You're new to Linux: do nothing."
+  caption="Most people get a new kernel through their normal updates. You don't need to install it by hand."
+/>
+
+## When will you get it?
+
+It depends on how your distro works.
+
+**Rolling-release distros** such as Arch and openSUSE Tumbleweed usually pass new kernels on within days. If you use one, it'll arrive in your normal updates soon.
+
+**Fedora** sits in between. It moves to new kernels during a release, but usually waits until they've had their first round of fixes.
+
+**Ubuntu, Linux Mint, Debian, Pop!_OS and Zorin OS** stay on the kernel they shipped with for most of a release's life, adding security fixes. You'll get 7.4 or something newer when your distro releases its next version, not before. That's deliberate: these distros prefer a kernel that's been tested for months over one that's a day old.
+
+## Should you install it yourself?
+
+For almost everyone, no. Installing a kernel your distro didn't provide can break graphics drivers (especially NVIDIA's), Wi-Fi drivers and virtual machine software, and you'd be giving up the testing your distro does for you.
+
+The one group that might want it sooner is people with an AMD Radeon card who are stuck at 60 Hz on an HDMI 2.1 TV or monitor. Even then, the safest route is to wait for your distro, or ask on its forum whether a newer kernel is offered as an official option.
+
+## What it means for you
+
+Linux 7.4 is a solid but mostly behind-the-scenes release. Gamers and home-cinema users with Radeon cards get the most visible win, Mac owners get a hint of what's coming, and the Rust work is a milestone for the kernel's long-term safety. If you're new to Linux, you don't need to do anything at all: keep installing your normal updates, and the new kernel will find you when your distro is ready.

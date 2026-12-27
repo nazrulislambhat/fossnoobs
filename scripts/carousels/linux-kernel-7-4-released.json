@@ -1,0 +1,56 @@
+{
+  "kicker": "News · Beginner",
+  "title": "Linux 7.4 is out: <em>what's new</em>",
+  "slides": [
+    {
+      "label": "Released",
+      "heading": "Out on 20 December",
+      "body": [
+        "Linus Torvalds released it",
+        "Seven test releases came first",
+        "Work on Linux 7.5 starts now"
+      ]
+    },
+    {
+      "label": "For Radeon owners",
+      "heading": "HDMI 2.1 by default",
+      "body": [
+        "4K at 120 Hz over HDMI",
+        "No kernel setting needed",
+        "FreeSync and TV game mode too"
+      ]
+    },
+    {
+      "label": "Milestone",
+      "heading": "Rust replaces C",
+      "body": [
+        "Android's Binder driver rewritten",
+        "The old C version is removed",
+        "First full Rust swap in real use"
+      ]
+    },
+    {
+      "label": "New chips",
+      "heading": "Early Apple M4 work",
+      "body": [
+        "Very basic, not usable daily yet",
+        "Google Tensor G5 support too",
+        "More Snapdragon X2 laptops"
+      ]
+    },
+    {
+      "label": "Verdict",
+      "heading": "When you'll get it",
+      "body": [
+        "Rolling distros: within days",
+        "Ubuntu, Mint, Debian: next release",
+        "Don't install it by hand"
+      ]
+    }
+  ],
+  "cta": "The full post covers EXT4, mobile networking and every distro's timing.",
+  "music": {
+    "style": "house",
+    "pickedAt": "2026-12-21T03:20:38.744Z"
+  }
+}

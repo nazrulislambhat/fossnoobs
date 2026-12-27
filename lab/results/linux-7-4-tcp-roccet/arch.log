@@ -1,0 +1,83 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+:: Synchronizing package databases...
+ core downloading...
+ extra downloading...
+→ exit 0 in 381ms
+
+### [02] Install iproute2 and Python (step)
+$ pkg_install iproute2 python procps-ng
+warning: procps-ng-4.0.8-1 is up to date -- skipping
+resolving dependencies...
+looking for conflicting packages...
+
+Package (4)     Old Version  New Version  Net Change  Download Size
+
+core/mpdecimal               4.0.1-3        0.32 MiB       0.10 MiB
+core/openssl-3               3.5.10-1       8.54 MiB       2.48 MiB
+core/iproute2   7.3.0-1      7.4.0-1        0.02 MiB       1.19 MiB
+core/python                  3.14.10-1     74.02 MiB      13.60 MiB
+
+Total Download Size:   17.37 MiB
+Total Installed Size:  86.01 MiB
+Net Upgrade Size:      82.90 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ python-3.14.10-1-x86_64 downloading...
+ openssl-3-3.5.10-1-x86_64 downloading...
+ iproute2-7.4.0-1-x86_64 downloading...
+ mpdecimal-4.0.1-3-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+upgrading iproute2...
+installing openssl-3...
+installing mpdecimal...
+installing python...
+Optional dependencies for python
+    python-setuptools: for building Python packages using tooling that is usually bundled with Python
+    python-pip: for installing Python packages using tooling that is usually bundled with Python
+    python-pipx: for installing Python software not packaged on Arch Linux
+    sqlite: for a default database integration [installed]
+    xz: for lzma [installed]
+    tk: for tkinter
+:: Running post-transaction hooks...
+(1/1) Arming ConditionNeedsUpdate...
+→ exit 0 in 966ms
+
+### [03] Show the running kernel (step)
+$ uname -r
+7.0.0-1024-azure
+→ exit 0 in 4ms
+
+### [04] List registered algorithms (step)
+$ cat /proc/sys/net/ipv4/tcp_available_congestion_control
+reno cubic
+→ exit 0 in 4ms
+
+### [05] List algorithms unprivileged programs may pick (step)
+$ cat /proc/sys/net/ipv4/tcp_allowed_congestion_control
+reno cubic
+→ exit 0 in 4ms
+
+### [06] Show the default for new connections (step)
+$ sysctl net.ipv4.tcp_congestion_control
+net.ipv4.tcp_congestion_control = cubic
+→ exit 0 in 4ms
+
+### [07] Pick reno for one socket and confirm with ss -ti (step)
+$ python3 /tmp/cc.py reno
+getsockopt says: reno
+State Recv-Q Send-Q Local Address:Port  Peer Address:Port
+ESTAB 0      0          127.0.0.1:43506    127.0.0.1:49111
+	 reno wscale:10,10 rto:201 rtt:0.036/0.018 mss:32741 pmtu:65535 rcvmss:536 advmss:65483 cwnd:10 bytes_acked:1 segs_out:2 segs_in:1 send 72757777778bps lastsnd:22 lastrcv:22 lastack:22 pacing_rate 145515555552bps delivered:1 app_limited rcv_space:65495 rcv_ssthresh:65495 minrtt:0.036 snd_wnd:65483 rcv_wnd:65536
+→ exit 0 in 52ms
+
+### [08] Ask for roccet on one socket (try)
+$ python3 /tmp/cc.py roccet
+setsockopt TCP_CONGESTION 'roccet' failed: [Errno 2] No such file or directory
+→ exit 1 in 25ms

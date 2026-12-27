@@ -1,0 +1,79 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+:: Synchronizing package databases...
+ core downloading...
+ extra downloading...
+→ exit 0 in 386ms
+
+### [02] Install e2fsprogs (step)
+$ pkg_install e2fsprogs
+warning: e2fsprogs-1.47.4-1 is up to date -- skipping
+ there is nothing to do
+→ exit 0 in 16ms
+
+### [03] Check the e2fsprogs version (step)
+$ mke2fs -V
+mke2fs 1.47.4 (6-Mar-2025)
+	Using EXT2FS Library version 1.47.4
+→ exit 0 in 5ms
+
+### [04] Create a 256 MiB image and some files to put in it (step)
+$ bash -c truncate -s 256M /tmp/ext4.img && mkdir -p /tmp/seed && echo hello > /tmp/seed/hello.txt && head -c 4M /dev/urandom > /tmp/seed/big.bin
+
+→ exit 0 in 24ms
+
+### [05] Make an ext4 filesystem with the distro defaults (step)
+$ mkfs.ext4 -q -F -d /tmp/seed /tmp/ext4.img
+
+→ exit 0 in 41ms
+
+### [06] Show the superblock features (step)
+$ bash -c dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep -E "^Filesystem features|^Default mount options"
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+Default mount options:    user_xattr acl
+→ exit 0 in 8ms
+
+### [07] Confirm no inline_data, encrypt or verity feature (step)
+$ bash -c ! dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep "^Filesystem features" | grep -wE "inline_data|encrypt|verity"
+
+→ exit 0 in 9ms
+
+### [08] Confirm a file is extent-mapped (step)
+$ bash -c debugfs -R "stat /big.bin" /tmp/ext4.img 2>/dev/null | grep -E "^Inode:|Flags:" && debugfs -R "ex /big.bin" /tmp/ext4.img
+Inode: 13   Type: regular    Mode:  0644   Flags: 0x80000
+debugfs 1.47.4 (6-Mar-2025)
+Level Entries       Logical        Physical Length Flags
+ 0/ 0   1/  1     0 -  4095   9013 -  13108   4096 
+→ exit 0 in 11ms
+
+### [09] Make a second filesystem with the encrypt feature (step)
+$ mkfs.ext4 -q -F -O encrypt /tmp/ext4.img
+
+→ exit 0 in 13ms
+
+### [10] Show that the encrypt flag is now set (step)
+$ bash -c dumpe2fs -h /tmp/ext4.img 2>/dev/null | grep "^Filesystem features" | grep -w encrypt
+Filesystem features:      has_journal ext_attr resize_inode dir_index orphan_file filetype extent 64bit flex_bg metadata_csum_seed encrypt sparse_super large_file huge_file dir_nlink extra_isize metadata_csum
+→ exit 0 in 9ms
+
+### [11] Make an ext3 filesystem with files in it (step)
+$ mkfs.ext3 -q -F -d /tmp/seed /tmp/ext4.img
+
+→ exit 0 in 74ms
+
+### [12] Turn on the extent feature, as an ext3-to-ext4 upgrade does (step)
+$ tune2fs -O extent /tmp/ext4.img
+tune2fs 1.47.4 (6-Mar-2025)
+→ exit 0 in 13ms
+
+### [13] Ask for the old file's extent tree (step)
+$ debugfs -R ex /big.bin /tmp/ext4.img
+debugfs 1.47.4 (6-Mar-2025)
+/big.bin: does not uses extent block maps
+→ exit 0 in 6ms
+
+### [14] Show the old file's inode flags (step)
+$ bash -c debugfs -R "stat /big.bin" /tmp/ext4.img 2>/dev/null | grep -E "Flags:"
+Inode: 12   Type: regular    Mode:  0644   Flags: 0x0
+→ exit 0 in 9ms

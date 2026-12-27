@@ -1,0 +1,38 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "beginner",
+    "title": "Linux Mint 27 is out. <em>Should you upgrade?</em>",
+    "art": {
+      "palette": "forest",
+      "motif": "rings",
+      "seed": "linux-mint-27-released",
+      "pickedAt": "2026-12-20T03:13:58.860Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "who-should",
+      "title": "Linux Mint 27: what should you do?",
+      "rows": [
+        {
+          "want": "New to Linux and installing fresh",
+          "pick": "Install Mint 27"
+        },
+        {
+          "want": "On Mint 22.3 and happy",
+          "pick": "No rush, supported to 2029"
+        },
+        {
+          "want": "On Mint 22.3 and curious",
+          "pick": "Wait for the official upgrade guide"
+        },
+        {
+          "want": "Dual-booting with Windows",
+          "pick": "Plan your partitions first"
+        }
+      ],
+      "footer": "Whatever you do, make a Timeshift snapshot before upgrading."
+    }
+  ]
+}
