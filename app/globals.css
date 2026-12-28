@@ -293,6 +293,8 @@
   .prose-fn hr { @apply my-12; }
   .prose-fn :not(pre) > code {
     @apply rounded-badge border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] tracking-normal;
+    /* Long hashes, paths and URLs in inline code wrap instead of widening the page on phones. */
+    overflow-wrap: anywhere;
   }
   .prose-fn table { @apply w-full border-collapse overflow-hidden rounded-card text-small; }
   .prose-fn .table-wrap { @apply overflow-x-auto rounded-card border border-border; }
