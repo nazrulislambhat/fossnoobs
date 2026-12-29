@@ -13,30 +13,30 @@
   "shots": [
     {
       "name": "who-should",
-      "title": "Linux 7.4: when will you get it?",
+      "title": "Linux 7.4: which distros have it?",
       "rows": [
         {
-          "want": "Arch, Tumbleweed or another rolling distro",
-          "pick": "It arrives in days"
+          "want": "Arch (rolling)",
+          "pick": "Still 7.3.11; 7.4 soon"
         },
         {
-          "want": "Fedora",
-          "pick": "Expect it after the first fixes"
+          "want": "Fedora 45",
+          "pick": "7.3.11; 7.4 after first fixes"
         },
         {
-          "want": "Ubuntu, Mint, Debian or Pop!_OS",
-          "pick": "Wait for your next release"
+          "want": "Ubuntu 26.04 LTS",
+          "pick": "7.0, standard and HWE"
         },
         {
-          "want": "Radeon card and an HDMI 2.1 TV",
-          "pick": "Worth the wait"
+          "want": "Debian 13",
+          "pick": "6.12, or 7.3 from backports"
         },
         {
           "want": "New to Linux",
           "pick": "Do nothing, keep updating"
         }
       ],
-      "footer": "Released 20 December 2026"
+      "footer": "Checked in the FossNoobs lab, 29 December 2026"
     }
   ]
 }

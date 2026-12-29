@@ -1,13 +1,20 @@
 ---
-title: "NVIDIA fixes a serious Linux driver flaw: which version you need, and how to check"
-deck: "NVIDIA's December security bulletin covers one high-severity bug in its Linux graphics driver. If you have an NVIDIA card and use NVIDIA's own driver, you want version 580.196.11, 595.112.13 or 620.73.04 or newer. Here's what the flaw does and what to do."
+title: "NVIDIA fixes a serious Linux driver flaw: which version you need, and which distros have shipped it"
+deck: "NVIDIA's December bulletin covers one high-severity bug in its Linux driver; the fixed versions are 580.196.11, 595.112.13 and 620.73.04. Three weeks on, the FossNoobs lab checked what Ubuntu, Fedora, Arch and Debian actually offer. Most do, but two common setups are still waiting."
 date: 2026-12-08
 section: news
 level: beginner
 tags: [nvidia, drivers, security, gpu, gaming]
+verdict: works
+testedOn:
+  - { distro: Fedora, version: "45", verdict: works }
+  - { distro: Ubuntu, version: "26.04", verdict: works }
+  - { distro: Debian, version: "13", verdict: works }
+  - { distro: Arch, version: "rolling", verdict: works }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/52418393477
 image: /images/nvidia-linux-driver-security-update-december-2026/cover.jpg
 imageAlt: ""
-reviewerNote: "Versions, scores and dates were checked against NVIDIA's own security bulletin of 7 December 2026 and GamingOnLinux's coverage the same day. We haven't tested the flaw or the new drivers in the FossNoobs lab."
+reviewerNote: "Versions, scores and dates come from NVIDIA's bulletin of 7 December 2026, cross-checked with GamingOnLinux. The distro table is from the FossNoobs lab on 29 December, which compared each repository's driver packages with the fixed versions; the lab has no NVIDIA card, so it checked packages, not a running driver."
 draft: true
 ---
 
@@ -33,6 +40,30 @@ NVIDIA ships its driver in several branches at once, and distros pick one. You d
 
 Data-centre cards (Tesla) on the R620 branch need 620.70.10, and businesses using NVIDIA's virtual GPU software get their fixes through NVIDIA's enterprise channels. NVIDIA also warns that older branches not listed may be affected too, and recommends moving to a current branch if you're on one.
 
+## Has your distro shipped the fix? We checked
+
+Distros package NVIDIA's driver themselves, so the fix reaches you on their schedule, not NVIDIA's. On 29 December the FossNoobs lab looked at the driver packages each distro offers in clean Ubuntu 26.04, Fedora 45, Debian 13 and Arch systems, and compared every version with the fixed ones:
+
+| Distro and package | Version offered | Fixed? |
+| --- | --- | --- |
+| Arch: nvidia-open, nvidia-utils | 620.85.02 | Yes |
+| Fedora 45 + RPM Fusion: akmod-nvidia | 620.85.02 | Yes |
+| Fedora 45 + RPM Fusion: akmod-nvidia-580xx | 580.196.07 | No (needs 580.196.11) |
+| Ubuntu 26.04: nvidia-driver-620 | 620.85.02 | Yes |
+| Ubuntu 26.04: nvidia-driver-595 | 595.112.13 | Yes |
+| Ubuntu 26.04: nvidia-driver-580 | 580.196.11 | Yes |
+| Ubuntu 26.04: nvidia-driver-610, -615 | 610.57.04, 615.78.08 | Branch not in the bulletin |
+| Debian 13 (non-free): nvidia-driver | 550.163.01 | Branch not in the bulletin |
+
+So:
+
+- **Arch, Fedora's main RPM Fusion driver and Ubuntu's 580, 595 and 620 packages** have the fix. Install your updates and restart.
+- **Fedora users on RPM Fusion's 580xx driver**, which older cards use, were still one release behind when we checked. Keep checking your updates over the next few days.
+- **Ubuntu users on the 610 or 615 packages** are on branches the bulletin doesn't list. NVIDIA warns that unlisted branches may be affected too. Ubuntu's Additional Drivers tool (or App Center's new Drivers page on 26.10) lets you switch to the 620 or 595 driver.
+- **Debian 13** still offers the 550 branch, which the bulletin doesn't list either. Debian's security team sometimes fixes older branches itself, so watch the [Debian security tracker](https://security-tracker.debian.org/tracker/) for the CVE rather than switching drivers by hand.
+
+A few of Ubuntu's older-looking packages, such as `nvidia-driver-570`, are only "transitional" names that pull in a newer branch, so the number in the package name isn't always the branch you get. That's another reason to check the version your system reports, below.
+
 ## How to check what you have
 
 The quickest way is to open a terminal and run:
@@ -49,11 +80,11 @@ If you'd rather not touch a terminal, Linux Mint's **Driver Manager** and Ubuntu
 
 <Shot
   src="/images/nvidia-linux-driver-security-update-december-2026/what-to-do.png"
-  alt="A chart with five rows. NVIDIA card with NVIDIA's driver: install updates today. Already on a fixed version: nothing to do. Using the open-source Nouveau driver: not in this bulletin. AMD or Intel graphics: not affected. Shared or multi-user machine: update first."
-  caption="The fix is a normal driver update. Most people just need to install their pending updates."
+  alt="A chart with five rows. Arch, Fedora's akmod-nvidia and Ubuntu's 580, 595 and 620 drivers: fixed, update and restart. Fedora with akmod-nvidia-580xx: not fixed yet, 580.196.07. Ubuntu 610 or 615 driver: switch to 620 or 595. Debian 13 on the 550 branch: watch Debian's security tracker. AMD, Intel or Nouveau: not affected."
+  caption="Where each distro stood when the lab checked on 29 December 2026."
 />
 
-**Install your updates.** For most people, the fix will arrive as an ordinary system update from your distro, so open your update manager and install what's waiting. If the new driver isn't there yet, check again over the next few days. Distros package NVIDIA's driver themselves, so timing varies. Arch Linux users who've updated recently may already have 620.73.04, which was in Arch's December install image.
+**Install your updates.** For most people, the fix will arrive as an ordinary system update from your distro, so open your update manager and install what's waiting. If the new driver isn't there yet, check again over the next few days; the table above shows where things stood on 29 December.
 
 **Restart afterwards.** A new graphics driver only takes effect after a reboot, so don't skip it.
 

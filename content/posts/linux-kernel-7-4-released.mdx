@@ -1,13 +1,20 @@
 ---
-title: "Linux 7.4 is out: what's new in the kernel, and when you'll get it"
-deck: "Linus Torvalds released Linux 7.4 on 20 December. It turns on HDMI 2.1 for AMD Radeon cards by default, swaps an Android driver for one written in Rust, and starts early work on Apple's M4 chips. Here's what matters, and when it reaches your distro."
+title: "Linux 7.4 is out: what's new, and which distros actually have it (we checked)"
+deck: "Linus Torvalds released Linux 7.4 on 20 December, with HDMI 2.1 on by default for AMD Radeon cards and a Rust driver replacing an old C one. Nine days later, we checked what Arch, Fedora, Ubuntu and Debian actually offer, and how to see which kernel you're running."
 date: 2026-12-21
 section: news
 level: beginner
 tags: [linux-kernel, kernel-7-4, amd, rust, apple-silicon]
+verdict: works
+testedOn:
+  - { distro: Fedora, version: "45", verdict: works }
+  - { distro: Ubuntu, version: "26.04", verdict: works }
+  - { distro: Debian, version: "13", verdict: works }
+  - { distro: Arch, version: "rolling", verdict: works }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/52418390713
 image: /images/linux-kernel-7-4-released/cover.jpg
 imageAlt: ""
-reviewerNote: "Release details were checked against coverage of the release published on 20 December 2026 and earlier feature previews from October and November 2026. We haven't run Linux 7.4 in the FossNoobs lab."
+reviewerNote: "Features come from coverage of the 20 December release and the October and November previews. The distro table is from the FossNoobs lab on 29 December, which asked each distro's own repositories which kernel they offer."
 draft: true
 ---
 
@@ -29,21 +36,42 @@ The kernel is the core of every Linux system: the part that talks to your proces
 
 **Better mobile connections.** A new method of managing network traffic, called ROCCET, aims to reduce lag on mobile data connections, where data tends to pile up and slow everything down.
 
+## Which distros have it? We checked
+
+New kernels reach you through your distro, so on 29 December, nine days after the release, the FossNoobs lab asked the official repositories of four popular distros which kernel they offer today:
+
+| Distro | Kernel offered on 29 December | Has 7.4? |
+| --- | --- | --- |
+| Arch Linux | 7.3.11 (linux), 6.18.71 (linux-lts) | Not yet |
+| Fedora 45 | 7.3.11, also in updates-testing | Not yet |
+| Ubuntu 26.04 LTS | 7.0.0-56 (both the standard and HWE kernels) | No |
+| Debian 13 | 6.12.122, or 7.3.8 from backports | No |
+
 <Shot
   src="/images/linux-kernel-7-4-released/who-should.png"
-  alt="A chart with five rows. You use Arch, openSUSE Tumbleweed or another rolling distro: it arrives in days. You use Fedora: expect it after the first fixes. You use Ubuntu, Mint, Debian or Pop!_OS: wait for your next release. You have a Radeon card and an HDMI 2.1 TV: worth the wait. You're new to Linux: do nothing."
-  caption="Most people get a new kernel through their normal updates. You don't need to install it by hand."
+  alt="A chart with five rows. Arch: still 7.3.11 on 29 December, 7.4 soon. Fedora 45: 7.3.11, 7.4 after first fixes. Ubuntu 26.04 LTS: 7.0, standard and HWE. Debian 13: 6.12, or 7.3 from backports. New to Linux: do nothing, keep updating."
+  caption="What each distro offered when the lab checked on 29 December 2026."
 />
 
-## When will you get it?
+Two things stand out. Even Arch, a rolling-release distro, was still on 7.3.11 more than a week later, so "rolling" doesn't mean "on release day". And Ubuntu 26.04's hardware enablement (HWE) kernel, which brings newer kernels to an LTS over time, still pointed at the same 7.0 build as the standard kernel.
 
-It depends on how your distro works.
+**Fedora** moves to new kernels during a release, but usually waits until they've had their first round of fixes, so expect 7.4 there in the new year.
 
-**Rolling-release distros** such as Arch and openSUSE Tumbleweed usually pass new kernels on within days. If you use one, it'll arrive in your normal updates soon.
+**Ubuntu, Linux Mint, Debian, Pop!_OS and Zorin OS** stay on the kernel they shipped with for most of a release's life, adding security fixes. Debian users who need newer hardware support can use backports, which already had 7.3. Everyone else gets 7.4 or newer with a later release. That's deliberate: these distros prefer a kernel that's been tested for months over one that's a week old.
 
-**Fedora** sits in between. It moves to new kernels during a release, but usually waits until they've had their first round of fixes.
+## How to check which kernel you're running
 
-**Ubuntu, Linux Mint, Debian, Pop!_OS and Zorin OS** stay on the kernel they shipped with for most of a release's life, adding security fixes. You'll get 7.4 or something newer when your distro releases its next version, not before. That's deliberate: these distros prefer a kernel that's been tested for months over one that's a day old.
+Open a terminal and type:
+
+```bash
+uname -r
+```
+
+It prints the version of the kernel your computer is running right now, such as `7.3.11-300.fc45.x86_64` on Fedora or `7.0.0-56-generic` on Ubuntu. The first two numbers are what matter: 7.3 means you don't have 7.4 yet.
+
+One catch we hit in the lab: inside a container (such as Docker or Distrobox), `uname -r` shows the *host* computer's kernel, not the distro's. Our Fedora, Ubuntu, Debian and Arch containers all reported the CI server's 7.0 kernel, which is why we asked the package manager instead. On a normal installed system, `uname -r` is all you need.
+
+To see whether a newer kernel is waiting, just install your updates as usual (Software Updater, Discover, GNOME Software or your package manager). A new kernel only takes effect after a restart.
 
 ## Should you install it yourself?
 
@@ -53,4 +81,4 @@ The one group that might want it sooner is people with an AMD Radeon card who ar
 
 ## What it means for you
 
-Linux 7.4 is a solid but mostly behind-the-scenes release. Gamers and home-cinema users with Radeon cards get the most visible win, Mac owners get a hint of what's coming, and the Rust work is a milestone for the kernel's long-term safety. If you're new to Linux, you don't need to do anything at all: keep installing your normal updates, and the new kernel will find you when your distro is ready.
+Linux 7.4 is a solid but mostly behind-the-scenes release, and as our check shows, it takes time to reach anyone. Gamers and home-cinema users with Radeon cards get the most visible win, Mac owners get a hint of what's coming, and the Rust work is a milestone for the kernel's long-term safety. If you're new to Linux, you don't need to do anything at all: keep installing your normal updates, and the new kernel will find you when your distro is ready.

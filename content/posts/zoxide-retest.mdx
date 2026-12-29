@@ -1,114 +1,143 @@
 ---
-title: "Setting up zoxide in 2026: the usual guide still works, except one import command on Arch"
-deck: "Install, shell hook and jumping work on Fedora 45, Ubuntu 26.04, Debian 13 and Arch. The import command most guides still show fails on Arch's zoxide 0.10.0."
-date: 2026-12-02
+title: "zoxide, the smarter cd: a complete setup guide, tested on Fedora, Ubuntu, Debian and Arch"
+deck: "Install it, hook it into bash, zsh or fish, learn the five commands you'll actually use, replace cd entirely if you like, and bring your history over from z or autojump. Every step was run on four distros, including the import command that now differs between versions."
+date: 2026-12-29
 section: guides
 level: intermediate
-tags: [command-line, zoxide]
-verdict: works-with-fix
+tags: [command-line, zoxide, bash, shell]
+verdict: works
 testedOn:
   - { distro: Fedora, version: "45", verdict: works }
   - { distro: Ubuntu, version: "26.04", verdict: works }
   - { distro: Debian, version: "13", verdict: works }
-  - { distro: Arch, version: "rolling", verdict: works-with-fix }
-ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833885866
+  - { distro: Arch, version: "rolling", verdict: works }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/52418398449
 image: /images/zoxide-retest/cover.jpg
 imageAlt: ""
-draft: false
+reviewerNote: "Commands, options and environment variables follow zoxide's own README. All 30 steps ran in clean Fedora 45, Ubuntu 26.04.1, Debian 13 and Arch containers on 29 December; the three that failed on each distro are the version-specific ones explained in the post."
+draft: true
 ---
 
-[zoxide](https://github.com/ajeetdsouza/zoxide) is the "smarter `cd`": it remembers the directories you visit and lets you jump back with `z` and a fragment of the name. Its setup has three steps that every guide repeats: install it from your distro's repos, add one line to your shell config, and optionally import your history from an older tool like `z` or autojump.
+[zoxide](https://github.com/ajeetdsouza/zoxide) is a "smarter `cd`". It remembers the directories you visit and ranks them by how often and how recently you use them, so `z foss` takes you to `~/work/projects/fossnoobs` from anywhere, without typing the path. It works in bash, zsh, fish and most other shells, and it's a single small program written in Rust.
 
-We ran those steps in clean containers of Fedora 45, Ubuntu 26.04, Debian 13 and Arch on 2 December 2026. The first two steps work everywhere. The import step fails on Arch, because Arch ships a newer zoxide that changed the command.
+This guide covers the whole setup, not just the first two commands. We ran every step in clean Fedora 45, Ubuntu 26.04, Debian 13 and Arch systems on 29 December 2026 (we first tested the basics on 2 December, and this is the full rewrite). Everything works on all four, with one catch: the command for importing history from older tools changed in zoxide 0.10, and distros currently ship versions on both sides of that change.
 
-## Four distros, four zoxide versions
+## Install it
 
-Every distro installed zoxide from its default repos with no extra repositories, but no two installed the same version:
+zoxide is in the default repositories of all four distros:
 
-| Distro | Package manager | zoxide version |
+```bash
+sudo dnf install zoxide      # Fedora
+sudo apt install zoxide      # Ubuntu, Debian
+sudo pacman -S zoxide        # Arch
+```
+
+No two distros gave us the same version:
+
+| Distro | zoxide version (29 December) | Import syntax |
 | --- | --- | --- |
-| Arch (rolling) | `pacman -S zoxide` | 0.10.0 |
-| Fedora 45 | `dnf install zoxide` | 0.9.9 |
-| Ubuntu 26.04 | `apt install zoxide` | 0.9.8 |
-| Debian 13 | `apt install zoxide` | 0.9.7 |
+| Arch (rolling) | 0.11.0 | New (zoxide import z) |
+| Fedora 45 | 0.9.9 | Old (--from=z) |
+| Ubuntu 26.04 | 0.9.8 | Old (--from=z) |
+| Debian 13 | 0.9.7 | Old (--from=z) |
 
-<Shot src="/images/zoxide-retest/versions.png" alt="Four terminals running zoxide --version: Arch prints zoxide 0.10.0, Fedora 45 prints 0.9.9, Ubuntu 26.04 prints 0.9.8, Debian 13 prints 0.9.7." caption="zoxide --version on each distro, from the test run" />
+Arch has moved from 0.10.0 to 0.11.0 since our first test. Check yours with `zoxide --version`; you'll need it later.
 
-That spread matters more than usual, because 0.10.0 changed how `zoxide import` works.
+If your distro's repositories don't have it, zoxide's README also offers an install script that puts the binary in `~/.local/bin`.
 
-## Step 1 and 2: install and hook into bash
+## Hook it into your shell
 
-The install and the shell hook worked as written on all four:
+zoxide needs one line at the **end** of your shell's config file. For bash:
 
 ```bash
-$ sudo apt install zoxide          # or dnf / pacman
-$ zoxide --version
-zoxide 0.9.7
-$ echo 'eval "$(zoxide init bash)"' >> ~/.bashrc
+echo 'eval "$(zoxide init bash)"' >> ~/.bashrc
 ```
 
-We then visited two directories and jumped back to one from `/` in a fresh interactive shell:
+For zsh, add `eval "$(zoxide init zsh)"` to the end of `~/.zshrc`. For fish, add `zoxide init fish | source` to `~/.config/fish/config.fish`. We generated the bash, zsh and fish hooks on all four distros without errors.
+
+Open a new terminal (or run `source ~/.bashrc`) for it to take effect. From then on, zoxide quietly records each directory you `cd` into, every time your prompt appears.
+
+**"Detected a possible configuration issue"?** zoxide 0.11.0 on Arch printed this warning in our test, then jumped correctly anyway. It's zoxide's built-in check noticing that its hook didn't run the way it expects, which happens when the `eval` line isn't the last thing in your config file (or, as in our case, in a script with no prompt). Move the line to the very end of `~/.bashrc`. If you're sure your setup is right, `_ZO_DOCTOR=0` silences it.
+
+## The commands you'll actually use
+
+After you've visited a few directories, these do most of the work. Our test visited three folders and then jumped from `/`:
 
 ```bash
-$ zoxide add /tmp/projects/fossnoobs
-$ zoxide add /tmp/notes
-$ cd / && z fossnoobs && pwd
-/tmp/projects/fossnoobs
+$ zoxide query --list --score
+   8.0 /srv/projects/fossnoobs/site
+   4.0 /root/notes/linux
+   4.0 /srv/projects/other
+
+$ z site            # one keyword
+/srv/projects/fossnoobs/site
+
+$ z notes linux     # several keywords, in order
+/root/notes/linux
+
+$ z ..              # up one level, like cd ..
+/srv/projects/fossnoobs
 ```
 
-Same result on every distro. If you only need the basics, any guide you find will get you there.
+The site directory scored 8 because we visited it twice; the others once.
 
-## Step 3: importing your old history
+- **`z foo`** jumps to the highest-ranked directory matching `foo`.
+- **`z foo bar`** matches both words, in that order.
+- **`z -`** goes back to the previous directory, and **`z ~/path`** works like a normal `cd`.
+- **`zoxide query foo`** prints the match without jumping, which is handy in scripts.
+- **`zi foo`** lets you pick from all the matches interactively.
 
-This is where guides go stale. Most still show the import with a `--from` flag:
+Two things caught us out. First, the **last keyword has to match the last part of the path**: `z site` found `/srv/projects/fossnoobs/site`, but `zoxide query fossnoobs` returned "no match found", because `fossnoobs` was a parent folder, not the end of any path we'd visited. Use `z fossnoobs site`, or visit the parent folder itself.
+
+Second, **`zi` needs fzf**, a separate fuzzy-finder program, and zoxide's README asks for version 0.51.0 or newer. The `zi` function exists on every distro, but fzf wasn't installed by default on Ubuntu, Debian or Arch in our test (on Fedora it was already there after we installed zsh and fish for the hook test). Install it with your package manager (`fzf` on all four) if you want interactive picking. With fzf installed, `z foo` followed by a space and Tab also shows interactive completions in bash 4.4+, zsh and fish.
+
+## Replace cd entirely (optional)
+
+If you'd rather keep typing `cd`, give the hook a different command name:
 
 ```bash
-$ zoxide import --from=z ~/.z --merge
+eval "$(zoxide init bash --cmd cd)"
 ```
 
-On Fedora, Ubuntu and Debian (zoxide 0.9.x) that command worked. On Arch it failed:
+That defines `cd` and `cdi` instead of `z` and `zi`. In our test, `cd site` from `/` went straight to `/srv/projects/fossnoobs/site`, and ordinary `cd /some/path` still works as before. `--cmd j` would give you `j` and `ji`, if you're used to autojump.
+
+## Tidying up
+
+- **Remove a directory** from the database with `zoxide remove /path/to/dir`. We removed `/srv/projects/other`, and it vanished from the list.
+- **Find the database:** by default it lives in `~/.local/share/zoxide/`. It's `db.zo` on zoxide 0.9.x; Arch's 0.11.0 used `db.txt`.
+- **Move it** with `_ZO_DATA_DIR`, for example to keep it in a synced folder: `export _ZO_DATA_DIR="$HOME/sync/zoxide"` before the `eval` line.
+- **Keep folders out** with `_ZO_EXCLUDE_DIRS`. We set `_ZO_EXCLUDE_DIRS="/tmp/secret"`, visited it, and it never reached the database. Separate several paths with colons.
+
+## Bring your history from z or autojump
+
+If you used z, autojump, fasd, z.lua, zsh-z or (on newer versions) atuin, you can import your old rankings so zoxide is useful from day one. This is the step where guides go out of date, because the command depends on your zoxide version.
+
+**zoxide 0.9.x** (Fedora 45, Ubuntu 26.04 and Debian 13 today) uses a `--from` flag and a path:
 
 ```bash
-$ zoxide import --from=z /tmp/z-data --merge
-error: unexpected argument '--from' found
-
-Usage: zoxide import [OPTIONS] <COMMAND>
-✕ exit code 2
+zoxide import --from=z ~/.z --merge
+zoxide import --from=autojump ~/.local/share/autojump/autojump.txt --merge
 ```
 
-zoxide 0.10.0 replaced the flag with a subcommand per tool (`atuin`, `autojump`, `fasd`, `z`, `z.lua`, `zsh-z`). Swapping in the subcommand is not enough either, because the new form no longer takes a file path ([log of that run](https://github.com/nazrulislambhat/fossnoobs/actions/runs/46833550727)):
+**zoxide 0.10.0 and newer** (Arch today) uses a subcommand per tool and finds the old data file in its default location by itself:
 
 ```bash
-$ zoxide import --merge z /tmp/z-data
-error: unexpected argument '/tmp/z-data' found
-
-Usage: zoxide import z [OPTIONS]
-✕ exit code 2
+zoxide import --merge z
+zoxide import --merge autojump
 ```
 
 <Fix>
-On zoxide 0.10.0, zoxide finds the other tool's data file in its default location by itself. Make sure your z history is at `~/.z` (z's default), put `--merge` before the subcommand, and leave the path off:
-
-```bash
-$ zoxide import --merge z
-```
-
-This worked on Arch, and the imported directory showed up in `zoxide query --list`:
-
-<Shot src="/images/zoxide-retest/arch-import.png" alt="Arch terminal: zoxide import --from=z fails with error: unexpected argument '--from' found, exit 2. Then cp /tmp/z-data ~/.z && zoxide import --merge z exits 0, and zoxide query --list shows /tmp/from-z." caption="Arch Linux: the guide's command fails, the new one works" />
+Each syntax fails on the other version, which is why three steps "failed" on every distro in our run. On Arch's 0.11.0, the old form stopped with `error: unexpected argument '--from' found`. On Fedora, Ubuntu and Debian, the new form stopped with `error: the following required arguments were not provided: --from <FROM>`. Run `zoxide --version` first and use the matching command. With the right one, the imported directories appeared in `zoxide query --list` on all four distros, for both z and autojump.
 </Fix>
 
-The same pattern applies to the other tools: `zoxide import --merge autojump`, `zoxide import --merge fasd`, and so on. Version 0.10.0 also added import from atuin.
+<Shot src="/images/zoxide-retest/which-import.png" alt="A chart: zoxide 0.9.x on Fedora 45, Ubuntu 26.04 and Debian 13: use the old --from flag with a path. zoxide 0.10 or newer on Arch: use the new subcommand with no path. Autojump, fasd, z.lua or zsh-z: same rule, swap the tool name. Not sure: check zoxide --version." caption="Pick the import command by version, not by guide." />
 
-## Which command should you use?
+When your distro moves to 0.10 or newer, the old command will stop working, so a guide that works on your machine today can break after an upgrade.
 
-Check your version first with `zoxide --version`:
+## What the lab found
 
-- **0.9.x** (Debian 13, Ubuntu 26.04, Fedora 45 today): `zoxide import --from=z ~/.z --merge`
-- **0.10.0 and later** (Arch today, other distros as they update): `zoxide import --merge z`
-
-When your distro moves to 0.10.0, the old command will stop working, so a guide that works on your machine today can break after an upgrade. We will re-run this test as the other distros update.
+All 30 steps ran on each distro, and every jump, query, removal, data-directory and exclude test gave the same result on Fedora 45, Ubuntu 26.04.1, Debian 13 and Arch. The three failures on each distro were expected: `zoxide query fossnoobs` (the last-keyword rule above) and whichever import syntax didn't match the installed version. The full logs are linked from the test results above.
 
 ## Verdict
 
-zoxide's install and everyday use are solid on all four distros. The one thing to watch is the history import: on Arch, use the new subcommand syntax shown above.
+zoxide is one of the easiest command-line upgrades you can make: one package, one line in your shell config, and `z` starts saving you keystrokes within a day. Put the hook at the end of your config, install fzf if you want `zi`, and check your version before importing old history.
