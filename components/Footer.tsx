@@ -45,7 +45,8 @@ function Column({
   );
 }
 
-export function Footer() {
+export function Footer({ sections }: { sections?: string[] } = {}) {
+  const cats = sections ? categories.filter((c) => sections.includes(c.slug)) : categories;
   const year = new Date().getFullYear();
   return (
     <footer className="mt-16 bg-inverse text-inverse-fg md:mt-24">
@@ -96,7 +97,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           <Column
             title="Sections"
-            links={categories.map((c) => [c.label, `/category/${c.slug}/`])}
+            links={cats.map((c) => [c.label, `/category/${c.slug}/`])}
           />
           <Column title="Publication" links={publication} />
           <Column title="Legal" links={legal} />
