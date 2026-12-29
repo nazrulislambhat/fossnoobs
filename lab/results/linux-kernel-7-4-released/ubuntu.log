@@ -1,0 +1,76 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
+Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:5 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1073 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+Get:8 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [850 kB]
+Get:11 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1345 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [981 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [41.0 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1023 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Fetched 29.2 MB in 3s (9976 kB/s)
+Reading package lists...
+→ exit 0 in 4120ms
+
+### [02] Kernel the machine is running (host kernel in a container) (step)
+$ uname -r
+7.0.0-1024-azure
+→ exit 0 in 27ms
+
+### [03] Kernel version from /proc (step)
+$ cat /proc/version
+Linux version 7.0.0-1024-azure (buildd@lcy02-amd64-051) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+→ exit 0 in 4ms
+
+### [04] Kernel offered by Ubuntu's repos (generic meta-package) (step)
+$ apt-cache policy linux-image-generic
+linux-image-generic:
+  Installed: (none)
+  Candidate: 7.0.0-56.56
+  Version table:
+     7.0.0-56.56 500
+        500 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages
+     7.0.0-48.48 500
+        500 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages
+     7.0.0-14.14 500
+        500 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages
+→ exit 0 in 553ms
+
+### [05] HWE kernel meta-package (try)
+$ apt-cache policy linux-image-generic-hwe-26.04
+linux-image-generic-hwe-26.04:
+  Installed: (none)
+  Candidate: 7.0.0-56.56
+  Version table:
+     7.0.0-56.56 500
+        500 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages
+     7.0.0-48.48 500
+        500 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages
+     7.0.0-14.14 500
+        500 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages
+→ exit 0 in 505ms
+
+### [06] Is the offered kernel 7.4 or newer? (step)
+$ bash -c 
+case "$FN_DISTRO" in
+  fedora) v=$(dnf repoquery --latest-limit=1 --qf "%{version}\n" kernel 2>/dev/null | tail -1) ;;
+  ubuntu) v=$(apt-cache policy linux-image-generic | awk "/Candidate/{print \$2}") ;;
+  debian) v=$(apt-cache policy linux-image-amd64 | awk "/Candidate/{print \$2}") ;;
+  arch) v=$(pacman -Si linux | awk "/^Version/{print \$3}") ;;
+esac
+echo "offered: $v"
+mm=$(echo "$v" | grep -oE "^[0-9]+\.[0-9]+")
+if [ "$(printf "%s\n7.4\n" "$mm" | sort -V | head -1)" = "7.4" ]; then echo "7.4 or newer: yes"; else echo "7.4 or newer: not yet"; fi
+offered: 7.0.0-56.56
+7.4 or newer: not yet
+→ exit 0 in 547ms

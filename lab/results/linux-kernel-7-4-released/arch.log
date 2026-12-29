@@ -1,0 +1,82 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+:: Synchronizing package databases...
+ core downloading...
+ extra downloading...
+→ exit 0 in 414ms
+
+### [02] Kernel the machine is running (host kernel in a container) (step)
+$ uname -r
+7.0.0-1024-azure
+→ exit 0 in 3ms
+
+### [03] Kernel version from /proc (step)
+$ cat /proc/version
+Linux version 7.0.0-1024-azure (buildd@lcy02-amd64-051) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+→ exit 0 in 4ms
+
+### [04] Kernel offered by Arch's repos (step)
+$ pacman -Si linux
+Repository      : core
+Name            : linux
+Version         : 7.3.11.arch1-2
+Description     : The Linux kernel and modules
+Architecture    : x86_64
+URL             : https://github.com/archlinux/linux
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : KSMBD-MODULE  NTSYNC-MODULE  VIRTUALBOX-GUEST-MODULES  WIREGUARD-MODULE
+Depends On      : coreutils  initramfs  kmod
+Optional Deps   : linux-headers: headers and scripts for building modules
+                  linux-firmware: firmware images needed for some devices
+                  scx-scheds: to use sched-ext schedulers
+                  wireless-regdb: to set the correct wireless channels of your country
+Conflicts With  : None
+Replaces        : virtualbox-guest-modules-arch  wireguard-arch
+Download Size   : 151.46 MiB
+Installed Size  : 151.80 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Thu Dec 24 19:23:27 2026
+Validated By    : SHA-256 Sum  Signature
+→ exit 0 in 142ms
+
+### [05] LTS kernel (try)
+$ pacman -Si linux-lts
+Repository      : core
+Name            : linux-lts
+Version         : 6.18.71-2
+Description     : The LTS Linux kernel and modules
+Architecture    : x86_64
+URL             : https://www.kernel.org
+Licenses        : Apache-2.0 OR MIT  BSD-2-Clause OR GPL-2.0-or-later  BSD-3-Clause  BSD-3-Clause OR GPL-2.0-only  BSD-3-Clause OR GPL-2.0-or-later  BSD-3-Clause-Clear  GPL-1.0-or-later  GPL-1.0-or-later OR BSD-3-Clause  GPL-2.0-only  GPL-2.0-only OR Apache-2.0  GPL-2.0-only OR BSD-2-Clause  GPL-2.0-only OR BSD-3-Clause  GPL-2.0-only OR CDDL-1.0  GPL-2.0-only OR Linux-OpenIB  GPL-2.0-only OR MIT  GPL-2.0-only OR MPL-1.1  GPL-2.0-only OR X11  GPL-2.0-only WITH Linux-syscall-note  GPL-2.0-or-later  GPL-2.0-or-later OR BSD-2-Clause  GPL-2.0-or-later OR BSD-3-Clause  GPL-2.0-or-later OR MIT  GPL-2.0-or-later OR X11  GPL-2.0-or-later WITH GCC-exception-2.0  ISC  LGPL-2.0-or-later  LGPL-2.1-only  LGPL-2.1-only OR BSD-2-Clause  LGPL-2.1-or-later  MIT  MPL-1.1  X11  Zlib
+Groups          : None
+Provides        : KSMBD-MODULE  NTSYNC-MODULE  VIRTUALBOX-GUEST-MODULES  WIREGUARD-MODULE
+Depends On      : coreutils  initramfs  kmod
+Optional Deps   : linux-lts-headers: headers and scripts for building modules
+                  linux-firmware: firmware images needed for some devices
+                  scx-scheds: to use sched-ext schedulers
+                  wireless-regdb: to set the correct wireless channels of your country
+Conflicts With  : None
+Replaces        : wireguard-lts
+Download Size   : 155.74 MiB
+Installed Size  : 156.20 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Thu Dec 24 19:44:28 2026
+Validated By    : SHA-256 Sum  Signature
+→ exit 0 in 144ms
+
+### [06] Is the offered kernel 7.4 or newer? (step)
+$ bash -c 
+case "$FN_DISTRO" in
+  fedora) v=$(dnf repoquery --latest-limit=1 --qf "%{version}\n" kernel 2>/dev/null | tail -1) ;;
+  ubuntu) v=$(apt-cache policy linux-image-generic | awk "/Candidate/{print \$2}") ;;
+  debian) v=$(apt-cache policy linux-image-amd64 | awk "/Candidate/{print \$2}") ;;
+  arch) v=$(pacman -Si linux | awk "/^Version/{print \$3}") ;;
+esac
+echo "offered: $v"
+mm=$(echo "$v" | grep -oE "^[0-9]+\.[0-9]+")
+if [ "$(printf "%s\n7.4\n" "$mm" | sort -V | head -1)" = "7.4" ]; then echo "7.4 or newer: yes"; else echo "7.4 or newer: not yet"; fi
+offered: 7.3.11.arch1-2
+7.4 or newer: not yet
+→ exit 0 in 154ms

@@ -1,0 +1,63 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Hit:1 http://deb.debian.org/debian stable InRelease
+Get:2 http://deb.debian.org/debian stable-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security stable-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian stable/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian stable-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security stable-security/main amd64 Packages [328 kB]
+Fetched 10.1 MB in 1s (14.3 MB/s)
+Reading package lists...
+→ exit 0 in 1132ms
+
+### [02] Kernel the machine is running (host kernel in a container) (step)
+$ uname -r
+7.0.0-1024-azure
+→ exit 0 in 2ms
+
+### [03] Kernel version from /proc (step)
+$ cat /proc/version
+Linux version 7.0.0-1024-azure (buildd@lcy02-amd64-051) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+→ exit 0 in 2ms
+
+### [04] Kernel offered by Debian's repos (step)
+$ apt-cache policy linux-image-amd64
+linux-image-amd64:
+  Installed: (none)
+  Candidate: 6.12.122-1
+  Version table:
+     6.12.122-1 500
+        500 http://deb.debian.org/debian-security stable-security/main amd64 Packages
+     6.12.117-1 500
+        500 http://deb.debian.org/debian stable/main amd64 Packages
+→ exit 0 in 409ms
+
+### [05] Kernel in backports (try)
+$ bash -c . /etc/os-release; echo "deb http://deb.debian.org/debian ${VERSION_CODENAME}-backports main" > /etc/apt/sources.list.d/bp.list && apt-get update -q >/dev/null && apt-cache policy linux-image-amd64 | sed -n "1,12p"
+linux-image-amd64:
+  Installed: (none)
+  Candidate: 6.12.122-1
+  Version table:
+     7.3.8-1~bpo13+1 100
+        100 http://deb.debian.org/debian trixie-backports/main amd64 Packages
+     6.12.122-1 500
+        500 http://deb.debian.org/debian-security stable-security/main amd64 Packages
+     6.12.117-1 500
+        500 http://deb.debian.org/debian stable/main amd64 Packages
+→ exit 0 in 1033ms
+
+### [06] Is the offered kernel 7.4 or newer? (step)
+$ bash -c 
+case "$FN_DISTRO" in
+  fedora) v=$(dnf repoquery --latest-limit=1 --qf "%{version}\n" kernel 2>/dev/null | tail -1) ;;
+  ubuntu) v=$(apt-cache policy linux-image-generic | awk "/Candidate/{print \$2}") ;;
+  debian) v=$(apt-cache policy linux-image-amd64 | awk "/Candidate/{print \$2}") ;;
+  arch) v=$(pacman -Si linux | awk "/^Version/{print \$3}") ;;
+esac
+echo "offered: $v"
+mm=$(echo "$v" | grep -oE "^[0-9]+\.[0-9]+")
+if [ "$(printf "%s\n7.4\n" "$mm" | sort -V | head -1)" = "7.4" ]; then echo "7.4 or newer: yes"; else echo "7.4 or newer: not yet"; fi
+offered: 6.12.122-1
+7.4 or newer: not yet
+→ exit 0 in 418ms
