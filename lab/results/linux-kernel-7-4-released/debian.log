@@ -7,9 +7,9 @@ Get:3 http://deb.debian.org/debian-security stable-security InRelease [43.4 kB]
 Get:4 http://deb.debian.org/debian stable/main amd64 Packages [9679 kB]
 Get:5 http://deb.debian.org/debian stable-updates/main amd64 Packages [1108 B]
 Get:6 http://deb.debian.org/debian-security stable-security/main amd64 Packages [328 kB]
-Fetched 10.1 MB in 1s (14.3 MB/s)
+Fetched 10.1 MB in 1s (10.2 MB/s)
 Reading package lists...
-→ exit 0 in 1132ms
+→ exit 0 in 1544ms
 
 ### [02] Kernel the machine is running (host kernel in a container) (step)
 $ uname -r
@@ -31,7 +31,7 @@ linux-image-amd64:
         500 http://deb.debian.org/debian-security stable-security/main amd64 Packages
      6.12.117-1 500
         500 http://deb.debian.org/debian stable/main amd64 Packages
-→ exit 0 in 409ms
+→ exit 0 in 525ms
 
 ### [05] Kernel in backports (try)
 $ bash -c . /etc/os-release; echo "deb http://deb.debian.org/debian ${VERSION_CODENAME}-backports main" > /etc/apt/sources.list.d/bp.list && apt-get update -q >/dev/null && apt-cache policy linux-image-amd64 | sed -n "1,12p"
@@ -45,7 +45,7 @@ linux-image-amd64:
         500 http://deb.debian.org/debian-security stable-security/main amd64 Packages
      6.12.117-1 500
         500 http://deb.debian.org/debian stable/main amd64 Packages
-→ exit 0 in 1033ms
+→ exit 0 in 1237ms
 
 ### [06] Is the offered kernel 7.4 or newer? (step)
 $ bash -c 
@@ -60,4 +60,4 @@ mm=$(echo "$v" | grep -oE "^[0-9]+\.[0-9]+")
 if [ "$(printf "%s\n7.4\n" "$mm" | sort -V | head -1)" = "7.4" ]; then echo "7.4 or newer: yes"; else echo "7.4 or newer: not yet"; fi
 offered: 6.12.122-1
 7.4 or newer: not yet
-→ exit 0 in 418ms
+→ exit 0 in 549ms

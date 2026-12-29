@@ -2,16 +2,16 @@
 ### [01] Refresh package lists (step)
 $ pkg_refresh
 Metadata cache created.
-→ exit 0 in 4652ms
+→ exit 0 in 6478ms
 
 ### [02] Kernel the machine is running (host kernel in a container) (step)
 $ uname -r
-7.0.0-1021-aws
+7.0.0-1024-azure
 → exit 0 in 2ms
 
 ### [03] Kernel version from /proc (step)
 $ cat /proc/version
-Linux version 7.0.0-1021-aws (buildd@lcy02-amd64-078) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026
+Linux version 7.0.0-1024-azure (buildd@lcy02-amd64-051) (x86_64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
 → exit 0 in 2ms
 
 ### [04] Kernel offered by Fedora's repos (step)
@@ -19,15 +19,15 @@ $ dnf repoquery --latest-limit=1 --qf %{name} %{version}-%{release}\n kernel
 Updating and loading repositories:
 Repositories loaded.
 kernel 7.3.11-300.fc45
-→ exit 0 in 482ms
+→ exit 0 in 603ms
 
 ### [05] Kernel in updates-testing (try)
 $ dnf repoquery --enablerepo=updates-testing --latest-limit=1 --qf %{name} %{version}-%{release}\n kernel
 Updating and loading repositories:
- Fedora 45 - x86_64 - Test Updates      100% |  13.6 MiB/s |   5.5 MiB |  00m00s
+ Fedora 45 - x86_64 - Test Updates      100% |   3.9 MiB/s |   5.5 MiB |  00m01s
 Repositories loaded.
 kernel 7.3.11-300.fc45
-→ exit 0 in 1497ms
+→ exit 0 in 2869ms
 
 ### [06] Is the offered kernel 7.4 or newer? (step)
 $ bash -c 
@@ -42,4 +42,4 @@ mm=$(echo "$v" | grep -oE "^[0-9]+\.[0-9]+")
 if [ "$(printf "%s\n7.4\n" "$mm" | sort -V | head -1)" = "7.4" ]; then echo "7.4 or newer: yes"; else echo "7.4 or newer: not yet"; fi
 offered: 7.3.11
 7.4 or newer: not yet
-→ exit 0 in 482ms
+→ exit 0 in 605ms

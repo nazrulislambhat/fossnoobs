@@ -5,27 +5,27 @@ Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
 Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
 Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
 Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
-Get:5 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1073 kB]
-Get:6 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
-Get:7 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
-Get:8 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:6 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [850 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
 Get:9 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
-Get:10 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [850 kB]
-Get:11 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1073 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
 Get:12 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
-Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1345 kB]
-Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [981 kB]
-Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [41.0 kB]
-Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1023 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1023 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1345 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [981 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [41.0 kB]
 Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
-Fetched 29.2 MB in 3s (9976 kB/s)
+Fetched 29.2 MB in 4s (7966 kB/s)
 Reading package lists...
-→ exit 0 in 4120ms
+→ exit 0 in 7275ms
 
 ### [02] Kernel the machine is running (host kernel in a container) (step)
 $ uname -r
 7.0.0-1024-azure
-→ exit 0 in 27ms
+→ exit 0 in -188ms
 
 ### [03] Kernel version from /proc (step)
 $ cat /proc/version
@@ -44,7 +44,7 @@ linux-image-generic:
         500 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages
      7.0.0-14.14 500
         500 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages
-→ exit 0 in 553ms
+→ exit 0 in 1188ms
 
 ### [05] HWE kernel meta-package (try)
 $ apt-cache policy linux-image-generic-hwe-26.04
@@ -58,7 +58,7 @@ linux-image-generic-hwe-26.04:
         500 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages
      7.0.0-14.14 500
         500 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages
-→ exit 0 in 505ms
+→ exit 0 in 133ms
 
 ### [06] Is the offered kernel 7.4 or newer? (step)
 $ bash -c 
@@ -73,4 +73,4 @@ mm=$(echo "$v" | grep -oE "^[0-9]+\.[0-9]+")
 if [ "$(printf "%s\n7.4\n" "$mm" | sort -V | head -1)" = "7.4" ]; then echo "7.4 or newer: yes"; else echo "7.4 or newer: not yet"; fi
 offered: 7.0.0-56.56
 7.4 or newer: not yet
-→ exit 0 in 547ms
+→ exit 0 in 721ms
