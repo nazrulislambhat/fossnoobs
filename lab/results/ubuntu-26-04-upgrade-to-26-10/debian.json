@@ -1,0 +1,2 @@
+{"distro":"debian","version":"13","pretty":"Debian GNU/Linux 13 (trixie)","verdict":"works","date":"2026-12-29T00:37:58Z","steps":[{"n":1,"kind":"step","label":"Not applicable on debian","cmd":"true","exit":0,"ms":1,"output":""}
+],"notes":"Ubuntu-only test; nothing to run on Debian GNU/Linux 13 (trixie)."}

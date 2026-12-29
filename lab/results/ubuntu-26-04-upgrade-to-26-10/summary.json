@@ -1,0 +1,39 @@
+{
+  "test": "ubuntu-26-04-upgrade-to-26-10",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/52418395860",
+  "date": "2026-12-29T00:38:21Z",
+  "distros": [
+    {
+      "distro": "arch",
+      "version": "rolling",
+      "pretty": "Arch Linux",
+      "verdict": "works",
+      "steps": 1,
+      "failed": 0
+    },
+    {
+      "distro": "debian",
+      "version": "13",
+      "pretty": "Debian GNU/Linux 13 (trixie)",
+      "verdict": "works",
+      "steps": 1,
+      "failed": 0
+    },
+    {
+      "distro": "fedora",
+      "version": "45",
+      "pretty": "Fedora Linux 45 (Container Image)",
+      "verdict": "works",
+      "steps": 1,
+      "failed": 0
+    },
+    {
+      "distro": "ubuntu",
+      "version": "26.04",
+      "pretty": "Ubuntu 26.04.1 LTS",
+      "verdict": "works",
+      "steps": 10,
+      "failed": 1
+    }
+  ]
+}
