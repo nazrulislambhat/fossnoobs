@@ -19,7 +19,7 @@ export function Byline({ children }: { children?: React.ReactNode }) {
       <TeamAvatar />
       <div className="grid gap-0.5">
         <p className="text-small font-semibold text-fg">
-          By <Link href="/about/#who-is-behind-it" className="title-link">{site.author.name}</Link>
+          By <Link href="/about/#who-is-behind-it" className="title-link">{site.author.display}</Link>
         </p>
         {children}
       </div>
@@ -35,7 +35,7 @@ export function AuthorBox({ note }: { note?: string }) {
         <TeamAvatar size="lg" />
         <div className="grid gap-2">
           <p className="label text-fg-muted">Edited and tested by</p>
-          <p className="heading text-h3">{site.author.name}</p>
+          <p className="heading text-h3">{site.author.display}</p>
           <p className="max-w-[60ch] text-small text-fg-muted">
             {site.author.bio}
           </p>

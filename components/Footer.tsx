@@ -50,8 +50,8 @@ export function Footer({ sections }: { sections?: string[] } = {}) {
   return (
     <footer className="mt-16 bg-inverse text-inverse-fg md:mt-24">
       <div className="site-frame border-b-2 border-white/15 pt-12 pb-8 md:pt-16">
-        <Link href="/" aria-label={`${site.nameInline} home`} className="block font-display text-[clamp(3.5rem,14vw,13rem)] font-extrabold leading-[0.82] tracking-[-0.055em] text-white hover:text-white">
-          foss<span className="text-orange">noobs</span>
+        <Link href="/" aria-label={`${site.nameInline} home`} className="block font-display text-[clamp(3.5rem,14vw,13rem)] font-extrabold leading-[0.82] tracking-[-0.03em] text-white hover:text-white">
+          FOSS<span className="text-orange">NOOBS</span>
         </Link>
       </div>
       <div className="site-frame grid gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] lg:gap-16">

@@ -8,13 +8,13 @@ import { ArrowRight } from "@/components/Icons";
 import { getAllPosts } from "@/lib/posts";
 import { withImages } from "@/lib/images";
 import { recentReleases } from "@/lib/releases";
-import { categories, categoryBySlug, site } from "@/lib/site";
+import { categories, categoryBySlug } from "@/lib/site";
 import { formatDate, levels, type Level, type PostMeta } from "@/lib/format";
 
 /*
  * Home page, "Bold" layout (Dec 2026): white, black, orange and lime, 2px black rules,
  * a Swiss poster grid. Reads top to bottom:
- *   giant headline → lead grid → latest row → shipped recently → from the lab
+ *   lead grid → latest row → shipped recently → from the lab
  *   → read at your level → start here → every section → more articles + picks → subscribe
  * Each block takes posts earlier blocks haven't used; the level and section blocks are indexes.
  */
@@ -134,26 +134,13 @@ export default async function Home() {
   const sections = categories.map((c) => ({ ...c, posts: posts.filter((p) => p.section === c.slug) })).filter((c) => c.posts.length > 0);
   const more = take(posts, 6);
   const picks = pickPosts(posts);
-  const updated = posts[0]?.date;
 
   return (
     <>
-      {/* Headline */}
-      <section aria-label="Introduction" className="site-frame grid gap-8 pt-8 pb-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end lg:gap-10 lg:pb-10">
-        <h1 className="heading text-mega tracking-[-0.055em] text-balance">
-          <span className="sr-only">FossNoobs: </span>Linux for every level.
-        </h1>
-        <div className="grid gap-4 border-t-2 border-fg pt-4 lg:mb-3 lg:border-t-0 lg:pt-0">
-          <p className="text-lead font-medium">Linux news, tested guides and deep dives for every level. Commands checked on Fedora, Ubuntu, Debian and Arch.</p>
-          <p className="label text-fg-muted">
-            By {site.author.name} · Mon / Wed / Fri
-            {updated && <> · Updated <time dateTime={updated}>{formatDate(updated)}</time></>}
-          </p>
-        </div>
-      </section>
+      <h1 className="sr-only">FossNoobs: Linux news, tested guides and deep dives for every level</h1>
 
       {lead && (
-        <div className="site-frame">
+        <div className="site-frame pt-8 md:pt-12">
           <LeadGrid lead={lead} side={side} />
         </div>
       )}

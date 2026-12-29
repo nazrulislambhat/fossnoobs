@@ -1,4 +1,4 @@
-// FossNoobs logo: the penguin-head mark + "foss" (ink) "noobs" (orange) wordmark in Inter ExtraBold.
+// FossNoobs logo (Bold, Dec 2026): a square head mark + "FOSS" (ink) "NOOBS" (orange) in Inter Tight ExtraBold.
 // Pure SVG strings built from code; colours are parameters.
 import fs from "node:fs";
 import path from "node:path";
@@ -6,27 +6,27 @@ import path from "node:path";
 const here = path.dirname(new URL(import.meta.url).pathname);
 const W = JSON.parse(fs.readFileSync(path.join(here, "wordmark.json"), "utf8"));
 
-export const COLORS = { ink: "#200B00", paper: "#F1EFEB", orange: "#FE6200" };
+export const COLORS = { ink: "#0A0A0A", paper: "#FFFFFF", orange: "#FE6200", lime: "#D2D55A" };
 
 /*
- * Mark, in a 60x48 box: a round head (r 24), a beak pointing right, one eye.
+ * Mark, in a 60x48 box: a square head (48x48, Bold has no round corners), a beak pointing right, a square eye.
  * head = head colour, beak = beak colour, eye = eye colour (usually the background).
  */
 export const MARK = { w: 60, h: 48 };
 export function markPaths({ head = COLORS.ink, beak = COLORS.orange, eye = COLORS.paper } = {}) {
-  return `<circle cx="24" cy="24" r="24" fill="${head}"/>` +
-    `<path d="M43 16.5 L60 24 L43 31.5 Z" fill="${beak}"/>` +
-    `<circle cx="31" cy="16.5" r="3.8" fill="${eye}"/>`;
+  return `<rect x="0" y="0" width="48" height="48" fill="${head}"/>` +
+    `<path d="M48 14 L60 24 L48 34 Z" fill="${beak}"/>` +
+    `<rect x="29" y="11" width="8" height="8" fill="${eye}"/>`;
 }
 export function markSvg(opts = {}) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${MARK.w} ${MARK.h}" width="${MARK.w}" height="${MARK.h}" role="img" aria-label="FossNoobs"><title>FossNoobs</title>${markPaths(opts)}</svg>`;
 }
 
-/* Lockup geometry: mark 48 high, wordmark ascender 30 high, baseline at 37. */
-const ASC = 30;
+/* Lockup geometry: mark 48 high, capitals 32 high and centred on it (baseline at 40). */
+const ASC = 32;
 const k = ASC / W.ascender;
-const BASE = 37;
-const TEXT_X = MARK.w + 12;
+const BASE = 40;
+const TEXT_X = MARK.w + 10;
 export const LOGO = { w: Math.ceil(TEXT_X + W.width * k + 1), h: 48 };
 
 export function wordmarkPaths({ foss = COLORS.ink, noobs = COLORS.orange } = {}) {

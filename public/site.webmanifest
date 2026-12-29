@@ -1,11 +1,11 @@
 {
   "name": "FossNoobs",
   "short_name": "FossNoobs",
-  "description": "Everyone starts as a noob. Linux news, tested guides, distro picks and open-source apps for every level.",
+  "description": "Linux news, tested guides, distro picks and open-source apps for every level.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F1EFEB",
-  "theme_color": "#F1EFEB",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "/icon-192.png",

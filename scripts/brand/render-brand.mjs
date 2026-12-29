@@ -13,10 +13,12 @@ import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
 import { COLORS, LOGO, MARK, logoSvg, markPaths, markSvg } from "./logo.mjs";
 
+// --site-only: website logos and icons only; leaves the social kit (brand/, og-default.jpg) as it is.
+const SITE_ONLY = process.argv.includes("--site-only");
 const root = process.cwd();
 const pub = path.join(root, "public");
-const kit = path.join(root, "brand");
-fs.rmSync(kit, { recursive: true, force: true });
+const kit = SITE_ONLY ? path.join(root, "media/brand-tmp") : path.join(root, "brand");
+if (!SITE_ONLY) fs.rmSync(kit, { recursive: true, force: true });
 fs.mkdirSync(kit, { recursive: true });
 const font = (pkg, file) => pathToFileURL(path.join(root, "node_modules/@fontsource-variable", pkg, "files", file)).href;
 const css = `
@@ -32,14 +34,14 @@ fs.writeFileSync(path.join(pub, "logo-dark.svg"), logoSvg({ theme: "dark" }));
 fs.writeFileSync(path.join(pub, "logo-symbol.svg"), markSvg());
 // Favicon follows the browser theme: dark head on light tabs, light head on dark tabs.
 fs.writeFileSync(path.join(pub, "favicon.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -8 64 64" width="64" height="64"><title>FossNoobs</title><style>.h{fill:${COLORS.ink}}.e{fill:${COLORS.paper}}@media (prefers-color-scheme:dark){.h{fill:${COLORS.paper}}.e{fill:${COLORS.ink}}}</style><circle class="h" cx="24" cy="24" r="24"/><path d="M43 16.5 L60 24 L43 31.5 Z" fill="${COLORS.orange}"/><circle class="e" cx="31" cy="16.5" r="3.8"/></svg>`);
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -8 64 64" width="64" height="64"><title>FossNoobs</title><style>.h{fill:${COLORS.ink}}.e{fill:${COLORS.paper}}@media (prefers-color-scheme:dark){.h{fill:${COLORS.paper}}.e{fill:${COLORS.ink}}}</style><rect class="h" width="48" height="48"/><path d="M48 14 L60 24 L48 34 Z" fill="${COLORS.orange}"/><rect class="e" x="29" y="11" width="8" height="8"/></svg>`);
 // Safari pinned tab: one colour, eye cut out.
 fs.writeFileSync(path.join(pub, "safari-pinned-tab.svg"),
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -8 64 64"><path fill-rule="evenodd" d="M48 24a24 24 0 1 1-48 0a24 24 0 1 1 48 0zM34.8 16.5a3.8 3.8 0 1 0-7.6 0a3.8 3.8 0 1 0 7.6 0z"/><path d="M43 16.5 L60 24 L43 31.5 Z"/></svg>`);
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -8 64 64"><path fill-rule="evenodd" d="M0 0H48V48H0ZM29 11V19H37V11Z"/><path d="M48 14 L60 24 L48 34 Z"/></svg>`);
 console.log("wrote public/logo-light.svg, logo-dark.svg, logo-symbol.svg, favicon.svg, safari-pinned-tab.svg");
 
 /* ---------- Square icon: the mark centred on a solid ground ---------- */
-// The head (circle at 24,24 in the mark) is centred; the beak sticks out to the right.
+// The head (square centred at 24,24 in the mark) is centred; the beak sticks out to the right.
 // `center: "mark"` centres the whole mark instead (used for tiny favicons, where it fits better).
 function iconSvg(px, { bg = COLORS.ink, head = COLORS.paper, beak = COLORS.orange, eye, share = 0.62, radius = 0, center = "head" } = {}) {
   const w = px * share, s = w / MARK.w;
@@ -88,9 +90,10 @@ const svgPage = (svg) => page(svg, "body { background: transparent; }");
 // App icons (full-bleed squares; the OS rounds the corners). Maskable: mark inside the 80% safe circle.
 for (const [file, px, share] of [["apple-touch-icon.png", 180, 0.62], ["icon-192.png", 192, 0.62], ["icon-512.png", 512, 0.62], ["icon-1024.png", 1024, 0.62], ["icon-maskable-512.png", 512, 0.5], ["icon-maskable-1024.png", 1024, 0.5]])
   await shot(svgPage(iconSvg(px, { share })), path.join(pub, file), px, px);
-// favicon.ico layers: rounded coffee tile so it reads on light and dark tabs.
-for (const px of [16, 32, 48]) await shot(svgPage(iconSvg(px, { share: 0.78, radius: 0.2, center: "mark" })), path.join(kit, `favicon-${px}.png`), px, px, { transparent: true });
+// favicon.ico layers: a square black tile so it reads on light and dark tabs (packed into public/favicon.ico below).
+for (const px of [16, 32, 48]) await shot(svgPage(iconSvg(px, { share: 0.78, center: "mark" })), path.join(kit, `favicon-${px}.png`), px, px, { transparent: true });
 
+if (!SITE_ONLY) {
 // Profile pictures, 2048px. Platforms crop to a circle; the mark sits well inside it.
 for (const [name, opts] of Object.entries(PROFILES))
   await shot(svgPage(iconSvg(1024, { ...opts, share: 0.56 })), path.join(kit, `profile-${name}-2048.png`), 1024, 1024, { scale: 2 });
@@ -119,5 +122,6 @@ const og = bannerHtml({ w: 1200, h: 630, logoH: 84, textLeft: 0, textTop: 218, t
   .replace("h1 {", "h1 { font-size: 52px;");
 await shot(og, path.join(pub, "og-default.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
 await shot(og, path.join(kit, "og-default-2400x1260.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
+}
 
 await browser.close();

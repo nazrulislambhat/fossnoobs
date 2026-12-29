@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-touch-icon.png',
     other: [
-      { rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#200B00' },
+      { rel: 'mask-icon', url: '/safari-pinned-tab.svg', color: '#0A0A0A' },
     ],
   },
   manifest: '/site.webmanifest',
