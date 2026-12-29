@@ -10,7 +10,7 @@ export function ArticleMeta({ post, author = false, className = "" }: { post: Pi
     <p className={`meta flex-wrap gap-x-2.5 gap-y-1 font-mono text-label uppercase tracking-[0.04em] ${className}`}>
       {author && (
         <>
-          <span className="font-medium text-fg">{site.author.name}</span>
+          <span className="font-medium text-fg">{site.author.display}</span>
           <Dot />
         </>
       )}

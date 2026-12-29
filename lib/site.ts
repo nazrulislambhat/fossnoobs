@@ -9,6 +9,8 @@ export const site = {
   /** The person behind FossNoobs: shown in bylines, the author box and structured data. */
   author: {
     name: "Nazrul Islam",
+    /** How the name is shown on the site (always in capitals). Structured data keeps `name`. */
+    display: "NAZRUL ISLAM",
     role: "Editor",
     bio: "Nazrul Islam is a software engineer in Bengaluru, India, and runs FossNoobs on his own. He picks the topics, runs the lab tests, checks the facts and approves every post; AI tools help with research and first drafts.",
     url: "https://nazrulislam.dev",
