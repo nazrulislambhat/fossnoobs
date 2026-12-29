@@ -1,0 +1,59 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Hit:1 http://deb.debian.org/debian stable InRelease
+Get:2 http://deb.debian.org/debian stable-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security stable-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian stable/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian stable-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security stable-security/main amd64 Packages [328 kB]
+Fetched 10.1 MB in 1s (11.6 MB/s)
+Reading package lists...
+→ exit 0 in 1376ms
+
+### [02] Enable contrib and non-free (step)
+$ bash -c f=/etc/apt/sources.list.d/debian.sources; sed -i "s/^Components: main$/Components: main contrib non-free non-free-firmware/" $f && grep Components $f && apt-get update -q >/dev/null; echo ok
+Components: main contrib non-free non-free-firmware
+Components: main contrib non-free non-free-firmware
+ok
+→ exit 0 in 633ms
+
+### [03] NVIDIA driver Debian offers (step)
+$ apt-cache policy nvidia-driver
+nvidia-driver:
+  Installed: (none)
+  Candidate: 550.163.01-2
+  Version table:
+     550.163.01-2 500
+        500 http://deb.debian.org/debian stable/non-free amd64 Packages
+→ exit 0 in 475ms
+
+### [04] Open kernel module package (try)
+$ apt-cache policy nvidia-open-kernel-dkms
+nvidia-open-kernel-dkms:
+  Installed: (none)
+  Candidate: 550.163.01-2
+  Version table:
+     550.163.01-2 500
+        500 http://deb.debian.org/debian stable/contrib amd64 Packages
+→ exit 0 in 464ms
+
+### [05] Compare with the fixed versions (step)
+$ bash -c 
+fixed="580.196.11 595.112.13 620.73.04"
+case "$FN_DISTRO" in
+  ubuntu) vs=$(for p in $(apt-cache search --names-only "^nvidia-driver-[0-9]+$" | cut -d" " -f1); do apt-cache policy "$p" | awk "/Candidate/{print \$2}"; done) ;;
+  debian) vs=$(apt-cache policy nvidia-driver | awk "/Candidate/{print \$2}") ;;
+  fedora) vs=$(dnf repoquery --qf "%{version}\n" akmod-nvidia akmod-nvidia-580xx 2>/dev/null) ;;
+  arch) vs=$(pacman -Si nvidia-utils | awk "/^Version/{print \$3}") ;;
+esac
+for v in $vs; do
+  up=$(echo "$v" | sed -E "s/^[0-9]+://; s/-.*//")
+  br=${up%%.*}
+  want=""; for f in $fixed; do [ "${f%%.*}" = "$br" ] && want=$f; done
+  if [ -z "$want" ]; then echo "$up: branch $br is not in the bulletin (older branch: move to a current one)";
+  elif [ "$(printf "%s\n%s\n" "$want" "$up" | sort -V | head -1)" = "$want" ]; then echo "$up: fixed (needs $want)";
+  else echo "$up: NOT fixed yet (needs $want)"; fi
+done
+550.163.01: branch 550 is not in the bulletin (older branch: move to a current one)
+→ exit 0 in 465ms

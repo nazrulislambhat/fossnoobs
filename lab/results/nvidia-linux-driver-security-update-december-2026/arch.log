@@ -1,0 +1,79 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+:: Synchronizing package databases...
+ core downloading...
+ extra downloading...
+→ exit 0 in 542ms
+
+### [02] NVIDIA open module Arch offers (step)
+$ pacman -Si nvidia-open
+Repository      : extra
+Name            : nvidia-open
+Version         : 620.85.02-8
+Description     : NVIDIA open kernel modules
+Architecture    : x86_64
+URL             : https://github.com/NVIDIA/open-gpu-kernel-modules
+Licenses        : MIT AND GPL-2.0-only
+Groups          : None
+Provides        : NVIDIA-MODULE
+Depends On      : linux  nvidia-utils=620.85.02  libglvnd
+Optional Deps   : None
+Conflicts With  : nvidia
+Replaces        : nvidia<=580.119.02-2
+Download Size   : 9.39 MiB
+Installed Size  : 9.41 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Thu Dec 24 20:30:03 2026
+Validated By    : SHA-256 Sum  Signature
+→ exit 0 in 173ms
+
+### [03] NVIDIA userspace Arch offers (step)
+$ pacman -Si nvidia-utils
+Repository      : extra
+Name            : nvidia-utils
+Version         : 620.85.02-1
+Description     : NVIDIA drivers utilities
+Architecture    : x86_64
+URL             : https://www.nvidia.com/
+Licenses        : LicenseRef-NVIDIA-Driver-License-Agreement
+Groups          : None
+Provides        : vulkan-driver  opengl-driver  nvidia-libgl
+Depends On      : libglvnd  egl-wayland  egl-wayland2  egl-gbm  egl-x11
+Optional Deps   : nvidia-settings: configuration tool
+                  xorg-server: Xorg support
+                  xorg-server-devel: nvidia-xconfig
+                  opencl-nvidia: OpenCL support
+Conflicts With  : nvidia-libgl
+Replaces        : nvidia-libgl
+Download Size   : 337.27 MiB
+Installed Size  : 1012.78 MiB
+Packager        : Peter Jung <ptr1337@archlinux.org>
+Build Date      : Thu Dec  3 11:27:37 2026
+Validated By    : SHA-256 Sum  Signature
+→ exit 0 in 164ms
+
+### [04] 580xx branch in the repos (try)
+$ pacman -Si nvidia-580xx-utils
+error: package 'nvidia-580xx-utils' was not found
+→ exit 1 in 173ms
+
+### [05] Compare with the fixed versions (step)
+$ bash -c 
+fixed="580.196.11 595.112.13 620.73.04"
+case "$FN_DISTRO" in
+  ubuntu) vs=$(for p in $(apt-cache search --names-only "^nvidia-driver-[0-9]+$" | cut -d" " -f1); do apt-cache policy "$p" | awk "/Candidate/{print \$2}"; done) ;;
+  debian) vs=$(apt-cache policy nvidia-driver | awk "/Candidate/{print \$2}") ;;
+  fedora) vs=$(dnf repoquery --qf "%{version}\n" akmod-nvidia akmod-nvidia-580xx 2>/dev/null) ;;
+  arch) vs=$(pacman -Si nvidia-utils | awk "/^Version/{print \$3}") ;;
+esac
+for v in $vs; do
+  up=$(echo "$v" | sed -E "s/^[0-9]+://; s/-.*//")
+  br=${up%%.*}
+  want=""; for f in $fixed; do [ "${f%%.*}" = "$br" ] && want=$f; done
+  if [ -z "$want" ]; then echo "$up: branch $br is not in the bulletin (older branch: move to a current one)";
+  elif [ "$(printf "%s\n%s\n" "$want" "$up" | sort -V | head -1)" = "$want" ]; then echo "$up: fixed (needs $want)";
+  else echo "$up: NOT fixed yet (needs $want)"; fi
+done
+620.85.02: fixed (needs 620.73.04)
+→ exit 0 in 171ms
