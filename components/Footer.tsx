@@ -103,8 +103,7 @@ export function Footer({ sections }: { sections?: string[] } = {}) {
       <div className="border-t-2 border-white/15">
         <div className="site-frame flex flex-col gap-3 py-6 text-caption text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {year} {site.nameInline}. An independent Linux publication from{' '}
-            {site.country}.
+            © {year} {site.nameInline}.
           </p>
           <p className="font-mono">
             <span className="text-orange">$</span> uptime: since 2026 ·{' '}

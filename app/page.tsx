@@ -14,7 +14,7 @@ import { formatDate, levels, type Level, type PostMeta } from "@/lib/format";
 /*
  * Home page, "Bold" layout (Dec 2026): white, black, orange and lime, 2px black rules,
  * a Swiss poster grid. Reads top to bottom:
- *   giant tagline → lead grid → latest row → shipped recently → from the lab
+ *   giant headline → lead grid → latest row → shipped recently → from the lab
  *   → read at your level → start here → every section → more articles + picks → subscribe
  * Each block takes posts earlier blocks haven't used; the level and section blocks are indexes.
  */
@@ -138,10 +138,10 @@ export default async function Home() {
 
   return (
     <>
-      {/* Tagline */}
+      {/* Headline */}
       <section aria-label="Introduction" className="site-frame grid gap-8 pt-8 pb-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end lg:gap-10 lg:pb-10">
         <h1 className="heading text-mega tracking-[-0.055em] text-balance">
-          <span className="sr-only">FossNoobs: </span>Everyone starts as a noob.
+          <span className="sr-only">FossNoobs: </span>Linux for every level.
         </h1>
         <div className="grid gap-4 border-t-2 border-fg pt-4 lg:mb-3 lg:border-t-0 lg:pt-0">
           <p className="text-lead font-medium">Linux news, tested guides and deep dives for every level. Commands checked on Fedora, Ubuntu, Debian and Arch.</p>

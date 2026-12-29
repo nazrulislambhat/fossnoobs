@@ -34,7 +34,7 @@ export function Newsletter({ variant = "band" }: { variant?: "band" | "compact" 
       <div className="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:p-12">
         <div>
           <p className="label">Mon / Wed / Fri</p>
-          <h2 id="loop-title" className="heading mt-3 max-w-[16ch] text-display">Three posts a week, wherever you read.</h2>
+          <h2 id="loop-title" className="heading mt-3 max-w-[16ch] text-display">Never miss a post.</h2>
           <p className="mt-4 max-w-[52ch] text-lead font-medium">Release news, tested guides and distro picks. Follow FossNoobs on your favourite platform, or add the RSS feed to your reader.</p>
           {/* Newsletter form slot: add an email form here once a provider is set up. */}
         </div>
