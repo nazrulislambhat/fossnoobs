@@ -1,2 +1,2 @@
-{"distro":"arch","version":"rolling","pretty":"Arch Linux","verdict":"works","date":"2026-12-29T00:38:01Z","steps":[{"n":1,"kind":"step","label":"Not applicable on arch","cmd":"true","exit":0,"ms":2,"output":""}
+{"distro":"arch","version":"rolling","pretty":"Arch Linux","verdict":"works","date":"2026-12-29T02:26:11Z","steps":[{"n":1,"kind":"step","label":"Not applicable on arch","cmd":"true","exit":0,"ms":2,"output":""}
 ],"notes":"Ubuntu-only test; nothing to run on Arch Linux."}

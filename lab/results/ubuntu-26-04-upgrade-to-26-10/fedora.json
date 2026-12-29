@@ -1,2 +1,2 @@
-{"distro":"fedora","version":"45","pretty":"Fedora Linux 45 (Container Image)","verdict":"works","date":"2026-12-29T00:37:57Z","steps":[{"n":1,"kind":"step","label":"Not applicable on fedora","cmd":"true","exit":0,"ms":1,"output":""}
+{"distro":"fedora","version":"45","pretty":"Fedora Linux 45 (Container Image)","verdict":"works","date":"2026-12-29T02:26:16Z","steps":[{"n":1,"kind":"step","label":"Not applicable on fedora","cmd":"true","exit":0,"ms":1,"output":""}
 ],"notes":"Ubuntu-only test; nothing to run on Fedora Linux 45 (Container Image)."}
