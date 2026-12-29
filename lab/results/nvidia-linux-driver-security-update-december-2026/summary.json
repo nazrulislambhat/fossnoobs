@@ -1,0 +1,39 @@
+{
+  "test": "nvidia-linux-driver-security-update-december-2026",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/52418393477",
+  "date": "2026-12-29T00:38:50Z",
+  "distros": [
+    {
+      "distro": "arch",
+      "version": "rolling",
+      "pretty": "Arch Linux",
+      "verdict": "works",
+      "steps": 5,
+      "failed": 1
+    },
+    {
+      "distro": "debian",
+      "version": "13",
+      "pretty": "Debian GNU/Linux 13 (trixie)",
+      "verdict": "works",
+      "steps": 5,
+      "failed": 0
+    },
+    {
+      "distro": "fedora",
+      "version": "45",
+      "pretty": "Fedora Linux 45 (Container Image)",
+      "verdict": "works",
+      "steps": 5,
+      "failed": 0
+    },
+    {
+      "distro": "ubuntu",
+      "version": "26.04",
+      "pretty": "Ubuntu 26.04.1 LTS",
+      "verdict": "works",
+      "steps": 5,
+      "failed": 0
+    }
+  ]
+}

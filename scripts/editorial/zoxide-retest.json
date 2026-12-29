@@ -2,7 +2,7 @@
   "cover": {
     "section": "guides",
     "level": "intermediate",
-    "title": "Setting up zoxide in 2026: <em>one command changed on Arch.</em>",
+    "title": "zoxide, the smarter cd: <em>the complete guide</em>",
     "art": {
       "palette": "paper",
       "motif": "rings",
@@ -10,5 +10,29 @@
       "pickedAt": "2026-12-06T13:32:14.856Z"
     }
   },
-  "shots": []
+  "shots": [
+    {
+      "name": "which-import",
+      "title": "Importing history into zoxide",
+      "rows": [
+        {
+          "want": "zoxide 0.9.x (Fedora 45, Ubuntu 26.04, Debian 13)",
+          "pick": "Old --from flag, with a path"
+        },
+        {
+          "want": "zoxide 0.10 or newer (Arch)",
+          "pick": "New subcommand, no path"
+        },
+        {
+          "want": "Coming from autojump, fasd, z.lua or zsh-z",
+          "pick": "Same rule, swap the tool name"
+        },
+        {
+          "want": "Not sure which you have",
+          "pick": "Check zoxide --version"
+        }
+      ],
+      "footer": "Tested in the FossNoobs lab, 29 December 2026"
+    }
+  ]
 }

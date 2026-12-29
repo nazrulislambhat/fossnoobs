@@ -9,8 +9,6 @@ const publication: [string, string][] = [
   ['How we test', '/how-we-test/'],
   ['Editorial policy', '/editorial-policy/'],
   ['Contact', '/contact/'],
-  ['Advertise', '/advertise/'],
-  ['Partnerships', '/partnerships/'],
 ];
 
 const legal: [string, string][] = [
@@ -47,7 +45,8 @@ function Column({
   );
 }
 
-export function Footer() {
+export function Footer({ sections }: { sections?: string[] } = {}) {
+  const cats = sections ? categories.filter((c) => sections.includes(c.slug)) : categories;
   const year = new Date().getFullYear();
   return (
     <footer className="mt-16 bg-inverse text-inverse-fg md:mt-24">
@@ -98,7 +97,7 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
           <Column
             title="Sections"
-            links={categories.map((c) => [c.label, `/category/${c.slug}/`])}
+            links={cats.map((c) => [c.label, `/category/${c.slug}/`])}
           />
           <Column title="Publication" links={publication} />
           <Column title="Legal" links={legal} />
@@ -111,7 +110,7 @@ export function Footer() {
             {site.country}.
           </p>
           <p className="font-mono">
-            <span className="text-orange">$</span> uptime: daily since 2026 ·{' '}
+            <span className="text-orange">$</span> uptime: since 2026 ·{' '}
             <a href="#main" className="text-white/75 hover:text-orange">
               back to top ↑
             </a>

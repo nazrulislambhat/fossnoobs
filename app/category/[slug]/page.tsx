@@ -16,7 +16,9 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const cat = categoryBySlug((await params).slug);
-  return cat ? { title: cat.label, description: cat.blurb, alternates: { canonical: `/category/${cat.slug}/` } } : {};
+  if (!cat) return {};
+  const empty = (await getPostsByCategory(cat.slug)).length === 0;
+  return { title: cat.label, description: cat.blurb, alternates: { canonical: `/category/${cat.slug}/` }, ...(empty ? { robots: { index: false } } : {}) };
 }
 
 export default async function CategoryPage({ params }: Params) {

@@ -13,30 +13,30 @@
   "shots": [
     {
       "name": "what-to-do",
-      "title": "NVIDIA's December fix: what should you do?",
+      "title": "NVIDIA's December fix: where your distro stands",
       "rows": [
         {
-          "want": "NVIDIA card, NVIDIA's driver",
-          "pick": "Install updates today"
+          "want": "Arch, Fedora (akmod-nvidia), Ubuntu 580/595/620",
+          "pick": "Fixed: update and restart"
         },
         {
-          "want": "Already on a fixed version",
-          "pick": "Nothing to do"
+          "want": "Fedora with akmod-nvidia-580xx",
+          "pick": "Not fixed yet (580.196.07)"
         },
         {
-          "want": "Using the open-source Nouveau driver",
-          "pick": "Not in this bulletin"
+          "want": "Ubuntu 610 or 615 driver",
+          "pick": "Switch to 620 or 595"
         },
         {
-          "want": "AMD or Intel graphics",
+          "want": "Debian 13 (550 branch)",
+          "pick": "Watch Debian's tracker"
+        },
+        {
+          "want": "AMD, Intel or Nouveau",
           "pick": "Not affected"
-        },
-        {
-          "want": "Shared or multi-user machine",
-          "pick": "Update first"
         }
       ],
-      "footer": "Fixed: 580.196.11, 595.112.13 or 620.73.04 and newer"
+      "footer": "Checked in the FossNoobs lab, 29 December 2026"
     }
   ]
 }

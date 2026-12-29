@@ -60,7 +60,9 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const latest = (await getAllPosts())[0];
+  const allPosts = await getAllPosts();
+  const latest = allPosts[0];
+  const activeSections = [...new Set(allPosts.map((p) => p.section))];
   return (
     <html lang="en-GB" suppressHydrationWarning>
       <head>
@@ -84,11 +86,11 @@ export default async function RootLayout({
             text={latest.title}
           />
         )}
-        <Header />
+        <Header sections={activeSections} />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer sections={activeSections} />
         <Reveal />
       </body>
     </html>

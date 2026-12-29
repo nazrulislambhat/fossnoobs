@@ -4,7 +4,7 @@ $ pkg_refresh
 :: Synchronizing package databases...
  core downloading...
  extra downloading...
-→ exit 0 in 516ms
+→ exit 0 in 624ms
 
 ### [02] Install zoxide from the distro repos (try)
 $ pkg_install zoxide
@@ -13,14 +13,14 @@ looking for conflicting packages...
 
 Package (1)   New Version  Net Change  Download Size
 
-extra/zoxide  0.10.0-1       1.12 MiB       0.44 MiB
+extra/zoxide  0.11.0-1       1.15 MiB       0.45 MiB
 
-Total Download Size:   0.44 MiB
-Total Installed Size:  1.12 MiB
+Total Download Size:   0.45 MiB
+Total Installed Size:  1.15 MiB
 
 :: Proceed with installation? [Y/n] 
 :: Retrieving packages...
- zoxide-0.10.0-1-x86_64 downloading...
+ zoxide-0.11.0-1-x86_64 downloading...
 checking keyring...
 checking package integrity...
 loading package files...
@@ -31,81 +31,209 @@ Optional dependencies for zoxide
     fzf: for interactive selection
 :: Running post-transaction hooks...
 (1/1) Arming ConditionNeedsUpdate...
-→ exit 0 in 454ms
+→ exit 0 in 460ms
 
 ### [03] Check the installed version (step)
 $ zoxide --version
-zoxide 0.10.0
-→ exit 0 in 4ms
+zoxide 0.11.0
+→ exit 0 in 3ms
 
-### [04] Add the bash hook (step)
-$ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc
+### [04] Install zsh and fish (try)
+$ pkg_install zsh fish
+resolving dependencies...
+looking for conflicting packages...
 
+Package (2)  New Version  Net Change  Download Size
+
+extra/fish   4.10.0-1      18.51 MiB       3.65 MiB
+extra/zsh    5.9.3-2        7.00 MiB       2.32 MiB
+
+Total Download Size:    5.97 MiB
+Total Installed Size:  25.52 MiB
+
+:: Proceed with installation? [Y/n] 
+:: Retrieving packages...
+ fish-4.10.0-1-x86_64 downloading...
+ zsh-5.9.3-2-x86_64 downloading...
+checking keyring...
+checking package integrity...
+loading package files...
+checking for file conflicts...
+:: Processing package changes...
+installing zsh...
+Optional dependencies for zsh
+    grml-zsh-config: grml's zsh setup
+    zsh-autosuggestions: Fish-like autosuggestions for zsh
+    zsh-completions: Additional completion definitions for Zsh
+    zsh-doc: Info, HTML and PDF format of the ZSH documentation
+    zsh-history-substring-search: ZSH port of Fish history search (up arrow)
+    zsh-lovers: A collection of tips, tricks and examples for the Z shell.
+    zsh-syntax-highlighting: Fish shell like syntax highlighting for Zsh
+    zshdb: A debugger for zsh scripts
+installing fish...
+Optional dependencies for fish
+    python: man page completion parser / web config tool
+    pkgfile: command-not-found hook
+    groff: --help for built-in commmands
+    mandoc: --help for built-in commmands (alternative)
+    xsel: X11 clipboard integration
+    xclip: X11 clipboard integration (alternative)
+    wl-clipboard: Wayland clipboard integration
+:: Running post-transaction hooks...
+(1/1) Arming ConditionNeedsUpdate...
+→ exit 0 in 889ms
+
+### [05] Bash hook (step)
+$ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc && tail -1 ~/.bashrc
+eval "$(zoxide init bash)"
 → exit 0 in 6ms
 
-### [05] Create two directories to visit (step)
-$ mkdir -p /tmp/projects/fossnoobs /tmp/notes
+### [06] Zsh hook generates (try)
+$ bash -c command -v zsh && zoxide init zsh | head -5
+/usr/sbin/zsh
+# shellcheck shell=bash
 
-→ exit 0 in 5ms
+# =============================================================================
+#
+# Utility functions for zoxide.
+→ exit 0 in 7ms
 
-### [06] Teach zoxide the directories (step)
-$ bash -c zoxide add /tmp/projects/fossnoobs && zoxide add /tmp/notes
+### [07] Fish hook generates (try)
+$ bash -c command -v fish && zoxide init fish | head -5
+/usr/sbin/fish
+# =============================================================================
+#
+# Utility functions for zoxide.
+#
+→ exit 0 in 7ms
 
-→ exit 0 in 9ms
+### [08] Create directories to visit (step)
+$ mkdir -p /srv/projects/fossnoobs/site /srv/projects/other /root/notes/linux
 
-### [07] Jump with z (interactive shell) (step)
-$ bash -ic cd / && z fossnoobs && pwd
+→ exit 0 in 4ms
+
+### [09] Visit them through the hook (step)
+$ bash -ic for d in /srv/projects/fossnoobs/site /srv/projects/other /root/notes/linux /srv/projects/fossnoobs/site; do cd "$d"; __zoxide_hook; done; echo visited
 bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
-/tmp/projects/fossnoobs
-→ exit 0 in 12ms
+visited
+→ exit 0 in 16ms
 
-### [08] Query the database (step)
-$ zoxide query --list
-/tmp/notes
-/tmp/projects/fossnoobs
+### [10] List what zoxide learned, with scores (step)
+$ zoxide query --list --score
+   8.0 /srv/projects/fossnoobs/site
+   4.0 /root/notes/linux
+   4.0 /srv/projects/other
+→ exit 0 in 4ms
+
+### [11] Jump with one keyword (step)
+$ bash -ic cd / && z site && pwd
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
+bash: no job control in this shell
+zoxide: detected a possible configuration issue.
+Please ensure that zoxide is initialized right at the end of your shell configuration file (usually ~/.bashrc).
+
+If the issue persists, consider filing an issue at:
+https://github.com/ajeetdsouza/zoxide/issues
+
+Disable this message by setting _ZO_DOCTOR=0.
+
+/srv/projects/fossnoobs/site
+→ exit 0 in 11ms
+
+### [12] Jump with two keywords (in order) (step)
+$ bash -ic cd / && z notes linux && pwd
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
+bash: no job control in this shell
+zoxide: detected a possible configuration issue.
+Please ensure that zoxide is initialized right at the end of your shell configuration file (usually ~/.bashrc).
+
+If the issue persists, consider filing an issue at:
+https://github.com/ajeetdsouza/zoxide/issues
+
+Disable this message by setting _ZO_DOCTOR=0.
+
+/root/notes/linux
+→ exit 0 in 10ms
+
+### [13] Jump to the parent of the best match with z .. (step)
+$ bash -ic cd /srv/projects/fossnoobs/site && z .. && pwd
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
+bash: no job control in this shell
+zoxide: detected a possible configuration issue.
+Please ensure that zoxide is initialized right at the end of your shell configuration file (usually ~/.bashrc).
+
+If the issue persists, consider filing an issue at:
+https://github.com/ajeetdsouza/zoxide/issues
+
+Disable this message by setting _ZO_DOCTOR=0.
+
+/srv/projects/fossnoobs
+→ exit 0 in 8ms
+
+### [14] Query a keyword without jumping (try)
+$ zoxide query fossnoobs
+zoxide: no match found
+→ exit 1 in 4ms
+
+### [15] zi needs fzf (try)
+$ bash -ic type zi
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
+bash: no job control in this shell
+zi is a function
+zi () 
+{ 
+    __zoxide_zi "$@"
+}
+→ exit 0 in 8ms
+
+### [16] Is fzf installed? (try)
+$ bash -c command -v fzf || echo "fzf not installed"
+fzf not installed
 → exit 0 in 5ms
 
-### [09] Create a sample z history file (step)
-$ bash -c mkdir -p /tmp/from-z && printf "/tmp/from-z|42|1764633600\n" > /tmp/z-data
+### [17] Hook with --cmd cd (step)
+$ bash -c zoxide init bash --cmd cd | grep -m3 -E "^function (cd|cdi|__zoxide_z)"
+function __zoxide_z() {
+function __zoxide_zi() {
+function cd() {
+→ exit 0 in 8ms
+
+### [18] cd jumps with --cmd cd (step)
+$ bash -c eval "$(zoxide init bash --cmd cd)"; cd / && cd site && pwd
+/srv/projects/fossnoobs/site
+→ exit 0 in 11ms
+
+### [19] Remove an entry (step)
+$ bash -c zoxide remove /srv/projects/other && zoxide query --list
+/srv/projects/fossnoobs/site
+/root/notes/linux
+→ exit 0 in 8ms
+
+### [20] Where the database lives (step)
+$ bash -c ls -l ${XDG_DATA_HOME:-$HOME/.local/share}/zoxide/
+total 4
+-rw-r--r-- 1 root root 91 Dec 29 00:38 db.txt
+→ exit 0 in 6ms
+
+### [21] Custom data directory with _ZO_DATA_DIR (step)
+$ bash -c mkdir -p /tmp/zo && _ZO_DATA_DIR=/tmp/zo zoxide add /srv && ls /tmp/zo && _ZO_DATA_DIR=/tmp/zo zoxide query --list
+db.txt
+/srv
+→ exit 0 in 11ms
+
+### [22] Exclude directories with _ZO_EXCLUDE_DIRS (step)
+$ bash -c mkdir -p /tmp/secret && export _ZO_EXCLUDE_DIRS="/tmp/secret"; eval "$(zoxide init bash)"; cd /tmp/secret; __zoxide_hook; cd /; zoxide query --list | grep -c /tmp/secret || true
+0
+→ exit 0 in 23ms
+
+### [23] Create a sample z data file (step)
+$ bash -c mkdir -p /tmp/from-z && printf "/tmp/from-z|42|1764633600\n" > ~/.z
 
 → exit 0 in 8ms
 
-### [10] Show import help (try)
-$ zoxide import --help
-zoxide-import 0.10.0
-Ajeet D'Souza <98ajeet@gmail.com>
-https://github.com/ajeetdsouza/zoxide
-
-Import entries from another application
-
-Usage:
-  zoxide import [OPTIONS] <COMMAND>
-
-Commands:
-  atuin     Import from atuin
-  autojump  Import from autojump
-  fasd      Import from fasd
-  z         Import from z
-  z.lua     Import from z.lua
-  zsh-z     Import from zsh-z
-
-Options:
-      --merge    Merge into existing database
-  -h, --help     Print help
-  -V, --version  Print version
-
-Environment variables:
-  _ZO_DATA_DIR          Path for zoxide data files
-  _ZO_ECHO              Print the matched directory before navigating to it when set to 1
-  _ZO_EXCLUDE_DIRS      List of directory globs to be excluded
-  _ZO_FZF_OPTS          Custom flags to pass to fzf
-  _ZO_MAXAGE            Maximum total age after which entries start getting deleted
-  _ZO_RESOLVE_SYMLINKS  Resolve symlinks when storing paths
-→ exit 0 in 5ms
-
-### [11] Import from z with the guide's --from syntax (try)
-$ zoxide import --from=z /tmp/z-data --merge
+### [24] Import from z with the old --from syntax (try)
+$ zoxide import --from=z /github/home/.z --merge
 error: unexpected argument '--from' found
 
 Usage: zoxide import [OPTIONS] <COMMAND>
@@ -113,24 +241,36 @@ Usage: zoxide import [OPTIONS] <COMMAND>
 For more information, try '--help'.
 → exit 2 in 4ms
 
-### [12] Show the z import options (try)
-$ zoxide import z --help
-Import from z
+### [25] Import from z with the new syntax (try)
+$ zoxide import --merge z
 
-Usage: zoxide import z [OPTIONS]
+→ exit 0 in 11ms
 
-Options:
-      --merge    Merge into existing database
-  -h, --help     Print help
-  -V, --version  Print version
-→ exit 0 in 4ms
-
-### [13] Import from z with the new syntax (data file at ~/.z) (fix)
-$ bash -c cp /tmp/z-data ~/.z && zoxide import --merge z
-
-→ exit 0 in 10ms
-
-### [14] Confirm the imported directory is known (step)
+### [26] Imported z directory is known (step)
 $ bash -c zoxide query --list | grep /tmp/from-z
 /tmp/from-z
-→ exit 0 in 9ms
+→ exit 0 in 11ms
+
+### [27] Create a sample autojump database (step)
+$ bash -c mkdir -p /tmp/from-aj ~/.local/share/autojump && printf "10.0\t/tmp/from-aj\n" > ~/.local/share/autojump/autojump.txt
+
+→ exit 0 in 7ms
+
+### [28] Import from autojump (old syntax) (try)
+$ zoxide import --from=autojump /github/home/.local/share/autojump/autojump.txt --merge
+error: unexpected argument '--from' found
+
+Usage: zoxide import [OPTIONS] <COMMAND>
+
+For more information, try '--help'.
+→ exit 2 in 4ms
+
+### [29] Import from autojump (new syntax) (try)
+$ zoxide import --merge autojump
+
+→ exit 0 in 4ms
+
+### [30] Imported autojump directory is known (try)
+$ bash -c zoxide query --list | grep /tmp/from-aj
+/tmp/from-aj
+→ exit 0 in 8ms

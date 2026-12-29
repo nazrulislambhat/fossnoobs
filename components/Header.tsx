@@ -42,7 +42,7 @@ const pages = [
   { href: "/about/", label: "About", blurb: "Who we are and how we work" },
   { href: "/how-we-test/", label: "How we test", blurb: "Clean systems, public logs" },
   { href: "/editorial-policy/", label: "Editorial policy", blurb: "Sources, corrections, AI use" },
-  { href: "/contact/", label: "Contact", blurb: "Tips, corrections, partnerships" },
+  { href: "/contact/", label: "Contact", blurb: "Tips, corrections and ideas" },
 ];
 
 /** "More" dropdown: click or keyboard; closes on Escape, outside click or focus leaving. */
@@ -108,7 +108,8 @@ function MoreMenu() {
   );
 }
 
-export function Header() {
+export function Header({ sections }: { sections?: string[] } = {}) {
+  const cats = sections ? categories.filter((c) => sections.includes(c.slug)) : categories;
   const [menu, setMenu] = useState(false);
   const pathname = usePathname();
   const active = (slug: string) => pathname?.startsWith(`/category/${slug}`);
@@ -130,7 +131,7 @@ export function Header() {
 
         <nav aria-label="Sections" className="hidden xl:block">
           <ul className="flex items-center gap-1">
-            {categories.map((c) => (
+            {cats.map((c) => (
               <li key={c.slug}>
                 <Link
                   href={`/category/${c.slug}/`}
@@ -177,7 +178,7 @@ export function Header() {
           <nav aria-label="Sections">
             <p className="label text-fg-muted">Sections</p>
             <ul className="mt-2">
-              {categories.map((c, i) => (
+              {cats.map((c, i) => (
                 <li
                   key={c.slug}
                   className={`border-b border-border transition-[opacity,transform] duration-450 ease-out ${menu ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}

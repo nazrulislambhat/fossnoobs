@@ -55,7 +55,7 @@ export default async function PostPage({ params }: Params) {
     description: post.deck,
     datePublished: post.date,
     image: post.image ? `${site.url}${post.image}` : undefined,
-    author: { "@type": "Organization", name: site.nameInline, url: site.url },
+    author: { "@type": "Person", name: site.author.name, url: site.author.url, sameAs: site.author.sameAs },
     publisher: { "@type": "Organization", name: site.nameInline, url: site.url },
   };
 

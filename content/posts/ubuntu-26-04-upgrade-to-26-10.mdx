@@ -1,5 +1,5 @@
 ---
-title: "Ubuntu 26.04 users can now upgrade to 26.10: should you?"
+title: "Ubuntu 26.04 users can now upgrade to 26.10: should you, and how to make Ubuntu offer it (tested)"
 deck: "The upgrade path from Ubuntu 26.04 LTS to 26.10 \"Stonking Stingray\" is finally open, but your computer won't offer it unless you ask. Here's what 26.10 brings, what you give up by leaving the LTS, and who should make the jump."
 date: 2026-12-11
 section: news
@@ -7,7 +7,11 @@ level: beginner
 tags: [ubuntu, ubuntu-26-10, ubuntu-26-04, upgrade, gnome-51]
 image: /images/ubuntu-26-04-upgrade-to-26-10/cover.jpg
 imageAlt: ""
-reviewerNote: "Release and support details were checked against Ubuntu's 26.10 release notes and announcement, plus OMG! Ubuntu, 9to5Linux and FOSS Linux coverage published between 15 October and 9 December 2026. We haven't run the upgrade in the FossNoobs lab."
+verdict: works
+testedOn:
+  - { distro: Ubuntu, version: "26.04", verdict: works }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/52418395860
+reviewerNote: "Release and support dates come from Ubuntu's 26.10 release notes and announcement, with OMG! Ubuntu, 9to5Linux and FOSS Linux coverage. The FossNoobs lab ran the opt-in steps in a clean Ubuntu 26.04.1 system on 29 December and confirmed 26.10 is offered only after the change; it didn't carry out the full upgrade."
 draft: true
 ---
 
@@ -51,12 +55,41 @@ Two groups should wait even if they're keen. Ubuntu says computers that use TPM-
 Back up your files first. Then tell Ubuntu you want every new release, not just LTS ones. The quickest way is one command in the Terminal:
 
 ```bash
-sudo sed -i 's/^Prompt=lts$/Prompt=normal/' /etc/update-manager/release-upgrades
+sudo sed -i 's/^Prompt=lts/Prompt=normal/' /etc/update-manager/release-upgrades
 ```
 
-Then open Software Updater, install every pending update, and wait for it to offer Ubuntu 26.10. OMG! Ubuntu says the offer doesn't always appear straight away. The upgrade switches off any extra software sources (PPAs) you've added, may ask you to confirm a few changes along the way, and ends with a restart. Keep an eye on it rather than walking away.
+Before you open Software Updater, you can check that the change worked. This asks Ubuntu's servers whether a new release is available, without starting anything:
+
+```bash
+do-release-upgrade -c
+```
+
+If it says `New release '26.10' available`, you're set. Then open Software Updater, install every pending update, and wait for it to offer Ubuntu 26.10. OMG! Ubuntu says the offer doesn't always appear straight away. The upgrade switches off any extra software sources (PPAs) you've added, may ask you to confirm a few changes along the way, and ends with a restart. Keep an eye on it rather than walking away.
 
 If you change your mind before upgrading, run the same command with `normal` and `lts` swapped, and Ubuntu goes back to offering LTS upgrades only.
+
+## What the lab found
+
+We ran these steps in a clean Ubuntu 26.04.1 LTS system on 29 December. A fresh install has `Prompt=lts` in `/etc/update-manager/release-upgrades`, and with that setting the check refuses to offer anything newer:
+
+```text
+$ do-release-upgrade -c
+Checking for a new Ubuntu release
+There is no development version of an LTS available.
+To upgrade to the latest non-LTS development release
+set Prompt=normal in /etc/update-manager/release-upgrades.
+```
+
+After the `sed` command above, the file reads `Prompt=normal` and the same check finds 26.10 straight away:
+
+```text
+$ do-release-upgrade -c
+Checking for a new Ubuntu release
+New release '26.10' available.
+Run 'do-release-upgrade' to upgrade to it.
+```
+
+Swapping the words back restored `Prompt=lts`, so changing your mind before you upgrade really is that easy. Two things to know: `do-release-upgrade` comes from the `ubuntu-release-upgrader-core` package, which a desktop install already has (our minimal container had to install it), and the lab stopped at the check. We didn't run the full upgrade, which needs a real machine and a restart.
 
 ## The bottom line
 

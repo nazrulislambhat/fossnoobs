@@ -1,0 +1,64 @@
+
+### [01] Refresh package lists (step)
+$ pkg_refresh
+Metadata cache created.
+→ exit 0 in 4033ms
+
+### [02] Add RPM Fusion free and nonfree (step)
+$ bash -c v=$(rpm -E %fedora); dnf install -y -q https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$v.noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$v.noarch.rpm && echo ok
+Package                    Arch   Version Repository        Size
+Installing:
+ rpmfusion-free-release    noarch 0:45-4  @commandline   5.8 KiB
+ rpmfusion-nonfree-release noarch 0:45-4  @commandline   5.9 KiB
+
+Transaction Summary:
+ Installing:         2 packages
+
+[1/4] Verify package files              100% |   0.0   B/s |   2.0   B |  00m00s
+[2/4] Prepare transaction               100% |   2.0 KiB/s |   2.0   B |  00m00s
+[3/4] Installing rpmfusion-nonfree-rele 100% |   3.8 MiB/s |   7.8 KiB |  00m00s
+[4/4] Installing rpmfusion-free-release 100% |  13.1 KiB/s |   7.6 KiB |  00m01s
+Warning: skipped OpenPGP checks for 2 packages from repository: @commandline
+ok
+→ exit 0 in 3157ms
+
+### [03] NVIDIA driver RPM Fusion offers (step)
+$ dnf repoquery --latest-limit=1 --qf %{name} %{version}-%{release}\n akmod-nvidia xorg-x11-drv-nvidia
+Updating and loading repositories:
+ RPM Fusion for Fedora 45 - Nonfree - U 100% | 157.6 KiB/s |  40.5 KiB |  00m00s
+ RPM Fusion for Fedora 45 - Free - Upda 100% | 218.8 KiB/s |  58.7 KiB |  00m00s
+ RPM Fusion for Fedora 45 - Free        100% | 390.0 KiB/s | 145.1 KiB |  00m00s
+ RPM Fusion for Fedora 45 - Nonfree     100% | 180.5 KiB/s |  98.7 KiB |  00m01s
+Repositories loaded.
+akmod-nvidia 620.85.02-1.fc45
+xorg-x11-drv-nvidia 620.85.02-1.fc45
+→ exit 0 in 753ms
+
+### [04] Older long-term branch (580xx) (try)
+$ dnf repoquery --latest-limit=1 --qf %{name} %{version}-%{release}\n akmod-nvidia-580xx
+Updating and loading repositories:
+Repositories loaded.
+akmod-nvidia-580xx 580.196.07-1.fc45
+→ exit 0 in 461ms
+
+### [05] Compare with the fixed versions (step)
+$ bash -c 
+fixed="580.196.11 595.112.13 620.73.04"
+case "$FN_DISTRO" in
+  ubuntu) vs=$(for p in $(apt-cache search --names-only "^nvidia-driver-[0-9]+$" | cut -d" " -f1); do apt-cache policy "$p" | awk "/Candidate/{print \$2}"; done) ;;
+  debian) vs=$(apt-cache policy nvidia-driver | awk "/Candidate/{print \$2}") ;;
+  fedora) vs=$(dnf repoquery --qf "%{version}\n" akmod-nvidia akmod-nvidia-580xx 2>/dev/null) ;;
+  arch) vs=$(pacman -Si nvidia-utils | awk "/^Version/{print \$3}") ;;
+esac
+for v in $vs; do
+  up=$(echo "$v" | sed -E "s/^[0-9]+://; s/-.*//")
+  br=${up%%.*}
+  want=""; for f in $fixed; do [ "${f%%.*}" = "$br" ] && want=$f; done
+  if [ -z "$want" ]; then echo "$up: branch $br is not in the bulletin (older branch: move to a current one)";
+  elif [ "$(printf "%s\n%s\n" "$want" "$up" | sort -V | head -1)" = "$want" ]; then echo "$up: fixed (needs $want)";
+  else echo "$up: NOT fixed yet (needs $want)"; fi
+done
+580.196.07: NOT fixed yet (needs 580.196.11)
+615.78.08: branch 615 is not in the bulletin (older branch: move to a current one)
+620.85.02: fixed (needs 620.73.04)
+→ exit 0 in 478ms
