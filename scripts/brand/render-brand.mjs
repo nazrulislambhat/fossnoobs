@@ -31,6 +31,7 @@ const sized = (svg, w, h) => svg.replace(/width="[\d.]+" height="[\d.]+"/, `widt
 /* ---------- Vector files ---------- */
 fs.writeFileSync(path.join(pub, "logo-light.svg"), logoSvg({ theme: "light" }));
 fs.writeFileSync(path.join(pub, "logo-dark.svg"), logoSvg({ theme: "dark" }));
+fs.writeFileSync(path.join(pub, "logo-orange.svg"), logoSvg({ theme: "orange" }));
 fs.writeFileSync(path.join(pub, "logo-symbol.svg"), markSvg());
 // Favicon follows the browser theme: dark head on light tabs, light head on dark tabs.
 fs.writeFileSync(path.join(pub, "favicon.svg"),

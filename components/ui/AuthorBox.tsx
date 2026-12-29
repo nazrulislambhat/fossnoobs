@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
 
-/** Team avatar: the penguin mark on a soft tile. */
+/** Avatar: the app icon (white square mark, orange beak, on black). Never the mark on orange: the beak disappears. */
 export function TeamAvatar({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const box = size === "sm" ? "h-8 w-8" : size === "lg" ? "h-16 w-16" : "h-11 w-11";
   return (
-    <span aria-hidden="true" className={`flex shrink-0 items-center justify-center border-2 border-fg bg-accent ${box}`}>
+    <span aria-hidden="true" className={`block shrink-0 overflow-hidden border-2 border-fg ${box}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo-symbol.svg" alt="" className="h-3/5 w-auto" />
+      <img src="/icon-192.png" alt="" className="h-full w-full" />
     </span>
   );
 }

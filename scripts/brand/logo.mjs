@@ -34,8 +34,11 @@ export function wordmarkPaths({ foss = COLORS.ink, noobs = COLORS.orange } = {})
   return `<path transform="${t}" d="${W.foss.d}" fill="${foss}"/><path transform="${t}" d="${W.noobs.d}" fill="${noobs}"/>`;
 }
 
-/** Full lockup. theme "light" = for light backgrounds, "dark" = for dark backgrounds. */
+/** Full lockup. theme "light" = for light backgrounds, "dark" = for dark backgrounds,
+ *  "orange" = for orange backgrounds (beak and NOOBS turn white, or they would disappear). */
 export function logoSvg({ theme = "light", title = true } = {}) {
+  if (theme === "orange")
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LOGO.w} ${LOGO.h}" width="${LOGO.w}" height="${LOGO.h}" role="img" aria-label="FossNoobs">${title ? "<title>FossNoobs</title>" : ""}${markPaths({ head: COLORS.ink, beak: COLORS.paper, eye: COLORS.orange })}${wordmarkPaths({ foss: COLORS.ink, noobs: COLORS.paper })}</svg>`;
   const ink = theme === "dark" ? COLORS.paper : COLORS.ink;
   const bg = theme === "dark" ? COLORS.ink : COLORS.paper;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${LOGO.w} ${LOGO.h}" width="${LOGO.w}" height="${LOGO.h}" role="img" aria-label="FossNoobs">${title ? "<title>FossNoobs</title>" : ""}${markPaths({ head: ink, eye: bg })}${wordmarkPaths({ foss: ink })}</svg>`;
