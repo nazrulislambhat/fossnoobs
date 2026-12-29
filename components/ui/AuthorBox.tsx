@@ -19,7 +19,7 @@ export function Byline({ children }: { children?: React.ReactNode }) {
       <TeamAvatar />
       <div className="grid gap-0.5">
         <p className="text-small font-semibold text-fg">
-          By the <Link href="/about/" className="title-link">{site.nameInline} team</Link>
+          By <Link href="/about/" className="title-link">{site.nameInline}</Link>
         </p>
         {children}
       </div>
@@ -35,9 +35,9 @@ export function AuthorBox({ note }: { note?: string }) {
         <TeamAvatar size="lg" />
         <div className="grid gap-2">
           <p className="label text-fg-muted">Written and reviewed by</p>
-          <p className="heading text-h3">The {site.nameInline} team</p>
+          <p className="heading text-h3">{site.nameInline}</p>
           <p className="max-w-[60ch] text-small text-fg-muted">
-            An independent Linux publication. We check facts against official sources and test every guide with commands in clean systems before it goes live.
+            A one-person, independent Linux publication from India. Facts are checked against official sources, guides with commands are run in clean systems first, and a person approves every post.
           </p>
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-small font-semibold">
             <Link href="/how-we-test/" className="text-link hover:text-link-hover">How we test</Link>

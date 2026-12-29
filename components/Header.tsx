@@ -42,7 +42,7 @@ const pages = [
   { href: "/about/", label: "About", blurb: "Who we are and how we work" },
   { href: "/how-we-test/", label: "How we test", blurb: "Clean systems, public logs" },
   { href: "/editorial-policy/", label: "Editorial policy", blurb: "Sources, corrections, AI use" },
-  { href: "/contact/", label: "Contact", blurb: "Tips, corrections, partnerships" },
+  { href: "/contact/", label: "Contact", blurb: "Tips, corrections and ideas" },
 ];
 
 /** "More" dropdown: click or keyboard; closes on Escape, outside click or focus leaving. */

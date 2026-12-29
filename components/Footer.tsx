@@ -9,8 +9,6 @@ const publication: [string, string][] = [
   ['How we test', '/how-we-test/'],
   ['Editorial policy', '/editorial-policy/'],
   ['Contact', '/contact/'],
-  ['Advertise', '/advertise/'],
-  ['Partnerships', '/partnerships/'],
 ];
 
 const legal: [string, string][] = [
@@ -111,7 +109,7 @@ export function Footer() {
             {site.country}.
           </p>
           <p className="font-mono">
-            <span className="text-orange">$</span> uptime: daily since 2026 ·{' '}
+            <span className="text-orange">$</span> uptime: since 2026 ·{' '}
             <a href="#main" className="text-white/75 hover:text-orange">
               back to top ↑
             </a>

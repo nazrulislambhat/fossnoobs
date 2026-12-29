@@ -33,7 +33,7 @@ export function Newsletter({ variant = "band" }: { variant?: "band" | "compact" 
     <section aria-labelledby="loop-title" className="overflow-hidden rounded-card bg-inverse text-inverse-fg">
       <div className="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:p-12">
         <div>
-          <p className="label text-white/60"><span className="text-orange">$</span> subscribe --daily</p>
+          <p className="label text-white/60"><span className="text-orange">$</span> subscribe --weekly</p>
           <h2 id="loop-title" className="heading mt-3 max-w-[20ch] text-h1">One Linux story a day, wherever you read.</h2>
           <p className="mt-4 max-w-[52ch] text-white/70">Release news, tested guides and distro picks. Follow FossNoobs on your favourite platform, or add the RSS feed to your reader.</p>
           {/* Newsletter form slot: add an email form here once a provider is set up. */}

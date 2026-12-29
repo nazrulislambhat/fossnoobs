@@ -1,0 +1,50 @@
+---
+title: "Linux this week: Linux Mint 27 is final, plus Kdenlive, VirtualBox and HandBrake"
+deck: "From 16 to 22 December: the final Linux Mint 27, a stability-first Kdenlive 26.12, a security-only VirtualBox update with questions over its future, and HandBrake 1.12's big audio upgrade. What changed, and what we'd do."
+date: 2026-12-22
+section: news
+level: beginner
+tags: [linux-this-week, linux-mint, kdenlive, virtualbox, handbrake]
+image: /images/linux-this-week-2026-12-22/cover.jpg
+imageAlt: ""
+reviewerNote: "Checked against the Linux Mint blog, the Kdenlive, VirtualBox and HandBrake release notes and Oracle's December security advisory, with OMG! Ubuntu, Phoronix and Command Linux for the reporting on VirtualBox's development. None of these were installed in the FossNoobs lab."
+draft: true
+---
+
+The week before Christmas brought the final Linux Mint 27, and three app updates worth installing for very different reasons: one for stability, one for security and one for new features.
+
+| Release | Who it's for | Our read |
+| --- | --- | --- |
+| Linux Mint 27 "Adrien" | New users; Mint 22.3 users | Start fresh on 27; 22.3 users can wait |
+| Kdenlive 26.12 | Anyone editing video | Update: 32 crash fixes and two security fixes |
+| VirtualBox 7.2.24 | VirtualBox users | Update now; consider KVM tools for new setups |
+| HandBrake 1.12 | Anyone converting video | Update, after backing up custom presets |
+
+### Linux Mint 27 "Adrien"
+
+The final [Linux Mint 27](https://www.linuxmint.com/) arrived on 18 December in Cinnamon, Xfce and MATE editions, built on Ubuntu 26.04 LTS with Linux 7.0 and supported until 2031. Cinnamon 6.8 fully supports Wayland (X11 is still the default), the installer is now the Live Installer from Linux Mint Debian Edition, and Mint-made apps replace several GNOME ones: the Velocitty terminal, the Superlight system monitor, a calendar, Unfold and Xepub among them. Hibernation returns in System Administration. OMG! Ubuntu found there's no simple "install alongside Windows" option, so dual-booters must partition by hand.
+
+**Our read:** new to Linux? Start with Mint 27. On 22.3, there's no hurry: it's supported until April 2029. Wait for Mint's own upgrade instructions and take a Timeshift snapshot first.
+
+### Kdenlive 26.12
+
+[Kdenlive 26.12.0](https://kdenlive.org/), released on 15 December, fixes 32 crashes, with special attention to the timeline (grouping, ripple edits, subtitles, undo). It adds an Auto Duck effect that lowers music under speech, new frei0r effects, undo in the Title Editor and no frame limit in Multicam. Two fixes close holes that a crafted project file could use to delete data or run code. The built-in Screen Grab is gone.
+
+**Our read:** update, especially if you open projects other people send you. Back up big projects before opening them in the new version.
+
+### VirtualBox 7.2.24
+
+Oracle's [VirtualBox 7.2.24](https://www.virtualbox.org/), out on 15 December, contains only security fixes for the vulnerabilities in Oracle's December advisory. Most need local access, but reports say a few in the remote display (RDP) feature can be reached over a network. Separately, Command Linux counted commits to VirtualBox's public repository falling from 104 by seven people in September to four by one person in November, and Phoronix reported several long-time developers have left Oracle. Oracle hasn't announced any change of plans.
+
+**Our read:** install it, and update the Extension Pack to match. If you use remote display, do it today. Setting up something new? Try GNOME Boxes or virt-manager, which use the kernel's own KVM.
+
+### HandBrake 1.12
+
+[HandBrake 1.12.0](https://handbrake.fr/) arrived on 20 December with 11 audio filters, including Dialogue Enhance, Loudness Normalization, two denoisers and a Noise Gate. It adds BM3D and Deband video filters, experimental AMD hardware decoding, 10-bit H.264 on NVIDIA Blackwell cards and VP9 encoding on Intel Quick Sync. The Flathub version updated on release day; Ubuntu 26.10's repositories still carry 1.11.2.
+
+**Our read:** update through Flathub, after clearing your queue and backing up custom presets as the release notes advise. Treat AMD hardware decoding as experimental.
+
+## Also this week on FossNoobs
+
+- [Linux 7.4 is out: which distros have it, and how to check your kernel](/posts/linux-kernel-7-4-released/)
+- [ext4's new buffered_iomap option in Linux 7.4](/posts/ext4-buffered-iomap-linux-7-4/)

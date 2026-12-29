@@ -1,0 +1,57 @@
+---
+title: "Linux this week: Pop!_OS 26.04 LTS, Fortnite on Linux and NixOS 26.11"
+deck: "The first week of December brought a long-term Pop!_OS on COSMIC, a Fortnite beta that finally runs on Linux, NixOS 26.11, Parrot OS 7.5 and the Linux Mint 27 beta. Here's what changed in each, and what we'd do about it."
+date: 2026-12-08
+section: news
+level: beginner
+tags: [linux-this-week, pop-os, fortnite, nixos, parrot-os, linux-mint]
+image: /images/linux-this-week-2026-12-08/cover.jpg
+imageAlt: ""
+reviewerNote: "Each item was checked against the project's own announcement (System76, Epic Games, the NixOS blog and release notes, Parrot and the Linux Mint blog), with OMG! Ubuntu and GamingOnLinux for the details they tested themselves. None of these releases were installed in the FossNoobs lab."
+draft: true
+---
+
+Five releases from 2 to 8 December 2026 are worth knowing about. Two of them, Pop!_OS 26.04 LTS and Fortnite, matter to a lot of ordinary users. The other three are for people who already use those distros, or who like to try things early.
+
+| Release | Who it's for | Our read |
+| --- | --- | --- |
+| Pop!_OS 26.04 LTS | Gamers, NVIDIA laptops, COSMIC fans | Good place to start; 24.04 users can wait |
+| Fortnite on Linux (beta) | Fortnite players on a tested distro | Worth a go if you'll turn on Secure Boot |
+| NixOS 26.11 "Zokor" | NixOS users | Upgrade before 26.05 support ends on 31 December |
+| Parrot OS 7.5 | Security workers and students | Easy point upgrade; check custom mirrors |
+| Linux Mint 27 beta | Testers with a spare machine | Skip it: the final release is out now |
+
+### Pop!_OS 26.04 LTS
+
+System76 released [Pop!_OS 26.04 LTS](https://system76.com/pop) on 24 November, built on Ubuntu 26.04 LTS with the COSMIC desktop at Epoch 1.12, Linux 7.2 and Mesa 26.2. There are four downloads (Intel/AMD, NVIDIA, ARM, and ARM with NVIDIA): take NVIDIA for GTX 16 series cards and newer, and Intel/AMD for everything else, including GTX 10 series and older. New this release are one-click theme packs called Constellations, proper drawing-tablet support, an on-screen keyboard that works with a gamepad, and optional automatic updates on a schedule you choose. You need at least 4 GB of memory and 16 GB of disk space, and Secure Boot switched off.
+
+**Our read:** if you game or have an NVIDIA laptop, start here. If you're on 24.04, wait: System76 said upgrades would be switched on later in December.
+
+### Fortnite runs on Linux, in beta
+
+Epic Games opened a [Linux beta for Fortnite](https://onlineservices.epicgames.com/news/eac-linux-v2-brings-fortnite-to-linux-in-beta) on 2 December. You install it with the new Linux version of the Epic Games Launcher; the Windows game runs through Proton, and a rebuilt Easy Anti-Cheat that doesn't load its own kernel module checks for cheats. The catch is that Secure Boot must be switched on with a key Epic recognises. Epic tested it on Bazzite, CachyOS, Fedora, Omarchy and Ubuntu. The Steam Deck can't run it, and tournaments aren't supported yet.
+
+**Our read:** if you play Fortnite on one of those distros and are happy to switch Secure Boot back on, try it. Read Epic's guide first if you dual-boot. Steam Deck owners have to wait for Valve.
+
+### NixOS 26.11 "Zokor"
+
+[NixOS 26.11](https://nixos.org/blog/announcements/2026/nixos-2611/) arrived on 3 December with GNOME 51 and KDE Plasma 6.8, GCC 16 and LLVM 21, Nix 2.35 (which can now run without its daemon), and 8,486 new packages. New systems also get a post-quantum SSH host key that pairs Ed25519 with ML-DSA-44. Before upgrading, read the [backward incompatibilities](https://nixos.org/manual/nixos/stable/release-notes#sec-release-26.11): removed options now stop a rebuild, `system.rebuild.enableNg` must go, Podman 6 drops iptables for nftables, and the firewall's reverse path filter defaults to "loose".
+
+**Our read:** upgrade this month. NixOS 26.05 stops getting security updates after 31 December, and you can roll back from the boot menu if something breaks.
+
+### Parrot OS 7.5
+
+[Parrot OS 7.5](https://parrotsec.org/), released on 5 December, runs Linux 7.2 and adds an official Hyprland edition, a themed tiling session Parrot calls "Cyberpunk". Zed replaces VSCodium as the default editor, Burp Suite, Metasploit, Wireshark and other tools are updated, and anew, Chainsaw and RustScan are new. Package sources move to Debian's newer deb822 format, with old settings kept in `parrot.list.old`.
+
+**Our read:** Parrot 7.4 users can upgrade in place with Parrot's upgrade tool. Check your software sources afterwards if you added your own mirrors. If you're new to Linux, start with a general-purpose distro instead.
+
+### Linux Mint 27 beta
+
+The beta of Linux Mint 27 "Adrien" landed on 27 November: the first Mint on Ubuntu 26.04 LTS, with full Wayland support in Cinnamon 6.8, Mint's Live Installer and a set of Mint-made apps. Mint jumped from 22.3 to 27 because the number now follows the year ahead.
+
+**Our read:** don't bother with the beta now. The final release came out on 18 December; see [Linux this week for 16 to 22 December](/posts/linux-this-week-2026-12-22/).
+
+## Also this week on FossNoobs
+
+- [NVIDIA fixes a serious Linux driver flaw: has your distro shipped the fix?](/posts/nvidia-linux-driver-security-update-december-2026/)
+- [How to try Linux without touching Windows: a live USB in 20 minutes](/posts/try-linux-live-usb/)

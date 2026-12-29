@@ -1,0 +1,14 @@
+{
+  "cover": {
+    "section": "news",
+    "level": "beginner",
+    "title": "Linux this week",
+    "art": {
+      "palette": "forest",
+      "motif": "globe",
+      "seed": "linux-this-week-2026-12-08",
+      "pickedAt": "2026-12-29T00:43:09.997Z"
+    }
+  },
+  "shots": []
+}
