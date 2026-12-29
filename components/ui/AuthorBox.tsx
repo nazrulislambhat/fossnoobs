@@ -19,7 +19,7 @@ export function Byline({ children }: { children?: React.ReactNode }) {
       <TeamAvatar />
       <div className="grid gap-0.5">
         <p className="text-small font-semibold text-fg">
-          By <Link href="/about/" className="title-link">{site.nameInline}</Link>
+          By <Link href="/about/#who-is-behind-it" className="title-link">{site.author.name}</Link>
         </p>
         {children}
       </div>
@@ -34,12 +34,13 @@ export function AuthorBox({ note }: { note?: string }) {
       <div className="flex items-start gap-4">
         <TeamAvatar size="lg" />
         <div className="grid gap-2">
-          <p className="label text-fg-muted">Written and reviewed by</p>
-          <p className="heading text-h3">{site.nameInline}</p>
+          <p className="label text-fg-muted">Edited and tested by</p>
+          <p className="heading text-h3">{site.author.name}</p>
           <p className="max-w-[60ch] text-small text-fg-muted">
-            A one-person, independent Linux publication from India. Facts are checked against official sources, guides with commands are run in clean systems first, and a person approves every post.
+            {site.author.bio}
           </p>
           <p className="flex flex-wrap gap-x-4 gap-y-1 text-small font-semibold">
+            <a href={site.author.url} className="text-link hover:text-link-hover" rel="author">nazrulislam.dev</a>
             <Link href="/how-we-test/" className="text-link hover:text-link-hover">How we test</Link>
             <Link href="/editorial-policy/" className="text-link hover:text-link-hover">Editorial policy</Link>
           </p>
