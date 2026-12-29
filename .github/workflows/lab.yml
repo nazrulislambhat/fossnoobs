@@ -1,7 +1,7 @@
 name: Test lab
 
 # Runs lab/tests/<slug>/test.sh in clean Fedora, Ubuntu, Debian and Arch containers,
-# then commits the results to lab/results/<slug>/.
+# then commits the results to lab/results/<slug>/ (on the branch it ran on, or through a pull request for main).
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: lab-${{ github.event.inputs.test || github.sha }}
@@ -115,14 +116,28 @@ jobs:
       - name: Commit results
         env:
           TEST: ${{ matrix.test }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           git config user.name "fossnoobs-lab"
           git config user.email "lab@fossnoobs.com"
           git add "lab/results/$TEST"
           git diff --cached --quiet && exit 0
           git commit -m "lab: results for $TEST"
-          for i in 1 2 3; do
-            git pull --rebase -q origin main && git push origin HEAD:main && exit 0
-            sleep 5
-          done
-          exit 1
+          if [ "$REF" != "main" ]; then
+            # A post branch: put the results on it, so they ship in that post's pull request.
+            for i in 1 2 3; do
+              git pull --rebase -q origin "$REF" && git push origin "HEAD:$REF" && exit 0
+              sleep 5
+            done
+            exit 1
+          fi
+          # main only accepts pull requests.
+          branch="bot/lab-$TEST-${{ github.run_id }}"
+          git push -q origin "HEAD:refs/heads/$branch"
+          pr=$(gh api "repos/$REPO/pulls" -f title="lab: results for $TEST" -f head="$branch" -f base=main -f body="Lab results from $RUN_URL" --jq .number) || {
+            echo "::warning::Couldn't open a pull request for $branch; merge it by hand."; exit 0; }
+          gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash >/dev/null \
+            && gh api -X DELETE "repos/$REPO/git/refs/heads/$branch" >/dev/null || echo "::warning::Opened #$pr but couldn't merge it."

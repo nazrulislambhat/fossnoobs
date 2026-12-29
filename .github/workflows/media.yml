@@ -2,7 +2,7 @@ name: Upload media to R2
 
 # Uploads images and videos pushed to the "media-inbox" branch (by scripts/media-push.sh)
 # to the Cloudflare R2 bucket that serves https://fossnoobs.com/images/…, records them in
-# data/media-manifest.json on main (which rebuilds the site), then empties media-inbox again.
+# data/media-manifest.json through a pull request to main (which rebuilds the site), then empties media-inbox again.
 #
 # Needs repository secrets:
 #   CLOUDFLARE_API_TOKEN   an API token with "Workers R2 Storage: Edit"
@@ -19,6 +19,7 @@ concurrency:
 
 permissions:
   contents: write
+  pull-requests: write
 
 env:
   R2_BUCKET: ${{ vars.R2_BUCKET || 'fossnoobs-media' }}
@@ -81,20 +82,31 @@ jobs:
           done < ../../uploaded.txt
           echo "$(wc -l < ../../uploaded.txt) file(s) uploaded to $R2_BUCKET"
 
-      - name: Record in the manifest on main
+      - name: Record in the manifest (pull request to main)
         if: steps.inbox.outputs.files != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
         run: |
+          # main only accepts pull requests, so the manifest goes in through one.
           node scripts/media-manifest.mjs inbox/public
           git config user.name "Nazrul Islam"
           git config user.email "nazrulislambhat@users.noreply.github.com"
           git add data/media-manifest.json
           git diff --cached --quiet && { echo "manifest unchanged"; exit 0; }
-          git commit -q -m "Media: $(git log -1 --format=%s ${{ steps.inbox.outputs.sha }} | sed 's/^media: //')"
+          msg="Media: $(git log -1 --format=%s ${{ steps.inbox.outputs.sha }} | sed 's/^media: //')"
+          git commit -q -m "$msg"
+          branch="bot/media-manifest-${{ github.run_id }}"
+          git push -q origin "HEAD:refs/heads/$branch"
+          pr=$(gh api "repos/$REPO/pulls" -f title="$msg" -f head="$branch" -f base=main \
+                 -f body="Records newly uploaded R2 media in data/media-manifest.json." --jq .number) || {
+            echo "::warning::Couldn't open a pull request for $branch (Settings → Actions → General → allow GitHub Actions to create pull requests). Merge it by hand."; exit 0; }
           for i in 1 2 3 4 5; do
-            git push -q origin HEAD:main && exit 0
-            git pull -q --rebase origin main
+            gh api -X PUT "repos/$REPO/pulls/$pr/merge" -f merge_method=squash >/dev/null && {
+              gh api -X DELETE "repos/$REPO/git/refs/heads/$branch" >/dev/null || true; echo "merged #$pr"; exit 0; }
+            sleep 10
           done
-          exit 1
+          echo "::warning::Opened #$pr but couldn't merge it; merge it by hand."
 
       - name: Empty the inbox
         if: steps.inbox.outputs.files != '0'
