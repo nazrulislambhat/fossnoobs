@@ -6,9 +6,9 @@ import { levels, type Level, type Verdict } from "@/lib/format";
 export function CategoryBadge({ slug, linked = false, className = "" }: { slug: string; linked?: boolean; className?: string }) {
   const cat = categoryBySlug(slug);
   if (!cat) return null;
-  const cls = `tag bg-accent-soft text-fg ${className}`;
+  const cls = `tag label bg-lime text-ink ${className}`;
   return linked ? (
-    <Link href={`/category/${cat.slug}/`} className={`${cls} relative z-10 transition-colors duration-150 hover:bg-accent hover:text-accent-fg`}>
+    <Link href={`/category/${cat.slug}/`} className={`${cls} relative z-10 transition-colors duration-150 hover:bg-ink hover:text-lime`}>
       {cat.label}
     </Link>
   ) : (
@@ -21,10 +21,10 @@ export function LevelBadge({ level, className = "" }: { level?: Level; className
   if (!level) return null;
   const l = levels[level];
   return (
-    <span className={`tag border border-border-strong text-fg-muted ${className}`} title={l.blurb}>
+    <span className={`tag label border-2 border-fg text-fg ${className}`} title={l.blurb}>
       <span aria-hidden="true" className="flex gap-0.5">
         {[1, 2, 3].map((i) => (
-          <span key={i} className={`h-1.5 w-1.5 rounded-full ${i <= l.dots ? "bg-accent" : "bg-border-strong"}`} />
+          <span key={i} className={`h-1.5 w-1.5 ${i <= l.dots ? "bg-accent" : "bg-border-strong"}`} />
         ))}
       </span>
       {l.label}
@@ -35,7 +35,7 @@ export function LevelBadge({ level, className = "" }: { level?: Level; className
 const verdictStyle: Record<Verdict, { label: string; cls: string; mark: string }> = {
   works: { label: "Works", cls: "bg-lime text-ink", mark: "✓" },
   "works-with-fix": { label: "Works with fix", cls: "bg-peach text-ink", mark: "~" },
-  broken: { label: "Broken", cls: "bg-orange text-coffee", mark: "✕" },
+  broken: { label: "Broken", cls: "bg-orange text-ink", mark: "✕" },
 };
 
 export function VerdictBadge({ verdict }: { verdict: Verdict }) {

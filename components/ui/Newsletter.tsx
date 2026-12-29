@@ -11,15 +11,15 @@ export function Newsletter({ variant = "band" }: { variant?: "band" | "compact" 
 
   if (variant === "compact") {
     return (
-      <section aria-labelledby="loop-compact" className="rounded-card border border-border bg-surface p-6">
-        <p className="label text-fg-muted"><span className="text-accent">$</span> subscribe</p>
+      <section aria-labelledby="loop-compact" className="border-2 border-fg bg-accent p-6 text-ink">
+        <p className="label">Subscribe</p>
         <h2 id="loop-compact" className="heading mt-2 text-h3">Never miss a post</h2>
-        <p className="mt-2 text-small text-fg-muted">Three new posts a week: a tested guide, a beginner explainer and the weekly roundup. Follow on your favourite platform or grab the RSS feed.</p>
+        <p className="mt-2 text-small">Three new posts a week: a tested guide, a beginner explainer and the weekly roundup. Follow on your favourite platform or grab the RSS feed.</p>
         <div className="mt-5 grid gap-2">
-          <a href="/feed.xml" className="btn-primary justify-start"><RssIcon /> RSS feed</a>
+          <a href="/feed.xml" className="btn justify-start border-2 border-ink bg-ink text-white hover:bg-white hover:text-ink"><RssIcon /> RSS feed</a>
           <div className="grid grid-cols-3 gap-2">
             {socialLinks.map(({ key, label, Icon }) => (
-              <a key={key} href={social[key]} target="_blank" rel="me noopener" className="btn-secondary px-0" aria-label={`FossNoobs on ${label}`}>
+              <a key={key} href={social[key]} target="_blank" rel="me noopener" className="btn border-2 border-ink bg-transparent px-0 text-ink hover:bg-ink hover:text-white" aria-label={`FossNoobs on ${label}`}>
                 <Icon className="h-4 w-4" />
               </a>
             ))}
@@ -30,19 +30,19 @@ export function Newsletter({ variant = "band" }: { variant?: "band" | "compact" 
   }
 
   return (
-    <section aria-labelledby="loop-title" className="overflow-hidden rounded-card bg-inverse text-inverse-fg">
+    <section aria-labelledby="loop-title" className="overflow-hidden border-2 border-fg bg-accent text-ink">
       <div className="grid items-center gap-8 p-6 md:p-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:p-12">
         <div>
-          <p className="label text-white/60"><span className="text-orange">$</span> subscribe --weekly</p>
-          <h2 id="loop-title" className="heading mt-3 max-w-[20ch] text-h1">Three posts a week, wherever you read.</h2>
-          <p className="mt-4 max-w-[52ch] text-white/70">Release news, tested guides and distro picks. Follow FossNoobs on your favourite platform, or add the RSS feed to your reader.</p>
+          <p className="label">Mon / Wed / Fri</p>
+          <h2 id="loop-title" className="heading mt-3 max-w-[16ch] text-display">Three posts a week, wherever you read.</h2>
+          <p className="mt-4 max-w-[52ch] text-lead font-medium">Release news, tested guides and distro picks. Follow FossNoobs on your favourite platform, or add the RSS feed to your reader.</p>
           {/* Newsletter form slot: add an email form here once a provider is set up. */}
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap lg:grid lg:w-[22rem] lg:grid-cols-2">
-          <li><a href="/feed.xml" className="btn-primary w-full"><RssIcon /> RSS feed</a></li>
+          <li><a href="/feed.xml" className="btn w-full border-2 border-ink bg-ink text-white hover:bg-white hover:text-ink"><RssIcon /> RSS feed</a></li>
           {socialLinks.map(({ key, label, Icon }) => (
             <li key={key}>
-              <a href={social[key]} target="_blank" rel="me noopener" className="btn-on-dark w-full">
+              <a href={social[key]} target="_blank" rel="me noopener" className="btn w-full border-2 border-ink bg-transparent text-ink hover:bg-ink hover:text-white">
                 <Icon className="h-4 w-4" /> {label}
               </a>
             </li>

@@ -16,7 +16,14 @@ export const PALETTES = {
   mustard: { bg: "#f4c542", main: "#200b00", accent: "#ffffff", line: "#200b00" },
   plum:    { bg: "#3a1730", main: "#ff9a6b", accent: "#fbf3ee", line: "#fbf3ee" },
   sage:    { bg: "#dfe5d3", main: "#1b2a1f", accent: "#fe6200", line: "#1b2a1f" },
+  // Bold (blog redesign, Dec 2026): white, black, orange and lime only.
+  "bold-orange": { bg: "#fe6200", main: "#0a0a0a", accent: "#ffffff", line: "#0a0a0a" },
+  "bold-black":  { bg: "#0a0a0a", main: "#fe6200", accent: "#d2d55a", line: "#ffffff" },
+  "bold-lime":   { bg: "#d2d55a", main: "#0a0a0a", accent: "#fe6200", line: "#0a0a0a" },
+  "bold-white":  { bg: "#ffffff", main: "#0a0a0a", accent: "#fe6200", line: "#0a0a0a" },
 };
+
+export const BOLD_PALETTES = ["bold-orange", "bold-black", "bold-lime", "bold-white"];
 
 export const MOTIFS = ["pills", "globe", "cubes", "dots", "pixels", "bars", "rings", "diamonds"];
 

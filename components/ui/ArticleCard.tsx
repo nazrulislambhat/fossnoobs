@@ -54,7 +54,7 @@ export function ArticleCard({
             <CategoryBadge slug={post.section} linked />
             <LevelBadge level={post.level} />
           </div>
-          <Headline post={post} as={headingLevel} className="text-h1" />
+          <Headline post={post} as={headingLevel} className="text-display" />
           {excerpt && post.deck && <p className="max-w-[62ch] text-lead text-fg-muted">{post.deck}</p>}
           <ArticleMeta post={post} author />
         </div>
@@ -67,7 +67,7 @@ export function ArticleCard({
       <article className="group relative grid grid-cols-[minmax(0,1fr)_6rem] items-start gap-4 sm:grid-cols-[minmax(0,1fr)_9rem] lg:grid-cols-[minmax(0,1fr)_5.5rem] xl:grid-cols-[minmax(0,1fr)_8rem]" data-reveal>
         <div className="grid gap-2">
           <CategoryBadge slug={post.section} className="justify-self-start" />
-          <Headline post={post} as={headingLevel} className="text-h4" />
+          <Headline post={post} as={headingLevel} className="text-h4 tracking-[-0.025em]" />
           <ArticleMeta post={post} />
         </div>
         <Media ratio="aspect-[4/3]">
@@ -80,7 +80,7 @@ export function ArticleCard({
   if (variant === "compact") {
     return (
       <article className="group relative grid grid-cols-[2.5rem_minmax(0,1fr)] gap-3" data-reveal>
-        <span aria-hidden="true" className="font-display text-h2 leading-none font-semibold text-accent">{String(index ?? 1).padStart(2, "0")}</span>
+        <span aria-hidden="true" className="font-display text-h2 leading-none font-extrabold tracking-[-0.04em] text-accent">{String(index ?? 1).padStart(2, "0")}</span>
         <div className="grid gap-1.5">
           <Headline post={post} as={headingLevel} className="text-h4" />
           <ArticleMeta post={post} />

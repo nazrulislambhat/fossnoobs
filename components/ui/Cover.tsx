@@ -36,12 +36,11 @@ export function Cover({
   );
 }
 
-/** Rounded media box with a fixed ratio and a 1px inner border. */
+/** Media box with a fixed ratio (square corners, Bold). */
 export function Media({ children, ratio = "aspect-[16/9]", className = "" }: { children: React.ReactNode; ratio?: string; className?: string }) {
   return (
-    <div className={`relative overflow-hidden rounded-card bg-surface-2 ${ratio} ${className}`}>
+    <div className={`relative overflow-hidden bg-surface-2 ${ratio} ${className}`}>
       {children}
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-card ring-1 ring-inset ring-black/5 dark:ring-white/5" />
     </div>
   );
 }

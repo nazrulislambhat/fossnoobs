@@ -97,7 +97,7 @@ function Profile({ platform, handle, url, count, countLabel, cta }: { platform: 
 /** FossNoobs avatar (the penguin head), used on post previews. */
 function Avatar({ size = 24 }: { size?: number }) {
   return (
-    <span className="flex shrink-0 items-center justify-center rounded-full bg-coffee" style={{ width: size, height: size }}>
+    <span className="flex shrink-0 items-center justify-center rounded-full bg-ink" style={{ width: size, height: size }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/icon-192.png" alt="" className="h-full w-full rounded-full" />
     </span>
@@ -167,10 +167,10 @@ export function SocialSidebar() {
             {videos.slice(0, 2).map((v) => (
               <li key={v.id}>
                 <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" className="group block">
-                  <span className="relative block aspect-video overflow-hidden rounded-control bg-coffee">
+                  <span className="relative block aspect-video overflow-hidden rounded-control bg-ink">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={`https://i.ytimg.com/vi/${v.id}/mqdefault.jpg`} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover" />
-                    <span aria-hidden="true" className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-orange text-coffee">▶</span>
+                    <span aria-hidden="true" className="absolute inset-0 m-auto flex h-11 w-11 items-center justify-center rounded-full bg-orange text-ink">▶</span>
                   </span>
                   <span className="mt-2 block text-small group-hover:text-link">{v.title}</span>
                 </a>

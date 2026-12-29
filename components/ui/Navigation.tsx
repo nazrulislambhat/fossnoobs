@@ -20,14 +20,14 @@ export function SectionHeader({
   as?: "h1" | "h2";
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-border pb-4">
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b-2 border-fg pb-4">
       <div className="grid gap-1.5">
-        {path && <p className="label text-fg-muted"><span className="text-accent">~/</span>{path}</p>}
-        <As id={id} className="heading text-h2">{title}</As>
+        {path && <p className="label text-fg-muted">{path.replace(/-/g, " ")}</p>}
+        <As id={id} className="heading text-h1">{title}</As>
         {description && <p className="max-w-[60ch] text-small text-fg-muted">{description}</p>}
       </div>
       {href && (
-        <Link href={href} className="group inline-flex min-h-11 items-center gap-1.5 text-small font-semibold text-link hover:text-link-hover">
+        <Link href={href} className="group label inline-flex min-h-11 items-center gap-1.5 text-fg underline decoration-2 underline-offset-4 hover:text-accent">
           {action}
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
         </Link>
@@ -63,7 +63,7 @@ export function Pagination({ page, pages, hrefFor }: { page: number; pages: numb
   const nums = Array.from({ length: pages }, (_, i) => i + 1).filter((n) => n === 1 || n === pages || Math.abs(n - page) <= 1);
   const item = "inline-flex h-11 min-w-11 items-center justify-center rounded-control border px-3 text-small font-semibold transition-colors duration-150";
   return (
-    <nav aria-label="Pagination" className="mt-12 flex items-center justify-between gap-4 border-t border-border pt-6">
+    <nav aria-label="Pagination" className="mt-12 flex items-center justify-between gap-4 border-t-2 border-fg pt-6">
       {page > 1 ? (
         <Link href={hrefFor(page - 1)} rel="prev" className="btn-secondary"><ArrowLeft className="h-4 w-4" /> Newer</Link>
       ) : (
@@ -74,9 +74,9 @@ export function Pagination({ page, pages, hrefFor }: { page: number; pages: numb
           <li key={n} className="flex items-center gap-2">
             {i > 0 && n - nums[i - 1] > 1 && <span aria-hidden="true" className="text-fg-muted">…</span>}
             {n === page ? (
-              <span aria-current="page" className={`${item} border-fg bg-fg text-bg`}>{n}</span>
+              <span aria-current="page" className={`${item} border-2 border-fg bg-fg text-bg`}>{n}</span>
             ) : (
-              <Link href={hrefFor(n)} className={`${item} border-border bg-surface hover:border-fg`} aria-label={`Page ${n}`}>{n}</Link>
+              <Link href={hrefFor(n)} className={`${item} border-2 border-fg bg-surface hover:bg-fg hover:text-bg`} aria-label={`Page ${n}`}>{n}</Link>
             )}
           </li>
         ))}

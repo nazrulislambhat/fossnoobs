@@ -27,9 +27,9 @@ export function Wordmark({ className = "h-8", invert = false, dark }: { classNam
 /** Slim bar above the header: the newest post. */
 export function AnnouncementBar({ href, text }: { href: string; text: string }) {
   return (
-    <div className="bg-lime text-ink">
+    <div className="border-b-2 border-ink bg-lime text-ink">
       <Link href={href} className="site-frame group flex min-h-10 items-center justify-center gap-3 py-2 text-caption sm:text-small">
-        <span className="rounded-badge bg-coffee px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-lime">New</span>
+        <span className="bg-ink px-1.5 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-lime">New</span>
         <span className="truncate font-medium">{text}</span>
         <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 group-hover:translate-x-0.5" />
       </Link>
@@ -75,27 +75,27 @@ function MoreMenu() {
         aria-expanded={open}
         aria-controls="more-menu"
         onClick={() => setOpen((o) => !o)}
-        className="inline-flex h-10 items-center gap-1 rounded-control px-3 text-small font-medium text-fg-muted transition-colors duration-150 hover:bg-surface-2 hover:text-fg aria-expanded:bg-surface-2 aria-expanded:text-fg"
+        className="label inline-flex h-10 items-center gap-1 px-3 text-fg transition-colors duration-150 hover:bg-fg hover:text-bg aria-expanded:bg-fg aria-expanded:text-bg"
       >
         More <ChevronDown className={`h-3.5 w-3.5 transition-transform duration-250 ${open ? "rotate-180" : ""}`} />
       </button>
       <div
         id="more-menu"
-        className={`absolute right-0 top-full z-50 mt-2 w-72 origin-top-right rounded-card border border-border bg-surface p-2 shadow-md transition-[opacity,transform,visibility] duration-150 ease-out ${
+        className={`absolute right-0 top-full z-50 mt-2 w-72 origin-top-right border-2 border-fg bg-surface p-2 shadow-md transition-[opacity,transform,visibility] duration-150 ease-out ${
           open ? "visible translate-y-0 scale-100 opacity-100" : "invisible -translate-y-1 scale-[0.98] opacity-0"
         }`}
       >
         <ul>
           {pages.map((p) => (
             <li key={p.href}>
-              <Link href={p.href} className="grid gap-0.5 rounded-control px-3 py-2.5 transition-colors duration-150 hover:bg-surface-2">
+              <Link href={p.href} className="grid gap-0.5 px-3 py-2.5 transition-colors duration-150 hover:bg-accent hover:text-ink">
                 <span className="text-small font-semibold text-fg">{p.label}</span>
-                <span className="text-caption text-fg-muted">{p.blurb}</span>
+                <span className="text-caption opacity-75">{p.blurb}</span>
               </Link>
             </li>
           ))}
         </ul>
-        <div className="mt-1 flex items-center gap-1 border-t border-border px-1 pt-2">
+        <div className="mt-1 flex items-center gap-1 border-t-2 border-fg px-1 pt-2">
           <a href="/feed.xml" className="icon-btn h-9 w-9" aria-label="RSS feed"><RssIcon /></a>
           {socialLinks.map(({ key, label, Icon }) => (
             <a key={key} href={site.social[key]} target="_blank" rel="me noopener" className="icon-btn h-9 w-9" aria-label={`FossNoobs on ${label}`}>
@@ -123,10 +123,10 @@ export function Header({ sections }: { sections?: string[] } = {}) {
   }, [menu]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/80">
-      <div className="site-frame flex h-16 items-center gap-6 md:h-18">
-        <Link href="/" aria-label={`${site.nameInline} home`} className="shrink-0 rounded-control">
-          <Wordmark className="h-7 md:h-8" />
+    <header className="sticky top-0 z-40 border-b-2 border-fg bg-bg">
+      <div className="site-frame flex h-16 items-center gap-6 md:h-20">
+        <Link href="/" aria-label={`${site.nameInline} home`} className="shrink-0">
+          <Wordmark className="h-7 md:h-9" />
         </Link>
 
         <nav aria-label="Sections" className="hidden xl:block">
@@ -136,7 +136,7 @@ export function Header({ sections }: { sections?: string[] } = {}) {
                 <Link
                   href={`/category/${c.slug}/`}
                   aria-current={active(c.slug) ? "page" : undefined}
-                  className="relative inline-flex h-10 items-center rounded-control px-3 text-small font-medium text-fg-muted transition-colors duration-150 hover:bg-surface-2 hover:text-fg aria-[current=page]:text-fg after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-250 aria-[current=page]:after:scale-x-100 md:after:-bottom-[17px]"
+                  className="label relative inline-flex h-10 items-center px-3 text-fg transition-colors duration-150 hover:bg-fg hover:text-bg aria-[current=page]:bg-accent aria-[current=page]:text-ink"
                 >
                   {c.label}
                 </Link>
@@ -152,7 +152,7 @@ export function Header({ sections }: { sections?: string[] } = {}) {
           <Link href="/category/start-here/" className="btn-primary hidden min-h-10 sm:inline-flex">Start here</Link>
           <button
             type="button"
-            className="icon-btn border-border xl:hidden"
+            className="icon-btn border-2 border-fg xl:hidden"
             aria-expanded={menu}
             aria-controls="mobile-menu"
             aria-label={menu ? "Close menu" : "Open menu"}
@@ -170,7 +170,7 @@ export function Header({ sections }: { sections?: string[] } = {}) {
       <div
         id="mobile-menu"
         inert={!menu}
-        className={`absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t border-border bg-bg transition-[opacity,transform,visibility] duration-250 ease-out md:h-[calc(100dvh-4.5rem)] xl:hidden ${
+        className={`absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto bg-bg transition-[opacity,transform,visibility] duration-250 ease-out md:h-[calc(100dvh-5rem)] xl:hidden ${
           menu ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
         }`}
       >
@@ -181,12 +181,12 @@ export function Header({ sections }: { sections?: string[] } = {}) {
               {cats.map((c, i) => (
                 <li
                   key={c.slug}
-                  className={`border-b border-border transition-[opacity,transform] duration-450 ease-out ${menu ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
+                  className={`border-b-2 border-fg transition-[opacity,transform] duration-450 ease-out ${menu ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"}`}
                   style={{ transitionDelay: menu ? `${60 + i * 35}ms` : "0ms" }}
                 >
-                  <Link href={`/category/${c.slug}/`} aria-current={active(c.slug) ? "page" : undefined} className="group flex min-h-16 items-center justify-between gap-4 py-3 aria-[current=page]:text-link">
+                  <Link href={`/category/${c.slug}/`} aria-current={active(c.slug) ? "page" : undefined} className="group flex min-h-16 items-center justify-between gap-4 py-3 aria-[current=page]:text-accent">
                     <span className="grid gap-0.5">
-                      <span className="heading text-h3">{c.label}</span>
+                      <span className="heading text-h2">{c.label}</span>
                       <span className="line-clamp-1 text-small text-fg-muted">{c.blurb}</span>
                     </span>
                     <ArrowRight className="h-4 w-4 shrink-0 text-fg-muted transition-transform duration-150 group-hover:translate-x-1" />

@@ -22,47 +22,49 @@
   --brand-paper: #f1efeb;
   --brand-ink: #0d0b08;
 
-  /* ---------- Semantic tokens: light ---------- */
-  --bg: #f1efeb;            /* page: warm paper */
+  /* ---------- Semantic tokens: light (Bold, Dec 2026) ---------- */
+  --bg: #ffffff;            /* page: white */
   --surface: #ffffff;       /* cards, panels, menus */
-  --surface-2: #e9e5de;     /* subtle fills, hovers, inputs */
-  --fg: #0d0b08;            /* body text: 17.1:1 on paper */
-  --fg-muted: #5a554f;      /* meta text: 6.4:1 on paper */
-  --border: #dcd6cd;        /* 1px rules */
-  --border-strong: #bfb7ab;
-  --accent: #fe6200;        /* fills, bars, focus accents (not body text) */
-  --accent-fg: #200b00;     /* text on accent */
-  --accent-soft: #ffd5ba;   /* peach: category badges, highlights */
-  --link: #b33b06;          /* links: 5.2:1 on paper, 5.9:1 on white */
-  --link-hover: #200b00;
-  --inverse: #200b00;       /* coffee bands, footer */
-  --inverse-fg: #f1efeb;
-  --code-bg: #1d0c02;       /* terminal blocks stay dark in both themes */
-  --code-fg: #f1efeb;
-  --focus: #a04308;
-  --shadow-color: 32 11 0;
+  --surface-2: #f2f2ef;     /* subtle fills, hovers, inputs */
+  --fg: #0a0a0a;            /* text and rules: 19.8:1 */
+  --fg-muted: #4d4d4d;      /* meta text: 8.5:1 */
+  --border: #0a0a0a;        /* rules are black */
+  --border-strong: #0a0a0a;
+  --hairline: #d9d9d4;      /* quiet dividers inside lists */
+  --accent: #fe6200;        /* orange blocks (text on it is black) */
+  --accent-fg: #0a0a0a;
+  --accent-soft: #d2d55a;   /* lime: section badges, highlights */
+  --link: #b33b06;          /* links in article text: 5.9:1 on white */
+  --link-hover: #0a0a0a;
+  --inverse: #0a0a0a;       /* black bands, footer */
+  --inverse-fg: #ffffff;
+  --code-bg: #0a0a0a;
+  --code-fg: #f5f5f2;
+  --focus: #fe6200;
+  --shadow-color: 0 0 0;
   color-scheme: light;
 }
 
 /* ---------- Semantic tokens: dark ---------- */
 .dark {
-  --bg: #140800;
-  --surface: #1e0f05;
-  --surface-2: #2a170b;
-  --fg: #f1efeb;            /* 17.2:1 on bg */
-  --fg-muted: #b8aca0;      /* 8.9:1 on bg */
-  --border: #3a2416;
-  --border-strong: #5a3d2a;
+  --bg: #0a0a0a;
+  --surface: #0a0a0a;
+  --surface-2: #1a1a1a;
+  --fg: #ffffff;
+  --fg-muted: #b3b3b3;      /* 9.6:1 */
+  --border: #ffffff;
+  --border-strong: #ffffff;
+  --hairline: #333333;
   --accent: #fe6200;
-  --accent-fg: #200b00;
-  --accent-soft: #4a2410;
-  --link: #ff8a4c;          /* 8.5:1 on bg */
-  --link-hover: #ffd5ba;
-  --inverse: #0b0400;
-  --inverse-fg: #f1efeb;
-  --code-bg: #0b0400;
-  --code-fg: #f1efeb;
-  --focus: #ff8a4c;
+  --accent-fg: #0a0a0a;
+  --accent-soft: #d2d55a;
+  --link: #ff8a4c;
+  --link-hover: #ffffff;
+  --inverse: #000000;
+  --inverse-fg: #ffffff;
+  --code-bg: #161616;
+  --code-fg: #f5f5f2;
+  --focus: #fe6200;
   --shadow-color: 0 0 0;
   color-scheme: dark;
 }
@@ -91,6 +93,7 @@
   --color-fg-muted: var(--fg-muted);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-hairline: var(--hairline);
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
@@ -112,19 +115,22 @@
 
 @theme {
   /* Type families */
-  --font-display: "Newsreader Variable", "Newsreader", Georgia, serif;
+  --font-display: "Inter Tight Variable", "Inter Tight", "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", "Newsreader", Georgia, serif;
   --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Type scale (fluid for headlines) */
-  --text-display: clamp(2.5rem, 1.9rem + 2.6vw, 4rem);
-  --text-display--line-height: 1.04;
-  --text-h1: clamp(2.125rem, 1.7rem + 1.8vw, 3.25rem);
-  --text-h1--line-height: 1.08;
-  --text-h2: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
-  --text-h2--line-height: 1.18;
-  --text-h3: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);
-  --text-h3--line-height: 1.28;
+  --text-mega: clamp(3.5rem, 1.2rem + 9.6vw, 10.5rem);
+  --text-mega--line-height: 0.84;
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem);
+  --text-display--line-height: 0.9;
+  --text-h1: clamp(2.25rem, 1.6rem + 2.6vw, 4rem);
+  --text-h1--line-height: 0.96;
+  --text-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.75rem);
+  --text-h2--line-height: 1;
+  --text-h3: clamp(1.3rem, 1.15rem + 0.55vw, 1.75rem);
+  --text-h3--line-height: 1.08;
   --text-h4: 1.125rem;
   --text-h4--line-height: 1.35;
   --text-lead: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
@@ -147,14 +153,15 @@
   --text-label-sm--line-height: 1.2;
 
   /* Radii */
-  --radius-badge: 4px;
-  --radius-control: 6px;
-  --radius-card: 8px;
+  --radius-badge: 0px;
+  --radius-control: 0px;
+  --radius-card: 0px;
 
   /* Shadows (subtle, warm) */
-  --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.06);
-  --shadow-md: 0 6px 20px -8px rgb(var(--shadow-color) / 0.18), 0 1px 2px rgb(var(--shadow-color) / 0.06);
-  --shadow-lg: 0 24px 48px -16px rgb(var(--shadow-color) / 0.28);
+  /* Bold has no soft shadows: depth comes from black rules and offset blocks. */
+  --shadow-sm: none;
+  --shadow-md: 4px 4px 0 0 var(--fg);
+  --shadow-lg: 8px 8px 0 0 var(--fg);
 
   /* Widths */
   --container-site: 1440px;
@@ -193,13 +200,13 @@
     @apply bg-bg font-sans text-body text-fg;
     transition: background-color var(--duration-base) var(--ease-out), color var(--duration-base) var(--ease-out);
   }
-  ::selection { background: var(--brand-peach); color: var(--brand-coffee); }
+  ::selection { background: var(--brand-orange); color: #0a0a0a; }
   a { transition: color var(--duration-fast) var(--ease-out); }
   /* Everything clickable shows the pointer (Tailwind's reset gives buttons the default arrow). */
   a[href], button, [role="button"], summary, label[for], select,
   input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"] { cursor: pointer; }
   button:disabled, [aria-disabled="true"], input:disabled, select:disabled { cursor: not-allowed; }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
   img { max-width: 100%; height: auto; }
   hr { border-color: var(--border); }
   /* Our search fields have their own close/clear controls. */
@@ -211,22 +218,25 @@
 @utility site-frame { @apply mx-auto w-full max-w-site px-5 md:px-9 lg:px-18; }
 @utility section-y { @apply py-12 md:py-16; }
 /* Section block with a top rule. */
-@utility band { @apply mx-auto w-full max-w-site border-t border-border px-5 py-12 md:px-9 md:py-16 lg:px-18; }
-@utility panel { @apply rounded-card border border-border bg-surface; }
-@utility card { @apply rounded-card border border-border bg-surface; }
+@utility band { @apply mx-auto w-full max-w-site border-t-2 border-border px-5 py-12 md:px-9 md:py-16 lg:px-18; }
+@utility panel { @apply rounded-card border-2 border-border bg-surface; }
+@utility card { @apply rounded-card border-2 border-border bg-surface; }
 
 /* ---------- Typography utilities ---------- */
-@utility heading { @apply font-display font-semibold tracking-[-0.015em]; font-variation-settings: "opsz" 48; }
-@utility heading-sans { @apply font-sans font-semibold tracking-[-0.02em]; }
+@utility heading { @apply font-display font-extrabold tracking-[-0.04em]; }
+@utility heading-sans { @apply font-display font-bold tracking-[-0.025em]; }
+/* Black 2px rule and the grid cell that sits on it (cells overlap so borders never double). */
+@utility rule { @apply border-t-2 border-fg; }
+@utility cell { @apply relative -m-px border-2 border-fg; }
 @utility label { @apply font-mono text-label font-medium uppercase tracking-[0.06em]; }
-@utility section-title { @apply font-sans text-h4 font-semibold tracking-[-0.01em]; }
+@utility section-title { @apply font-display text-h4 font-extrabold tracking-[-0.02em]; }
 @utility meta { @apply inline-flex items-center gap-1.5 text-caption text-fg-muted; }
 @utility title-link {
   @apply text-fg decoration-transparent underline-offset-4;
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
-  &:hover { @apply text-link decoration-current; }
+  &:hover { @apply decoration-current; text-decoration-thickness: 2px; }
 }
 
 /* ---------- Badges ---------- */
@@ -243,8 +253,8 @@
   &:disabled, &[aria-disabled="true"] { @apply pointer-events-none opacity-45; }
 }
 @utility btn-sm { @apply min-h-9 px-3 text-caption; }
-@utility btn-primary { @apply btn border-accent bg-accent text-accent-fg hover:border-orange-deep hover:bg-orange-deep hover:text-white; }
-@utility btn-secondary { @apply btn border-border-strong bg-surface text-fg hover:border-fg hover:bg-surface-2; }
+@utility btn-primary { @apply btn border-2 border-fg bg-accent text-accent-fg hover:bg-fg hover:text-bg; }
+@utility btn-secondary { @apply btn border-2 border-fg bg-bg text-fg hover:bg-fg hover:text-bg; }
 @utility btn-ghost { @apply btn border-transparent bg-transparent text-fg hover:bg-surface-2; }
 @utility btn-on-dark { @apply btn border-white/25 bg-transparent text-white hover:border-white hover:bg-white/10; }
 @utility icon-btn {
@@ -273,8 +283,8 @@
 @layer components {
   .prose-fn { @apply text-article text-fg; }
   .prose-fn > * + * { @apply mt-6; }
-  .prose-fn h2 { @apply heading mt-14 text-h2; scroll-margin-top: 96px; }
-  .prose-fn h3 { @apply heading mt-10 text-h3; scroll-margin-top: 96px; }
+  .prose-fn h2 { @apply heading mt-16 border-t-2 border-fg pt-5 text-h2; scroll-margin-top: 96px; }
+  .prose-fn h3 { @apply heading-sans mt-10 text-h3; scroll-margin-top: 96px; }
   .prose-fn h2 + *, .prose-fn h3 + * { @apply mt-4; }
   .prose-fn a {
     @apply text-link underline decoration-1 underline-offset-[3px];
@@ -283,23 +293,23 @@
   }
   .prose-fn a:hover { @apply text-link-hover; text-decoration-color: currentColor; }
   .prose-fn strong { @apply font-semibold; }
-  .prose-fn ul { @apply list-disc space-y-2 pl-6 marker:text-accent; }
+  .prose-fn ul { @apply list-[square] space-y-2 pl-6 marker:text-accent; }
   .prose-fn ol { @apply list-decimal space-y-2 pl-6 marker:font-mono marker:text-small marker:text-fg-muted; }
   .prose-fn li > ul, .prose-fn li > ol { @apply mt-2; }
   .prose-fn blockquote {
-    @apply my-10 border-l-[3px] border-accent pl-6 font-display text-h3 font-medium leading-[1.4] text-fg;
+    @apply my-10 border-l-[6px] border-accent pl-6 font-display text-h3 font-bold leading-[1.2] tracking-[-0.02em] text-fg;
   }
   .prose-fn blockquote p + p { @apply mt-3; }
   .prose-fn hr { @apply my-12; }
   .prose-fn :not(pre) > code {
-    @apply rounded-badge border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] tracking-normal;
+    @apply rounded-badge bg-surface-2 px-1.5 py-0.5 font-mono text-[0.85em] tracking-normal;
     /* Long hashes, paths and URLs in inline code wrap instead of widening the page on phones. */
     overflow-wrap: anywhere;
   }
   .prose-fn table { @apply w-full border-collapse overflow-hidden rounded-card text-small; }
-  .prose-fn .table-wrap { @apply overflow-x-auto rounded-card border border-border; }
-  .prose-fn th { @apply label border-b border-border bg-surface-2 px-4 py-3 text-left text-fg-muted; }
-  .prose-fn td { @apply border-b border-border px-4 py-3 align-top; }
+  .prose-fn .table-wrap { @apply overflow-x-auto border-y-2 border-fg; }
+  .prose-fn th { @apply label border-b-2 border-fg px-4 py-3 text-left text-fg; }
+  .prose-fn td { @apply border-b border-hairline px-4 py-3 align-top; }
   .prose-fn tr:last-child td { @apply border-b-0; }
   .prose-fn figure { @apply my-10; }
 }
@@ -312,7 +322,7 @@
 
 /* Image zoom on cards. */
 .zoom-img { transition: transform var(--duration-slow) var(--ease-out); }
-.group:hover .zoom-img { transform: scale(1.04); }
+.group:hover .zoom-img { transform: scale(1.03); }
 
 /* Reduced motion: drop movement everywhere (keep colour fades). */
 @media (prefers-reduced-motion: reduce) {

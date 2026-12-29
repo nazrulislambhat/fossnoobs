@@ -6,7 +6,7 @@ export default function NotFound() {
       <div className="overflow-hidden rounded-card bg-code-bg text-code-fg">
         <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-3" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-orange" />
-          <span className="h-2.5 w-2.5 rounded-full bg-peach/70" />
+          <span className="h-2.5 w-2.5 bg-white/40" />
           <span className="h-2.5 w-2.5 rounded-full bg-lime/70" />
         </div>
         <div className="px-6 py-12 md:px-12 md:py-16">
