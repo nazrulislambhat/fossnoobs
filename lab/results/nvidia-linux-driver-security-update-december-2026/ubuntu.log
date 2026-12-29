@@ -6,26 +6,26 @@ Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
 Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
 Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
 Get:5 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
-Get:6 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
-Get:7 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1073 kB]
-Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
-Get:9 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
-Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1023 kB]
-Get:11 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1345 kB]
-Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [41.0 kB]
-Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [981 kB]
-Get:14 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
-Get:15 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
-Get:16 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [981 kB]
+Get:11 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [779 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1345 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1023 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [41.0 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Get:16 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1073 kB]
 Get:17 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [850 kB]
-Fetched 29.2 MB in 2s (13.2 MB/s)
+Fetched 29.2 MB in 2s (18.6 MB/s)
 Reading package lists...
-→ exit 0 in 3366ms
+→ exit 0 in 2724ms
 
 ### [02] Enable the restricted component (step)
 $ bash -c apt-get install -y -q software-properties-common >/dev/null && add-apt-repository -y restricted >/dev/null && add-apt-repository -y multiverse >/dev/null && apt-get update -q >/dev/null; echo ok
 ok
-→ exit 0 in 28548ms
+→ exit 0 in 34168ms
 
 ### [03] NVIDIA driver packages Ubuntu offers (step)
 $ bash -c apt-cache search --names-only "^nvidia-driver-[0-9]+(-open)?$" | sort -V
@@ -51,7 +51,7 @@ nvidia-driver-615 - NVIDIA driver metapackage (transitional package)
 nvidia-driver-615-open - NVIDIA driver (open kernel) metapackage (transitional package)
 nvidia-driver-620 - NVIDIA driver metapackage (transitional package)
 nvidia-driver-620-open - NVIDIA driver (open kernel) metapackage
-→ exit 0 in 371ms
+→ exit 0 in 755ms
 
 ### [04] Versions of each branch (step)
 $ bash -c for p in $(apt-cache search --names-only "^nvidia-driver-[0-9]+$" | cut -d" " -f1 | sort -V | tail -4); do printf "%s " "$p"; apt-cache policy "$p" | awk "/Candidate/{print \$2}"; done
@@ -59,7 +59,7 @@ nvidia-driver-595 595.112.13-0ubuntu0.26.04.1
 nvidia-driver-610 610.57.04-0ubuntu0.26.04.4
 nvidia-driver-615 615.78.08-0ubuntu0.26.04.2
 nvidia-driver-620 620.85.02-0ubuntu0.26.04.1
-→ exit 0 in 2686ms
+→ exit 0 in 3468ms
 
 ### [05] Compare with the fixed versions (step)
 $ bash -c 
@@ -89,4 +89,4 @@ done
 620.85.02: fixed (needs 620.73.04)
 610.57.04: branch 610 is not in the bulletin (older branch: move to a current one)
 615.78.08: branch 615 is not in the bulletin (older branch: move to a current one)
-→ exit 0 in 6331ms
+→ exit 0 in 8223ms

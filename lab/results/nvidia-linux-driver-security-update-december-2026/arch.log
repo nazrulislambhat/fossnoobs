@@ -4,7 +4,7 @@ $ pkg_refresh
 :: Synchronizing package databases...
  core downloading...
  extra downloading...
-→ exit 0 in 542ms
+→ exit 0 in 391ms
 
 ### [02] NVIDIA open module Arch offers (step)
 $ pacman -Si nvidia-open
@@ -26,7 +26,7 @@ Installed Size  : 9.41 MiB
 Packager        : Frederik Schwan <freswa@archlinux.org>
 Build Date      : Thu Dec 24 20:30:03 2026
 Validated By    : SHA-256 Sum  Signature
-→ exit 0 in 173ms
+→ exit 0 in 243ms
 
 ### [03] NVIDIA userspace Arch offers (step)
 $ pacman -Si nvidia-utils
@@ -51,12 +51,12 @@ Installed Size  : 1012.78 MiB
 Packager        : Peter Jung <ptr1337@archlinux.org>
 Build Date      : Thu Dec  3 11:27:37 2026
 Validated By    : SHA-256 Sum  Signature
-→ exit 0 in 164ms
+→ exit 0 in 246ms
 
 ### [04] 580xx branch in the repos (try)
 $ pacman -Si nvidia-580xx-utils
 error: package 'nvidia-580xx-utils' was not found
-→ exit 1 in 173ms
+→ exit 1 in 241ms
 
 ### [05] Compare with the fixed versions (step)
 $ bash -c 
@@ -76,4 +76,4 @@ for v in $vs; do
   else echo "$up: NOT fixed yet (needs $want)"; fi
 done
 620.85.02: fixed (needs 620.73.04)
-→ exit 0 in 171ms
+→ exit 0 in 251ms
