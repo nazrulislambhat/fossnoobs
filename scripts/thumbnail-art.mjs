@@ -300,3 +300,10 @@ export function artSvg({ width: w, height: h, palette = "coffee", motif = "pills
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${P.bg}"/><g>${body}</g></svg>`;
 }
+
+/** Bold blog thumbnail (blog.jpg) for one post: ground and motif picked from the slug. */
+export function boldArt(slug, section) {
+  const R = rng(`bold:${slug}`);
+  const motifs = SECTION_MOTIFS[section] ?? MOTIFS;
+  return { palette: BOLD_PALETTES[Math.floor(R() * BOLD_PALETTES.length)], motif: motifs[Math.floor(R() * motifs.length)], seed: slug };
+}

@@ -4,7 +4,8 @@
 //   node scripts/render-images.mjs <test-slug>
 //
 // Reads lab/results/<slug>/*.json and lab/tests/<slug>/images.json, then writes:
-//   public/images/<slug>/cover.jpg        1920x1080, the post thumbnail and social image (abstract art, no text)
+//   public/images/<slug>/cover.jpg        1920x1080, the social image (abstract art, no text)
+//   public/images/<slug>/blog.jpg         3840x2160, the Bold blog thumbnail the site shows
 //   media/<slug>/cover-4k.png             3840x2160 master for social posts and video
 //   public/images/<slug>/<shot>.png       terminal screenshots for inside the article (2x)
 //
@@ -13,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
-import { artSvg, PALETTES, MOTIFS, SECTION_MOTIFS, rng } from "./thumbnail-art.mjs";
+import { artSvg, boldArt, PALETTES, MOTIFS, SECTION_MOTIFS, rng } from "./thumbnail-art.mjs";
 
 const slug = process.argv[2];
 if (!slug) {
@@ -173,6 +174,8 @@ if (!spec.cover.art) {
 const art = (w, h) => `<!doctype html><html><head><meta charset="utf-8"><style>* { margin: 0; } svg { display: block; }</style></head><body>${artSvg({ width: w, height: h, ...spec.cover.art })}</body></html>`;
 const cover = art(1920, 1080);
 await render(cover, path.join(outWeb, "cover.jpg"), { width: 1920, height: 1080, scale: 1, type: "jpeg" });
+// Blog-only Bold thumbnail: the site shows blog.jpg; social posts keep cover.jpg and instagram.jpg.
+await render(`<!doctype html><html><head><style>*{margin:0}svg{display:block}</style></head><body>${artSvg({ width: 1920, height: 1080, ...boldArt(slug, spec.cover.section) })}</body></html>`, path.join(outWeb, "blog.jpg"), { width: 1920, height: 1080, scale: 2, type: "jpeg" });
 await render(cover, path.join(outMedia, "cover-4k.png"), { width: 1920, height: 1080, scale: 2, type: "png" });
 await render(art(1080, 1350), path.join(outWeb, "instagram.jpg"), { width: 1080, height: 1350, scale: 1, type: "jpeg" });
 for (const shot of spec.shots ?? []) {
