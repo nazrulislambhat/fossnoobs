@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/newsreader';
+import '@fontsource-variable/inter-tight';
 import '@fontsource-variable/geist-mono';
 import './globals.css';
 import { AnnouncementBar, Header } from '@/components/Header';
@@ -50,8 +51,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F1EFEB' },
-    { media: '(prefers-color-scheme: dark)', color: '#140800' },
+    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
+    { media: '(prefers-color-scheme: dark)', color: '#0A0A0A' },
   ],
 };
 

@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { Wordmark } from './Header';
 import { ArrowRight, RssIcon, socialLinks } from './Icons';
 import { categories, site } from '@/lib/site';
 
@@ -28,13 +27,13 @@ function Column({
 }) {
   return (
     <nav aria-label={title}>
-      <p className="label text-white/50">{title}</p>
+      <p className="label text-white/60">{title}</p>
       <ul className="mt-4 grid gap-1">
         {links.map(([l, h]) => (
           <li key={h}>
             <Link
               href={h}
-              className="inline-flex min-h-9 items-center text-small text-white/75 transition-colors duration-150 hover:text-orange"
+              className="inline-flex min-h-10 items-center text-body font-medium text-white transition-colors duration-150 hover:text-orange"
             >
               {l}
             </Link>
@@ -50,16 +49,14 @@ export function Footer({ sections }: { sections?: string[] } = {}) {
   const year = new Date().getFullYear();
   return (
     <footer className="mt-16 bg-inverse text-inverse-fg md:mt-24">
+      <div className="site-frame border-b-2 border-white/15 pt-12 pb-8 md:pt-16">
+        <Link href="/" aria-label={`${site.nameInline} home`} className="block font-display text-[clamp(3.5rem,14vw,13rem)] font-extrabold leading-[0.82] tracking-[-0.055em] text-white hover:text-white">
+          foss<span className="text-orange">noobs</span>
+        </Link>
+      </div>
       <div className="site-frame grid gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,2fr)] lg:gap-16">
         <div className="grid content-start gap-6">
-          <Link
-            href="/"
-            aria-label={`${site.nameInline} home`}
-            className="justify-self-start rounded-control"
-          >
-            <Wordmark dark className="h-9" />
-          </Link>
-          <p className="max-w-[38ch] text-small text-white/70">
+          <p className="max-w-[38ch] text-lead font-medium text-white">
             {site.description}
           </p>
           <ul className="flex flex-wrap gap-2">
@@ -70,7 +67,7 @@ export function Footer({ sections }: { sections?: string[] } = {}) {
                   target="_blank"
                   rel="me noopener"
                   aria-label={`FossNoobs on ${label}`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 text-white/80 transition-colors duration-150 hover:border-white hover:text-white"
+                  className="inline-flex h-11 w-11 items-center justify-center border-2 border-white/30 text-white transition-colors duration-150 hover:border-orange hover:bg-orange hover:text-ink"
                 >
                   <Icon className="h-4 w-4" />
                 </a>
@@ -80,7 +77,7 @@ export function Footer({ sections }: { sections?: string[] } = {}) {
               <a
                 href="/feed.xml"
                 aria-label="RSS feed"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-control border border-white/20 text-white/80 transition-colors duration-150 hover:border-white hover:text-white"
+                className="inline-flex h-11 w-11 items-center justify-center border-2 border-white/30 text-white transition-colors duration-150 hover:border-orange hover:bg-orange hover:text-ink"
               >
                 <RssIcon />
               </a>
@@ -88,7 +85,7 @@ export function Footer({ sections }: { sections?: string[] } = {}) {
           </ul>
           <Link
             href="/category/start-here/"
-            className="group inline-flex min-h-11 items-center gap-2 justify-self-start text-small font-semibold text-orange hover:text-white"
+            className="btn-primary group justify-self-start border-orange"
           >
             New to Linux? Start here{' '}
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
@@ -103,8 +100,8 @@ export function Footer({ sections }: { sections?: string[] } = {}) {
           <Column title="Legal" links={legal} />
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="site-frame flex flex-col gap-3 py-6 text-caption text-white/55 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t-2 border-white/15">
+        <div className="site-frame flex flex-col gap-3 py-6 text-caption text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {year} {site.nameInline}. An independent Linux publication from{' '}
             {site.country}.

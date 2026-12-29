@@ -54,7 +54,7 @@ export default async function PostPage({ params }: Params) {
     headline: post.title,
     description: post.deck,
     datePublished: post.date,
-    image: post.image ? `${site.url}${post.image}` : undefined,
+    image: (post.social ?? post.image) ? `${site.url}${post.social ?? post.image}` : undefined,
     author: { "@type": "Person", name: site.author.name, url: site.author.url, sameAs: site.author.sameAs },
     publisher: { "@type": "Organization", name: site.nameInline, url: site.url },
   };
@@ -71,9 +71,9 @@ export default async function PostPage({ params }: Params) {
             <CategoryBadge slug={post.section} linked />
             <LevelBadge level={post.level} />
           </div>
-          <h1 className="heading max-w-[22ch] text-balance text-display lg:max-w-[28ch]">{post.title}</h1>
-          {post.deck && <p className="max-w-3xl text-lead text-fg-muted">{post.deck}</p>}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-y border-border py-4">
+          <h1 className="heading max-w-[20ch] text-balance text-display lg:max-w-[24ch]">{post.title}</h1>
+          {post.deck && <p className="max-w-3xl text-lead font-medium">{post.deck}</p>}
+          <div className="flex flex-wrap items-center justify-between gap-4 border-y-2 border-fg py-4">
             <Byline>
               <ArticleMeta post={post} />
             </Byline>
@@ -83,7 +83,7 @@ export default async function PostPage({ params }: Params) {
 
         {/* Cover: full width of the grid */}
         <div className="col-span-full mt-8 md:mt-10">
-          <Media ratio="aspect-[16/9] md:aspect-[21/9]">
+          <Media ratio="aspect-[16/9] md:aspect-[21/9]" className="border-2 border-fg">
             <Cover src={post.image} srcSet={post.imageSet} priority zoom={false} sizes="(min-width: 1440px) 1296px, 100vw" />
           </Media>
         </div>
@@ -98,21 +98,21 @@ export default async function PostPage({ params }: Params) {
         {/* Reading column */}
         <div className="mt-8 min-w-0 lg:col-start-2 lg:row-start-3 lg:mt-12">
           {post.testedOn.length > 0 && (
-            <section aria-label="Test results" className="mb-10 overflow-hidden rounded-card border border-border bg-surface">
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
-                <p className="label text-fg-muted"><span className="text-accent">✓</span> Tested in the FossNoobs lab · {formatDate(post.date)}</p>
+            <section aria-label="Test results" className="mb-10 overflow-hidden border-2 border-fg bg-surface">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-fg bg-inverse px-5 py-3 text-inverse-fg">
+                <p className="label"><span className="text-lime">✓</span> Tested in the FossNoobs lab · {formatDate(post.date)}</p>
                 {post.verdict && <VerdictBadge verdict={post.verdict} />}
               </div>
               <ul className="grid sm:grid-cols-2">
                 {post.testedOn.map((t) => (
-                  <li key={t.distro} className="flex items-center justify-between gap-3 border-b border-border px-5 py-3 sm:odd:border-r">
+                  <li key={t.distro} className="flex items-center justify-between gap-3 border-b border-hairline px-5 py-3 sm:odd:border-r sm:odd:border-r-hairline">
                     <span className="text-small font-semibold">{t.distro} <span className="font-normal text-fg-muted">{t.version}</span></span>
                     <VerdictBadge verdict={t.verdict} />
                   </li>
                 ))}
               </ul>
               {post.ciUrl && (
-                <a href={post.ciUrl} target="_blank" rel="noopener" className="flex min-h-11 items-center px-5 text-small font-semibold text-link hover:text-link-hover">
+                <a href={post.ciUrl} target="_blank" rel="noopener" className="label flex min-h-11 items-center px-5 underline decoration-2 underline-offset-4 hover:text-accent">
                   View the raw test logs ↗
                 </a>
               )}
@@ -123,7 +123,7 @@ export default async function PostPage({ params }: Params) {
             <Body body={post.body} />
           </div>
 
-          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+          <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-fg pt-6">
             <p className="text-small font-semibold">Found this useful? Share it.</p>
             <ShareButtons url={url} title={post.title} />
           </div>

@@ -51,12 +51,19 @@ export function srcSetFor(src?: string): string | undefined {
 
 export function withImages<T extends PostMeta>(posts: T[]): T[] {
   return posts.map((p) => {
-    const image = p.image ?? `/images/sections/${p.section}.jpg`;
+    // Blog-only Bold thumbnails (scripts/render-blog-covers.mjs) win on the site when uploaded;
+    // the original cover stays as `social` for og:image and social posts.
+    const original = p.image ?? `/images/sections/${p.section}.jpg`;
+    const blogCandidate = p.image
+      ? p.image.replace(/cover\.(jpe?g|png|webp)$/, "blog.jpg")
+      : `/images/sections/${p.section}-blog.jpg`;
+    const image = blogCandidate !== original && exists(blogCandidate) ? blogCandidate : original;
     const portraitCandidate = p.image?.replace(/cover\.(jpe?g|png|webp)$/, "instagram.jpg");
     const portrait = portraitCandidate && portraitCandidate !== p.image && exists(portraitCandidate) ? portraitCandidate : undefined;
     return {
       ...p,
       image,
+      social: original,
       imageSet: srcSetFor(image),
       portrait,
       portraitSet: srcSetFor(portrait),

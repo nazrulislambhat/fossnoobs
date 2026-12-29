@@ -22,6 +22,8 @@ export type PostMeta = {
   testedOn: TestedOn[];
   ciUrl?: string;
   image?: string;
+  /** Original cover for og:image and social (the site may show a blog-only version in `image`). */
+  social?: string;
   imageAlt?: string;
   /** Portrait (4:5) version of the cover, when one exists (the Instagram render). */
   portrait?: string;

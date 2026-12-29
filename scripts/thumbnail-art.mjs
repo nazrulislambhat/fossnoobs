@@ -16,7 +16,14 @@ export const PALETTES = {
   mustard: { bg: "#f4c542", main: "#200b00", accent: "#ffffff", line: "#200b00" },
   plum:    { bg: "#3a1730", main: "#ff9a6b", accent: "#fbf3ee", line: "#fbf3ee" },
   sage:    { bg: "#dfe5d3", main: "#1b2a1f", accent: "#fe6200", line: "#1b2a1f" },
+  // Bold (blog redesign, Dec 2026): white, black, orange and lime only.
+  "bold-orange": { bg: "#fe6200", main: "#0a0a0a", accent: "#ffffff", line: "#0a0a0a" },
+  "bold-black":  { bg: "#0a0a0a", main: "#fe6200", accent: "#d2d55a", line: "#ffffff" },
+  "bold-lime":   { bg: "#d2d55a", main: "#0a0a0a", accent: "#fe6200", line: "#0a0a0a" },
+  "bold-white":  { bg: "#ffffff", main: "#0a0a0a", accent: "#fe6200", line: "#0a0a0a" },
 };
+
+export const BOLD_PALETTES = ["bold-orange", "bold-black", "bold-lime", "bold-white"];
 
 export const MOTIFS = ["pills", "globe", "cubes", "dots", "pixels", "bars", "rings", "diamonds"];
 
@@ -292,4 +299,11 @@ export function artSvg({ width: w, height: h, palette = "coffee", motif = "pills
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="${P.bg}"/><g>${body}</g></svg>`;
+}
+
+/** Bold blog thumbnail (blog.jpg) for one post: ground and motif picked from the slug. */
+export function boldArt(slug, section) {
+  const R = rng(`bold:${slug}`);
+  const motifs = SECTION_MOTIFS[section] ?? MOTIFS;
+  return { palette: BOLD_PALETTES[Math.floor(R() * BOLD_PALETTES.length)], motif: motifs[Math.floor(R() * motifs.length)], seed: slug };
 }

@@ -13,7 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright-core";
-import { artSvg, PALETTES, MOTIFS, SECTION_MOTIFS } from "./thumbnail-art.mjs";
+import { artSvg, boldArt, PALETTES, MOTIFS, SECTION_MOTIFS } from "./thumbnail-art.mjs";
 
 const slug = process.argv[2];
 if (!slug) {
@@ -125,6 +125,8 @@ console.log("art:", palette, "/", motif);
 const cover = artHtml(artSvg({ width: 1920, height: 1080, palette, motif, seed }));
 const insta = artHtml(artSvg({ width: 1080, height: 1350, palette, motif, seed }));
 await render(cover, path.join(outWeb, "cover.jpg"), { width: 1920, height: 1080, scale: 2, type: "jpeg" });
+// Blog-only Bold thumbnail: the site shows blog.jpg; social posts keep cover.jpg and instagram.jpg.
+await render(`<!doctype html><html><head><style>*{margin:0}svg{display:block}</style></head><body>${artSvg({ width: 1920, height: 1080, ...boldArt(slug, spec.cover.section) })}</body></html>`, path.join(outWeb, "blog.jpg"), { width: 1920, height: 1080, scale: 2, type: "jpeg" });
 await render(cover, path.join(outMedia, "cover-4k.png"), { width: 1920, height: 1080, scale: 2, type: "png" });
 await render(insta, path.join(outMedia, "instagram.jpg"), { width: 1080, height: 1350, scale: 2, type: "jpeg" });
 // Public copy so Buffer can fetch it for Instagram.

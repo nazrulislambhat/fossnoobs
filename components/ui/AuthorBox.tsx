@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export function TeamAvatar({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   const box = size === "sm" ? "h-8 w-8" : size === "lg" ? "h-16 w-16" : "h-11 w-11";
   return (
-    <span aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-card border border-border bg-accent-soft ${box}`}>
+    <span aria-hidden="true" className={`flex shrink-0 items-center justify-center border-2 border-fg bg-accent ${box}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src="/logo-symbol.svg" alt="" className="h-3/5 w-auto" />
     </span>
@@ -30,7 +30,7 @@ export function Byline({ children }: { children?: React.ReactNode }) {
 /** Author profile at the end of an article, with the reviewer's note when there is one. */
 export function AuthorBox({ note }: { note?: string }) {
   return (
-    <aside aria-label="About the authors" className="rounded-card border border-border bg-surface p-6 md:p-8">
+    <aside aria-label="About the authors" className="border-2 border-fg bg-surface p-6 md:p-8">
       <div className="flex items-start gap-4">
         <TeamAvatar size="lg" />
         <div className="grid gap-2">
@@ -47,9 +47,9 @@ export function AuthorBox({ note }: { note?: string }) {
         </div>
       </div>
       {note && (
-        <div className="mt-6 border-t border-border pt-6">
+        <div className="mt-6 border-t-2 border-fg pt-6">
           <p className="label text-fg-muted">Reviewer&apos;s note</p>
-          <p className="mt-2 font-display text-h4 leading-relaxed text-fg">{note}</p>
+          <p className="mt-2 font-serif text-h4 leading-relaxed text-fg">{note}</p>
         </div>
       )}
     </aside>

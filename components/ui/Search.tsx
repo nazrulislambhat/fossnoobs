@@ -134,7 +134,7 @@ export function SearchDialog() {
         onClose={close}
         onClick={(e) => e.target === dialog.current && close()}
         aria-label="Search FossNoobs"
-        className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-coffee/45 backdrop:backdrop-blur-[2px] open:animate-fade sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-2xl"
+        className="m-0 h-dvh max-h-none w-full max-w-none bg-transparent p-0 backdrop:bg-black/50 backdrop:backdrop-blur-[2px] open:animate-fade sm:mx-auto sm:mt-[10vh] sm:h-auto sm:max-w-2xl"
       >
         <div className="flex h-full flex-col overflow-hidden bg-surface shadow-lg sm:h-auto sm:max-h-[70vh] sm:rounded-card sm:border sm:border-border">
           <div className="flex items-center gap-3 border-b border-border px-4">
