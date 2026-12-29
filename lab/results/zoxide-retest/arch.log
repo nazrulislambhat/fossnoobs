@@ -4,7 +4,7 @@ $ pkg_refresh
 :: Synchronizing package databases...
  core downloading...
  extra downloading...
-→ exit 0 in 624ms
+→ exit 0 in 423ms
 
 ### [02] Install zoxide from the distro repos (try)
 $ pkg_install zoxide
@@ -31,12 +31,12 @@ Optional dependencies for zoxide
     fzf: for interactive selection
 :: Running post-transaction hooks...
 (1/1) Arming ConditionNeedsUpdate...
-→ exit 0 in 460ms
+→ exit 0 in 506ms
 
 ### [03] Check the installed version (step)
 $ zoxide --version
 zoxide 0.11.0
-→ exit 0 in 3ms
+→ exit 0 in 4ms
 
 ### [04] Install zsh and fish (try)
 $ pkg_install zsh fish
@@ -81,12 +81,12 @@ Optional dependencies for fish
     wl-clipboard: Wayland clipboard integration
 :: Running post-transaction hooks...
 (1/1) Arming ConditionNeedsUpdate...
-→ exit 0 in 889ms
+→ exit 0 in 1044ms
 
 ### [05] Bash hook (step)
 $ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc && tail -1 ~/.bashrc
 eval "$(zoxide init bash)"
-→ exit 0 in 6ms
+→ exit 0 in 8ms
 
 ### [06] Zsh hook generates (try)
 $ bash -c command -v zsh && zoxide init zsh | head -5
@@ -96,7 +96,7 @@ $ bash -c command -v zsh && zoxide init zsh | head -5
 # =============================================================================
 #
 # Utility functions for zoxide.
-→ exit 0 in 7ms
+→ exit 0 in 8ms
 
 ### [07] Fish hook generates (try)
 $ bash -c command -v fish && zoxide init fish | head -5
@@ -105,26 +105,26 @@ $ bash -c command -v fish && zoxide init fish | head -5
 #
 # Utility functions for zoxide.
 #
-→ exit 0 in 7ms
+→ exit 0 in 8ms
 
 ### [08] Create directories to visit (step)
 $ mkdir -p /srv/projects/fossnoobs/site /srv/projects/other /root/notes/linux
 
-→ exit 0 in 4ms
+→ exit 0 in 5ms
 
 ### [09] Visit them through the hook (step)
 $ bash -ic for d in /srv/projects/fossnoobs/site /srv/projects/other /root/notes/linux /srv/projects/fossnoobs/site; do cd "$d"; __zoxide_hook; done; echo visited
 bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 visited
-→ exit 0 in 16ms
+→ exit 0 in 19ms
 
 ### [10] List what zoxide learned, with scores (step)
 $ zoxide query --list --score
    8.0 /srv/projects/fossnoobs/site
    4.0 /root/notes/linux
    4.0 /srv/projects/other
-→ exit 0 in 4ms
+→ exit 0 in 5ms
 
 ### [11] Jump with one keyword (step)
 $ bash -ic cd / && z site && pwd
@@ -139,7 +139,7 @@ https://github.com/ajeetdsouza/zoxide/issues
 Disable this message by setting _ZO_DOCTOR=0.
 
 /srv/projects/fossnoobs/site
-→ exit 0 in 11ms
+→ exit 0 in 12ms
 
 ### [12] Jump with two keywords (in order) (step)
 $ bash -ic cd / && z notes linux && pwd
@@ -154,7 +154,7 @@ https://github.com/ajeetdsouza/zoxide/issues
 Disable this message by setting _ZO_DOCTOR=0.
 
 /root/notes/linux
-→ exit 0 in 10ms
+→ exit 0 in 11ms
 
 ### [13] Jump to the parent of the best match with z .. (step)
 $ bash -ic cd /srv/projects/fossnoobs/site && z .. && pwd
@@ -169,7 +169,7 @@ https://github.com/ajeetdsouza/zoxide/issues
 Disable this message by setting _ZO_DOCTOR=0.
 
 /srv/projects/fossnoobs
-→ exit 0 in 8ms
+→ exit 0 in 9ms
 
 ### [14] Query a keyword without jumping (try)
 $ zoxide query fossnoobs
@@ -190,7 +190,7 @@ zi ()
 ### [16] Is fzf installed? (try)
 $ bash -c command -v fzf || echo "fzf not installed"
 fzf not installed
-→ exit 0 in 5ms
+→ exit 0 in 6ms
 
 ### [17] Hook with --cmd cd (step)
 $ bash -c zoxide init bash --cmd cd | grep -m3 -E "^function (cd|cdi|__zoxide_z)"
@@ -202,30 +202,30 @@ function cd() {
 ### [18] cd jumps with --cmd cd (step)
 $ bash -c eval "$(zoxide init bash --cmd cd)"; cd / && cd site && pwd
 /srv/projects/fossnoobs/site
-→ exit 0 in 11ms
+→ exit 0 in 12ms
 
 ### [19] Remove an entry (step)
 $ bash -c zoxide remove /srv/projects/other && zoxide query --list
 /srv/projects/fossnoobs/site
 /root/notes/linux
-→ exit 0 in 8ms
+→ exit 0 in 9ms
 
 ### [20] Where the database lives (step)
 $ bash -c ls -l ${XDG_DATA_HOME:-$HOME/.local/share}/zoxide/
 total 4
--rw-r--r-- 1 root root 91 Dec 29 00:38 db.txt
-→ exit 0 in 6ms
+-rw-r--r-- 1 root root 91 Dec 29 02:26 db.txt
+→ exit 0 in 7ms
 
 ### [21] Custom data directory with _ZO_DATA_DIR (step)
 $ bash -c mkdir -p /tmp/zo && _ZO_DATA_DIR=/tmp/zo zoxide add /srv && ls /tmp/zo && _ZO_DATA_DIR=/tmp/zo zoxide query --list
 db.txt
 /srv
-→ exit 0 in 11ms
+→ exit 0 in 13ms
 
 ### [22] Exclude directories with _ZO_EXCLUDE_DIRS (step)
 $ bash -c mkdir -p /tmp/secret && export _ZO_EXCLUDE_DIRS="/tmp/secret"; eval "$(zoxide init bash)"; cd /tmp/secret; __zoxide_hook; cd /; zoxide query --list | grep -c /tmp/secret || true
 0
-→ exit 0 in 23ms
+→ exit 0 in 14ms
 
 ### [23] Create a sample z data file (step)
 $ bash -c mkdir -p /tmp/from-z && printf "/tmp/from-z|42|1764633600\n" > ~/.z
@@ -244,17 +244,17 @@ For more information, try '--help'.
 ### [25] Import from z with the new syntax (try)
 $ zoxide import --merge z
 
-→ exit 0 in 11ms
+→ exit 0 in 5ms
 
 ### [26] Imported z directory is known (step)
 $ bash -c zoxide query --list | grep /tmp/from-z
 /tmp/from-z
-→ exit 0 in 11ms
+→ exit 0 in 9ms
 
 ### [27] Create a sample autojump database (step)
 $ bash -c mkdir -p /tmp/from-aj ~/.local/share/autojump && printf "10.0\t/tmp/from-aj\n" > ~/.local/share/autojump/autojump.txt
 
-→ exit 0 in 7ms
+→ exit 0 in 8ms
 
 ### [28] Import from autojump (old syntax) (try)
 $ zoxide import --from=autojump /github/home/.local/share/autojump/autojump.txt --merge

@@ -7,9 +7,9 @@ Get:3 http://deb.debian.org/debian-security stable-security InRelease [43.4 kB]
 Get:4 http://deb.debian.org/debian stable/main amd64 Packages [9679 kB]
 Get:5 http://deb.debian.org/debian stable-updates/main amd64 Packages [1108 B]
 Get:6 http://deb.debian.org/debian-security stable-security/main amd64 Packages [328 kB]
-Fetched 10.1 MB in 1s (10.5 MB/s)
+Fetched 10.1 MB in 1s (12.1 MB/s)
 Reading package lists...
-→ exit 0 in 1534ms
+→ exit 0 in 1222ms
 
 ### [02] Install zoxide from the distro repos (try)
 $ pkg_install zoxide
@@ -22,13 +22,13 @@ The following NEW packages will be installed:
 Need to get 424 kB of archives.
 After this operation, 1194 kB of additional disk space will be used.
 Get:1 http://deb.debian.org/debian stable/main amd64 zoxide amd64 0.9.7-1+b1 [424 kB]
-Fetched 424 kB in 0s (5361 kB/s)
+Fetched 424 kB in 0s (4251 kB/s)
 Selecting previously unselected package zoxide.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4950 files and directories currently installed.)
 Preparing to unpack .../zoxide_0.9.7-1+b1_amd64.deb ...
 Unpacking zoxide (0.9.7-1+b1) ...
 Setting up zoxide (0.9.7-1+b1) ...
-→ exit 0 in 1728ms
+→ exit 0 in 1163ms
 
 ### [03] Check the installed version (step)
 $ zoxide --version
@@ -89,7 +89,7 @@ Get:25 http://deb.debian.org/debian stable/main amd64 fish amd64 4.0.2-1 [1883 k
 Get:26 http://deb.debian.org/debian stable/main amd64 zsh-common all 5.9-8 [4146 kB]
 Get:27 http://deb.debian.org/debian stable/main amd64 zsh amd64 5.9-8+b25 [915 kB]
 Preconfiguring packages ...
-Fetched 19.6 MB in 0s (85.2 MB/s)
+Fetched 19.6 MB in 0s (62.0 MB/s)
 Selecting previously unselected package libexpat1:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4957 files and directories currently installed.)
 Preparing to unpack .../libexpat1_2.9.0-1~deb13u1_amd64.deb ...
@@ -208,12 +208,12 @@ Building database of manual pages ...
 Setting up fish (4.0.2-1) ...
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
 Processing triggers for debianutils (5.23.2) ...
-→ exit 0 in 5908ms
+→ exit 0 in 4369ms
 
 ### [05] Bash hook (step)
 $ bash -c echo "eval \"\$(zoxide init bash)\"" >> ~/.bashrc && tail -1 ~/.bashrc
 eval "$(zoxide init bash)"
-→ exit 0 in 3ms
+→ exit 0 in 2ms
 
 ### [06] Zsh hook generates (try)
 $ bash -c command -v zsh && zoxide init zsh | head -5
@@ -232,7 +232,7 @@ $ bash -c command -v fish && zoxide init fish | head -5
 #
 # Utility functions for zoxide.
 #
-→ exit 0 in 4ms
+→ exit 0 in 3ms
 
 ### [08] Create directories to visit (step)
 $ mkdir -p /srv/projects/fossnoobs/site /srv/projects/other /root/notes/linux
@@ -241,47 +241,47 @@ $ mkdir -p /srv/projects/fossnoobs/site /srv/projects/other /root/notes/linux
 
 ### [09] Visit them through the hook (step)
 $ bash -ic for d in /srv/projects/fossnoobs/site /srv/projects/other /root/notes/linux /srv/projects/fossnoobs/site; do cd "$d"; __zoxide_hook; done; echo visited
-bash: cannot set terminal process group (36): Inappropriate ioctl for device
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 visited
-→ exit 0 in 12ms
+→ exit 0 in 14ms
 
 ### [10] List what zoxide learned, with scores (step)
 $ zoxide query --list --score
    8.0 /srv/projects/fossnoobs/site
    4.0 /root/notes/linux
    4.0 /srv/projects/other
-→ exit 0 in 6ms
+→ exit 0 in 2ms
 
 ### [11] Jump with one keyword (step)
 $ bash -ic cd / && z site && pwd
-bash: cannot set terminal process group (36): Inappropriate ioctl for device
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 /srv/projects/fossnoobs/site
-→ exit 0 in 7ms
+→ exit 0 in 6ms
 
 ### [12] Jump with two keywords (in order) (step)
 $ bash -ic cd / && z notes linux && pwd
-bash: cannot set terminal process group (36): Inappropriate ioctl for device
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 /root/notes/linux
-→ exit 0 in 15ms
+→ exit 0 in 5ms
 
 ### [13] Jump to the parent of the best match with z .. (step)
 $ bash -ic cd /srv/projects/fossnoobs/site && z .. && pwd
-bash: cannot set terminal process group (36): Inappropriate ioctl for device
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 /srv/projects/fossnoobs
-→ exit 0 in 5ms
+→ exit 0 in 4ms
 
 ### [14] Query a keyword without jumping (try)
 $ zoxide query fossnoobs
 zoxide: no match found
-→ exit 1 in 3ms
+→ exit 1 in 2ms
 
 ### [15] zi needs fzf (try)
 $ bash -ic type zi
-bash: cannot set terminal process group (36): Inappropriate ioctl for device
+bash: cannot set terminal process group (35): Inappropriate ioctl for device
 bash: no job control in this shell
 zi is a function
 zi () 
@@ -300,30 +300,30 @@ $ bash -c zoxide init bash --cmd cd | grep -m3 -E "^function (cd|cdi|__zoxide_z)
 function __zoxide_z() {
 function __zoxide_zi() {
 function cd() {
-→ exit 0 in 4ms
+→ exit 0 in 3ms
 
 ### [18] cd jumps with --cmd cd (step)
 $ bash -c eval "$(zoxide init bash --cmd cd)"; cd / && cd site && pwd
 /srv/projects/fossnoobs/site
-→ exit 0 in 7ms
+→ exit 0 in 5ms
 
 ### [19] Remove an entry (step)
 $ bash -c zoxide remove /srv/projects/other && zoxide query --list
 /srv/projects/fossnoobs/site
 /root/notes/linux
-→ exit 0 in 5ms
+→ exit 0 in 4ms
 
 ### [20] Where the database lives (step)
 $ bash -c ls -l ${XDG_DATA_HOME:-$HOME/.local/share}/zoxide/
 total 4
--rw-r--r-- 1 root root 105 Dec 29 00:38 db.zo
+-rw-r--r-- 1 root root 105 Dec 29 02:26 db.zo
 → exit 0 in 3ms
 
 ### [21] Custom data directory with _ZO_DATA_DIR (step)
 $ bash -c mkdir -p /tmp/zo && _ZO_DATA_DIR=/tmp/zo zoxide add /srv && ls /tmp/zo && _ZO_DATA_DIR=/tmp/zo zoxide query --list
 db.zo
 /srv
-→ exit 0 in 5ms
+→ exit 0 in 6ms
 
 ### [22] Exclude directories with _ZO_EXCLUDE_DIRS (step)
 $ bash -c mkdir -p /tmp/secret && export _ZO_EXCLUDE_DIRS="/tmp/secret"; eval "$(zoxide init bash)"; cd /tmp/secret; __zoxide_hook; cd /; zoxide query --list | grep -c /tmp/secret || true
@@ -353,17 +353,17 @@ For more information, try '--help'.
 ### [26] Imported z directory is known (step)
 $ bash -c zoxide query --list | grep /tmp/from-z
 /tmp/from-z
-→ exit 0 in 7ms
+→ exit 0 in 3ms
 
 ### [27] Create a sample autojump database (step)
 $ bash -c mkdir -p /tmp/from-aj ~/.local/share/autojump && printf "10.0\t/tmp/from-aj\n" > ~/.local/share/autojump/autojump.txt
 
-→ exit 0 in 3ms
+→ exit 0 in 4ms
 
 ### [28] Import from autojump (old syntax) (try)
 $ zoxide import --from=autojump /github/home/.local/share/autojump/autojump.txt --merge
 
-→ exit 0 in 2ms
+→ exit 0 in 3ms
 
 ### [29] Import from autojump (new syntax) (try)
 $ zoxide import --merge autojump
@@ -378,4 +378,4 @@ For more information, try '--help'.
 ### [30] Imported autojump directory is known (try)
 $ bash -c zoxide query --list | grep /tmp/from-aj
 /tmp/from-aj
-→ exit 0 in 4ms
+→ exit 0 in 3ms
