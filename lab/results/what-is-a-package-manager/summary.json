@@ -1,0 +1,39 @@
+{
+  "test": "what-is-a-package-manager",
+  "run": "https://github.com/nazrulislambhat/fossnoobs/actions/runs/52670168885",
+  "date": "2026-12-30T03:22:40Z",
+  "distros": [
+    {
+      "distro": "arch",
+      "version": "rolling",
+      "pretty": "Arch Linux",
+      "verdict": "works",
+      "steps": 22,
+      "failed": 2
+    },
+    {
+      "distro": "debian",
+      "version": "13",
+      "pretty": "Debian GNU/Linux 13 (trixie)",
+      "verdict": "works",
+      "steps": 22,
+      "failed": 1
+    },
+    {
+      "distro": "fedora",
+      "version": "45",
+      "pretty": "Fedora Linux 45 (Container Image)",
+      "verdict": "works",
+      "steps": 22,
+      "failed": 1
+    },
+    {
+      "distro": "ubuntu",
+      "version": "26.04",
+      "pretty": "Ubuntu 26.04.1 LTS",
+      "verdict": "works",
+      "steps": 22,
+      "failed": 1
+    }
+  ]
+}
