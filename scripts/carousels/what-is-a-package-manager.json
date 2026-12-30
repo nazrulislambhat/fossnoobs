@@ -1,0 +1,58 @@
+{
+  "kicker": "Apps · Beginner",
+  "title": "What is a <em>package manager</em>?",
+  "slides": [
+    {
+      "label": "The idea",
+      "heading": "One tool for all your apps",
+      "body": [
+        "Installs apps from your distro's trusted repositories",
+        "Fetches anything else they need, automatically",
+        "Updates every app <em>and</em> the system in one go"
+      ]
+    },
+    {
+      "label": "Which one?",
+      "heading": "It depends on your distro",
+      "body": [
+        "Ubuntu, Debian, Linux Mint: <em>apt</em>",
+        "Fedora: <em>dnf</em>",
+        "Arch: <em>pacman</em>",
+        "Desktop apps on any distro: Flatpak and Flathub"
+      ]
+    },
+    {
+      "label": "Install",
+      "heading": "Search, then install",
+      "body": [
+        "apt search htop → sudo apt install htop",
+        "dnf search htop → sudo dnf install htop",
+        "pacman -Ss htop → sudo pacman -S htop"
+      ]
+    },
+    {
+      "label": "Update",
+      "heading": "Update everything at once",
+      "body": [
+        "sudo apt update && sudo apt upgrade",
+        "sudo dnf upgrade",
+        "sudo pacman -Syu",
+        "Our fresh Fedora 45 test system had 45 updates waiting"
+      ]
+    },
+    {
+      "label": "Remove",
+      "heading": "Remove, then tidy up",
+      "body": [
+        "Fedora's dnf remove took htop's helper with it",
+        "Debian's apt remove left 2 behind: run <em>sudo apt autoremove</em>",
+        "On Arch, use pacman -Rs to take unneeded helpers too"
+      ]
+    }
+  ],
+  "cta": "What the lab found on Fedora, Ubuntu, Debian and Arch, and how to add Flathub.",
+  "music": {
+    "style": "synthwave",
+    "pickedAt": "2026-12-30T03:26:21.654Z"
+  }
+}
