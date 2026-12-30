@@ -1,0 +1,109 @@
+---
+title: "What is a package manager? Installing, updating and removing apps on Linux, tested on four distros"
+deck: "On Linux you rarely download an installer from a website. One tool installs your apps, keeps every one of them updated and removes them cleanly. Here's how it works, the handful of commands you'll actually use, and what happened when we ran them on Fedora, Ubuntu, Debian and Arch."
+date: 2026-12-30
+section: apps
+level: beginner
+tags: [beginners, package-manager, apt, dnf, pacman, flatpak, flathub, updates]
+verdict: works
+testedOn:
+  - { distro: Fedora, version: "45", verdict: works }
+  - { distro: Ubuntu, version: "26.04", verdict: works }
+  - { distro: Debian, version: "13", verdict: works }
+  - { distro: Arch, version: "rolling", verdict: works }
+ciUrl: https://github.com/nazrulislambhat/fossnoobs/actions/runs/52670168885
+image: /images/what-is-a-package-manager/cover.jpg
+imageAlt: ""
+reviewerNote: "Command names and what they do come from the apt, dnf5 and pacman manual pages and Flatpak's own documentation, with the Flathub step copied from flathub.org's Ubuntu setup page. On 30 December the lab ran the full install, update, remove and Flathub routine in fresh Fedora 45, Ubuntu 26.04.1, Debian 13 and Arch containers, and the numbers in this post are taken from those logs."
+draft: true
+---
+
+On Windows, getting a new app usually means finding the right website, downloading an installer and clicking Next a few times. Each app then updates itself in its own way, or not at all.
+
+Linux works differently. Your distro comes with a **package manager**: one tool that installs apps from a trusted collection, updates all of them (and the system itself) in one go, and removes them without leaving a mess. The software app on your desktop is usually a friendly front end for it. Underneath, it's the same tool you'll meet in every guide that says "run `sudo apt install`".
+
+You don't need the terminal to use Linux. But knowing the handful of commands below means you can follow any guide and fix things when the Software app gets stuck. To make sure they really behave as described, we ran every one of them in fresh Fedora, Ubuntu, Debian and Arch systems on 30 December 2026.
+
+## What a package manager actually does
+
+A **package** is an app (or a library, or a piece of the system) bundled up with a description of what it needs. Your distro keeps thousands of them in online **repositories**, and the package manager does three jobs with them.
+
+**It finds and installs software from a source you can trust.** Instead of downloading from random sites, you install from your distro's own repositories.
+
+**It sorts out what else is needed.** Many apps rely on shared pieces called dependencies. When we installed htop, a small terminal task manager, Fedora 45 fetched one extra package with it (`hwloc-libs`) and Debian 13 fetched two (`libgpm2` and `libncursesw6`). Nobody had to look those up.
+
+**It updates everything at once.** One command updates your browser, your office suite and the system underneath. No more each-app-has-its-own-updater.
+
+## Which one do you have?
+
+The tool depends on your distro's family:
+
+| Your distro | Package manager |
+| --- | --- |
+| Ubuntu, Debian, and distros built on them such as Linux Mint | apt |
+| Fedora | dnf |
+| Arch | pacman |
+| Any of them, for desktop apps | Flatpak, usually with Flathub |
+
+On Fedora, `dnf` is now DNF5, a rewrite that became the default in Fedora 41. Fedora's change notes say most everyday commands stayed the same, and in our test they did.
+
+## The commands you'll actually use
+
+These are the everyday jobs. Changing software needs administrator rights, so put `sudo` in front and type your password when asked. (The lab ran as the administrator, so its logs don't show `sudo`.)
+
+| Job | Ubuntu, Debian, Mint | Fedora | Arch |
+| --- | --- | --- | --- |
+| Refresh the list of what's available | `sudo apt update` | automatic when the list is out of date | part of `-Syu` below |
+| Search | `apt search htop` | `dnf search htop` | `pacman -Ss htop` |
+| Read about a package first | `apt show htop` | `dnf info htop` | `pacman -Si htop` |
+| Install | `sudo apt install htop` | `sudo dnf install htop` | `sudo pacman -S htop` |
+| Update everything | `sudo apt update && sudo apt upgrade` | `sudo dnf upgrade` | `sudo pacman -Syu` |
+| Remove | `sudo apt remove htop` | `sudo dnf remove htop` | `sudo pacman -Rs htop` |
+| Clear out leftovers | `sudo apt autoremove` | `sudo dnf autoremove` | see below |
+| What changed recently | `/var/log/apt/history.log` | `dnf history list` | `/var/log/pacman.log` |
+
+Before installing, removing or upgrading, each tool shows you a list of what it's about to do and asks you to confirm. Read it. If it wants to remove something you didn't expect, say no.
+
+Two things trip people up:
+
+- **On Ubuntu and Debian, `apt update` doesn't update anything.** Its manual says it only downloads fresh package information. `apt upgrade` is the step that installs the new versions, which is why the two are almost always run together.
+- **On Arch, refresh and upgrade together.** pacman's manual says the refresh flag, `-y`, "should typically be used each time" you upgrade with `-u`. So `sudo pacman -Syu` is the update command, and it's worth running it before installing anything new.
+
+<Shot
+  src="/images/what-is-a-package-manager/remove.png"
+  alt="A chart titled What remove left behind in our lab. Fedora, dnf remove htop: also removed its helper package. Debian, apt remove htop: left two helper packages until autoremove. Ubuntu, apt remove htop: nothing left over. Arch, pacman -R htop: htop needed no helpers."
+  caption="The same remove command, four slightly different results. Fedora tidies up by itself; on Debian and Ubuntu, follow up with autoremove."
+/>
+
+## What the lab found
+
+Everything worked on all four distros: search, read, install, run, update, remove and the Flathub set-up. A few results are worth knowing about.
+
+**The same app, different versions.** Fedora 45 and Arch installed htop 3.5.3, while Ubuntu 26.04 and Debian 13 installed 3.4.1. That's normal. Distros like Ubuntu and Debian favour tested, stable versions over the newest ones (our [LTS explainer](/posts/what-is-an-lts-release/) covers why). If a guide mentions a feature you don't have, check which version your distro ships with `apt show`, `dnf info` or `pacman -Si`.
+
+**Even a fresh system has updates waiting.** Each container started from that day's official image, and still: Fedora had 45 packages to update, Ubuntu 26, Arch one and Debian none. Run the update command on any new install before you do anything else.
+
+**Remove doesn't always mean all gone.** Fedora's `dnf remove htop` took the extra package it had pulled in along with it. Debian's `apt remove htop` left its two helpers behind until we ran `apt autoremove`, which then removed exactly those two. On Arch, `pacman -R` removes only the package you name; `-Rs` also removes dependencies nothing else needs, which is why we suggest it in the table.
+
+**Arch's clean-up command complains when there's nothing to clean.** The usual one-liner, `pacman -Qdtq | sudo pacman -Rns -`, finds unneeded packages and removes them. On our tidy test system there were none, so pacman stopped with "argument '-' specified with empty stdin". That error just means nothing needed removing. Run `pacman -Qdt` first to see the list.
+
+**apt printed a warning on every command.** "apt does not have a stable CLI interface. Use with caution in scripts." It's aimed at scripts like our lab's, not at you: apt's manual describes it as "designed as an end-user tool", and points scripts to `apt-get` instead. Typing `apt` yourself is exactly what it's for.
+
+## A second package manager just for apps: Flatpak
+
+Your distro's repositories hold both the system and the apps. **Flatpak** is a separate package manager just for desktop apps, and **Flathub** is its biggest app store. It's useful when your distro's version of an app is old, or doesn't have it at all, and the same Flathub app runs on every distro.
+
+Flathub's setup page for Ubuntu gives these two commands, suggests installing Bazaar, a Flathub app store, if you'd rather browse than type, and then says to restart:
+
+```bash
+sudo apt install flatpak
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
+
+Swap the first line for `sudo dnf install flatpak` or `sudo pacman -S flatpak` on Fedora or Arch. After that, Flatpak's documentation lists the commands: `flatpak search`, `flatpak install flathub <app-id>`, `flatpak run <app-id>`, `flatpak update`, `flatpak uninstall <app-id>`, and `flatpak uninstall --unused` to remove shared runtimes no app needs any more.
+
+In the lab, adding Flathub worked on all four distros, running the command twice did no harm, and Flathub listed 3,607 apps. Looking up GNOME Calculator showed a 2.0 MB download that relies on a shared GNOME 51 "runtime", which Flatpak fetches the first time an app needs it. We stopped short of installing and opening apps, because that needs a desktop session our test systems don't have.
+
+## Verdict
+
+You only need four commands: one to search, one to install, one to update everything and one to remove. Learn them for your distro, run the update command every week or so, read the list before you press Y, and use Flathub when your distro's version of an app is too old. That's most of what "managing software on Linux" means.

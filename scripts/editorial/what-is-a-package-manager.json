@@ -1,0 +1,38 @@
+{
+  "cover": {
+    "section": "apps",
+    "level": "beginner",
+    "title": "What is a <em>package manager</em>?",
+    "art": {
+      "palette": "bold-orange",
+      "motif": "pills",
+      "seed": "what-is-a-package-manager",
+      "pickedAt": "2026-12-30T03:25:53.273Z"
+    }
+  },
+  "shots": [
+    {
+      "name": "remove",
+      "title": "What 'remove' left behind in our lab",
+      "rows": [
+        {
+          "want": "Fedora 45: dnf remove htop",
+          "pick": "Took its helper too"
+        },
+        {
+          "want": "Debian 13: apt remove htop",
+          "pick": "Left 2 helpers behind"
+        },
+        {
+          "want": "Ubuntu 26.04: apt remove htop",
+          "pick": "Nothing left over"
+        },
+        {
+          "want": "Arch: pacman -R htop",
+          "pick": "No helpers to leave"
+        }
+      ],
+      "footer": "Tested in the FossNoobs lab, 30 December 2026 · Debian and Ubuntu: follow with apt autoremove"
+    }
+  ]
+}
