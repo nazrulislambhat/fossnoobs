@@ -2,7 +2,7 @@
 ### [01] Which package manager version is this? (step)
 $ bash -c apt --version | head -n 3
 apt 3.2.1 (amd64)
-→ exit 0 in 427ms
+→ exit 0 in 785ms
 
 ### [02] Refresh the list of available packages (step)
 $ bash -c apt update
@@ -12,26 +12,26 @@ WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
 Get:1 http://archive.ubuntu.com/ubuntu resolute InRelease [136 kB]
 Get:2 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
 Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
-Get:4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
-Get:5 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
-Get:6 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [784 kB]
-Get:7 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
-Get:8 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
-Get:9 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
-Get:10 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [981 kB]
-Get:11 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1028 kB]
-Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1347 kB]
-Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [41.0 kB]
-Get:14 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
-Get:15 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [850 kB]
-Get:16 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1075 kB]
-Get:17 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
-Fetched 29.3 MB in 2s (12.4 MB/s)
+Get:4 http://security.ubuntu.com/ubuntu resolute-security/restricted amd64 Packages [850 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:6 http://archive.ubuntu.com/ubuntu resolute/restricted amd64 Packages [189 kB]
+Get:7 http://security.ubuntu.com/ubuntu resolute-security/multiverse amd64 Packages [54.1 kB]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [1075 kB]
+Get:9 http://archive.ubuntu.com/ubuntu resolute/universe amd64 Packages [20.1 MB]
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [784 kB]
+Get:11 http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages [1874 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute/multiverse amd64 Packages [352 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/restricted amd64 Packages [981 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64 Packages [41.0 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [1028 kB]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [1347 kB]
+Get:17 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3308 B]
+Fetched 29.3 MB in 3s (10.6 MB/s)
 Reading package lists...
 Building dependency tree...
 Reading state information...
 26 packages can be upgraded. Run 'apt list --upgradable' to see them.
-→ exit 0 in 3393ms
+→ exit 0 in 3003ms
 
 ### [03] Search for htop (step)
 $ bash -c apt search --names-only ^htop$
@@ -42,7 +42,7 @@ Sorting...
 Full Text Search...
 htop/resolute 3.4.1-5build2 amd64
   interactive processes viewer
-→ exit 0 in 871ms
+→ exit 0 in 945ms
 
 ### [04] Read about htop before installing (step)
 $ bash -c apt show htop
@@ -65,12 +65,12 @@ Task: cloud-image, cloud-image, server, ubuntu-server-raspi, kubuntu-desktop, ku
 Download-Size: 177 kB
 APT-Sources: http://archive.ubuntu.com/ubuntu resolute/main amd64 Packages
 Description: interactive processes viewer
-→ exit 0 in 727ms
+→ exit 0 in 853ms
 
 ### [05] Is htop already installed? (should not be) (try)
 $ bash -c command -v htop
 
-→ exit 1 in 4ms
+→ exit 1 in 5ms
 
 ### [06] Install htop (step)
 $ bash -c apt install -y htop
@@ -93,18 +93,18 @@ Summary:
   Space needed: 451 kB / 92.1 GB available
 
 Get:1 http://archive.ubuntu.com/ubuntu resolute/main amd64 htop amd64 3.4.1-5build2 [177 kB]
-Fetched 177 kB in 1s (187 kB/s)
+Fetched 177 kB in 0s (384 kB/s)
 Selecting previously unselected package htop.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7789 files and directories currently installed.)
 Preparing to unpack .../htop_3.4.1-5build2_amd64.deb ...
 Unpacking htop (3.4.1-5build2) ...
 Setting up htop (3.4.1-5build2) ...
-→ exit 0 in 3708ms
+→ exit 0 in 2939ms
 
 ### [07] htop runs (step)
 $ htop --version
 htop 3.4.1
-→ exit 0 in 20ms
+→ exit 0 in 16ms
 
 ### [08] Which package owns /usr/bin/htop? (step)
 $ bash -c dpkg -S /usr/bin/htop
@@ -114,7 +114,7 @@ htop: /usr/bin/htop
 ### [09] Count installed packages (step)
 $ bash -c apt list --installed 2>/dev/null | grep -c installed
 88
-→ exit 0 in 851ms
+→ exit 0 in 882ms
 
 ### [10] Check what would be updated (try)
 $ bash -c apt list --upgradable | head -n 15
@@ -136,7 +136,7 @@ libgcc-s1/resolute-updates,resolute-security 16-20260322-1ubuntu1.1 amd64 [upgra
 libmount1/resolute-updates,resolute-security 2.41.3-3ubuntu2.4 amd64 [upgradable from: 2.41.3-3ubuntu2.2]
 libsmartcols1/resolute-updates,resolute-security 2.41.3-3ubuntu2.4 amd64 [upgradable from: 2.41.3-3ubuntu2.2]
 libssl3t64/resolute-updates,resolute-security 3.5.5-1ubuntu3.8 amd64 [upgradable from: 3.5.5-1ubuntu3.7]
-→ exit 0 in 757ms
+→ exit 0 in 867ms
 
 ### [11] Upgrade everything (step)
 $ bash -c apt upgrade -y
@@ -190,7 +190,7 @@ Get:24 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 bsdutils amd
 Get:25 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 login.defs all 1:4.17.4-2ubuntu3.2 [61.2 kB]
 Get:26 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 passwd amd64 1:4.17.4-2ubuntu3.2 [1133 kB]
 Preconfiguring packages ...
-Fetched 21.5 MB in 2s (8699 kB/s)
+Fetched 21.5 MB in 1s (15.9 MB/s)
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7804 files and directories currently installed.)
 Preparing to unpack .../libc-gconv-modules-extra_2.43-2ubuntu2.9_amd64.deb ...
 Unpacking libc-gconv-modules-extra:amd64 (2.43-2ubuntu2.9) over (2.43-2ubuntu2.7) ...
@@ -292,7 +292,7 @@ Setting up passwd (1:4.17.4-2ubuntu3.2) ...
 Setting up mount (2.41.3-3ubuntu2.4) ...
 Setting up login (1:4.16.0-2+really2.41.3-3ubuntu2.4) ...
 Processing triggers for libc-bin (2.43-2ubuntu2.9) ...
-→ exit 0 in 30685ms
+→ exit 0 in 16627ms
 
 ### [12] Remove htop (step)
 $ bash -c apt remove -y htop
@@ -312,12 +312,12 @@ Summary:
 
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7804 files and directories currently installed.)
 Removing htop (3.4.1-5build2) ...
-→ exit 0 in 1013ms
+→ exit 0 in 1260ms
 
 ### [13] htop is gone (step)
 $ bash -c ! command -v htop && echo "htop removed"
 htop removed
-→ exit 0 in 4ms
+→ exit 0 in 5ms
 
 ### [14] Clean up packages nothing needs any more (try)
 $ bash -c apt autoremove -y
@@ -330,23 +330,23 @@ Reading state information...
 Solving dependencies...
 Summary:
   Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 0
-→ exit 0 in 980ms
+→ exit 0 in 1052ms
 
 ### [15] Read the package history (try)
 $ bash -c tail -n 12 /var/log/apt/history.log
 Install: htop:amd64 (3.4.1-5build2)
-End-Date: 2026-12-30  03:21:29
+End-Date: 2026-12-30  03:50:34
 
-Start-Date: 2026-12-30  03:21:35
+Start-Date: 2026-12-30  03:50:39
 Commandline: apt upgrade -y
 Upgrade: dpkg:amd64 (1.23.7ubuntu1, 1.23.7ubuntu1.1), libsmartcols1:amd64 (2.41.3-3ubuntu2.2, 2.41.3-3ubuntu2.4), gcc-16-base:amd64 (16-20260322-1ubuntu1, 16-20260322-1ubuntu1.1), apt:amd64 (3.2.1ubuntu0.1, 3.2.2ubuntu0.1), tar:amd64 (1.35+dfsg-4ubuntu0.4, 1.35+dfsg-4ubuntu0.5), libapt-pkg7.0:amd64 (3.2.1ubuntu0.1, 3.2.2ubuntu0.1), openssl-provider-legacy:amd64 (3.5.5-1ubuntu3.7, 3.5.5-1ubuntu3.8), libmount1:amd64 (2.41.3-3ubuntu2.2, 2.41.3-3ubuntu2.4), libc-gconv-modules-extra:amd64 (2.43-2ubuntu2.7, 2.43-2ubuntu2.9), libzstd1:amd64 (1.5.7+dfsg-3, 1.5.7+dfsg-3ubuntu0.1), util-linux:amd64 (2.41.3-3ubuntu2.2, 2.41.3-3ubuntu2.4), rust-coreutils:amd64 (0.10.0-1ubuntu2~26.04.1, 0.10.0-1ubuntu2~26.04.2), libc6:amd64 (2.43-2ubuntu2.7, 2.43-2ubuntu2.9), libuuid1:amd64 (2.41.3-3ubuntu2.2, 2.41.3-3ubuntu2.4), gpgv:amd64 (2.4.8-4ubuntu3.1, 2.4.8-4ubuntu3.2), login:amd64 (1:4.16.0-2+really2.41.3-3ubuntu2.2, 1:4.16.0-2+really2.41.3-3ubuntu2.4), login.defs:amd64 (1:4.17.4-2ubuntu3, 1:4.17.4-2ubuntu3.2), mount:amd64 (2.41.3-3ubuntu2.2, 2.41.3-3ubuntu2.4), perl-base:amd64 (5.40.1-7ubuntu0.4, 5.40.1-7ubuntu0.7), libc-bin:amd64 (2.43-2ubuntu2.7, 2.43-2ubuntu2.9), libssl3t64:amd64 (3.5.5-1ubuntu3.7, 3.5.5-1ubuntu3.8), libblkid1:amd64 (2.41.3-3ubuntu2.2, 2.41.3-3ubuntu2.4), bsdutils:amd64 (1:2.41.3-3ubuntu2.2, 1:2.41.3-3ubuntu2.4), libstdc++6:amd64 (16-20260322-1ubuntu1, 16-20260322-1ubuntu1.1), passwd:amd64 (1:4.17.4-2ubuntu3, 1:4.17.4-2ubuntu3.2), libgcc-s1:amd64 (16-20260322-1ubuntu1, 16-20260322-1ubuntu1.1)
-End-Date: 2026-12-30  03:22:01
+End-Date: 2026-12-30  03:50:53
 
-Start-Date: 2026-12-30  03:22:03
+Start-Date: 2026-12-30  03:50:54
 Commandline: apt remove -y htop
 Remove: htop:amd64 (3.4.1-5build2)
-End-Date: 2026-12-30  03:22:03
-→ exit 0 in 6ms
+End-Date: 2026-12-30  03:50:54
+→ exit 0 in 7ms
 
 ### [16] Install Flatpak (try)
 $ bash -c case ubuntu in ubuntu|debian) apt install -y flatpak;; fedora) dnf install -y flatpak;; arch) pacman -S --noconfirm flatpak;; esac
@@ -808,7 +808,7 @@ Get:260 http://archive.ubuntu.com/ubuntu resolute/main amd64 xdg-desktop-portal-
 Get:261 http://archive.ubuntu.com/ubuntu resolute/main amd64 p11-kit-modules amd64 0.26.2-2 [355 kB]
 Get:262 http://archive.ubuntu.com/ubuntu resolute/main amd64 p11-kit amd64 0.26.2-2 [153 kB]
 Preconfiguring packages ...
-Fetched 78.8 MB in 6s (13.5 MB/s)
+Fetched 78.8 MB in 7s (11.8 MB/s)
 Selecting previously unselected package libexpat1:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 7789 files and directories currently installed.)
 Preparing to unpack .../libexpat1_2.7.4-1ubuntu0.6_amd64.deb ...
@@ -1680,8 +1680,8 @@ Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9ubuntu3.1) ...
 Setting up tzdata (2026f-0ubuntu0.26.04.1) ...
 
 Current default time zone: 'Etc/UTC'
-Local time is now:      Wed Dec 30 03:22:30 UTC 2026.
-Universal Time is now:  Wed Dec 30 03:22:30 UTC 2026.
+Local time is now:      Wed Dec 30 03:51:17 UTC 2026.
+Universal Time is now:  Wed Dec 30 03:51:17 UTC 2026.
 Run 'dpkg-reconfigure tzdata' if you wish to change it.
 
 Setting up libcap2-bin (1:2.75-10ubuntu2) ...
@@ -1961,27 +1961,27 @@ invoke-rc.d: could not determine current runlevel
 invoke-rc.d: policy-rc.d denied execution of reload.
 Created symlink '/etc/systemd/system/sockets.target.wants/polkit-agent-helper.socket' → '/usr/lib/systemd/system/polkit-agent-helper.socket'.
 Processing triggers for libgdk-pixbuf-2.0-0:amd64 (2.44.5+dfsg-4ubuntu1) ...
-→ exit 0 in 35077ms
+→ exit 0 in 29844ms
 
 ### [17] Flatpak version (step)
 $ flatpak --version
 Flatpak 1.16.6
-→ exit 0 in 14ms
+→ exit 0 in 16ms
 
 ### [18] Add the Flathub repository (step)
 $ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-→ exit 0 in 1382ms
+→ exit 0 in 443ms
 
 ### [19] Running it twice is harmless (step)
 $ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-→ exit 0 in -808ms
+→ exit 0 in 93ms
 
 ### [20] List remotes (step)
 $ flatpak remotes
 flathub	system
-→ exit 0 in 16ms
+→ exit 0 in 18ms
 
 ### [21] Look up an app on Flathub (try)
 $ flatpak remote-info flathub org.gnome.Calculator
@@ -1999,9 +1999,9 @@ Collection: org.flathub.Stable
     Parent: 0032886e3396c2e0cb107d453d600301c8090241d3fef31ca3f688510dba0e43
    Subject: Merge pull request #55 from flathub/update-master-db2c4e6 (6d83df014422)
       Date: 2026-10-12 11:33:26 +0000
-→ exit 0 in 85ms
+→ exit 0 in -698ms
 
 ### [22] Count apps on Flathub (try)
 $ bash -c flatpak remote-ls flathub --app --columns=application | wc -l
 3607
-→ exit 0 in 111ms
+→ exit 0 in 118ms

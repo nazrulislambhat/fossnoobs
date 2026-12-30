@@ -4,20 +4,20 @@ $ bash -c pacman --version | head -n 3
 
  .--.                  Pacman v7.1.0 - libalpm v16.0.1
 / _.-' .-.  .-.  .-.   Copyright (C) 2006-2025 Pacman Development Team
-→ exit 0 in 16ms
+→ exit 0 in 13ms
 
 ### [02] Refresh the list of available packages (step)
 $ bash -c pacman -Sy
 :: Synchronizing package databases...
  core downloading...
  extra downloading...
-→ exit 0 in 397ms
+→ exit 0 in 412ms
 
 ### [03] Search for htop (step)
 $ bash -c pacman -Ss ^htop$
 extra/htop 3.5.3-1
     Interactive process viewer
-→ exit 0 in 256ms
+→ exit 0 in 266ms
 
 ### [04] Read about htop before installing (step)
 $ bash -c pacman -Si htop
@@ -41,12 +41,12 @@ Installed Size  : 421.16 KiB
 Packager        : Christian Hesse <eworm@archlinux.org>
 Build Date      : Sun Aug 16 16:15:40 2026
 Validated By    : SHA-256 Sum  Signature
-→ exit 0 in 242ms
+→ exit 0 in 250ms
 
 ### [05] Is htop already installed? (should not be) (try)
 $ bash -c command -v htop
 
-→ exit 1 in 6ms
+→ exit 1 in 5ms
 
 ### [06] Install htop (step)
 $ bash -c pacman -S --noconfirm htop
@@ -75,7 +75,7 @@ Optional dependencies for htop
     strace: attach to a running process
 :: Running post-transaction hooks...
 (1/1) Arming ConditionNeedsUpdate...
-→ exit 0 in 514ms
+→ exit 0 in 511ms
 
 ### [07] htop runs (step)
 $ htop --version
@@ -85,17 +85,17 @@ htop 3.5.3-1-arch
 ### [08] Which package owns /usr/bin/htop? (step)
 $ bash -c pacman -Qo /usr/bin/htop
 /usr/bin/htop is owned by htop 3.5.3-1
-→ exit 0 in 20ms
+→ exit 0 in 16ms
 
 ### [09] Count installed packages (step)
 $ bash -c pacman -Q | wc -l
 128
-→ exit 0 in 23ms
+→ exit 0 in 18ms
 
 ### [10] Check what would be updated (try)
 $ bash -c pacman -Qu | head -n 15
 libngtcp2 1.27.0-1 -> 1.27.1-1
-→ exit 0 in 244ms
+→ exit 0 in 254ms
 
 ### [11] Upgrade everything (step)
 $ bash -c pacman -Syu --noconfirm
@@ -125,7 +125,7 @@ checking for file conflicts...
 upgrading libngtcp2...
 :: Running post-transaction hooks...
 (1/1) Arming ConditionNeedsUpdate...
-→ exit 0 in 892ms
+→ exit 0 in 888ms
 
 ### [12] Remove htop (step)
 $ bash -c pacman -R --noconfirm htop
@@ -142,34 +142,34 @@ Total Removed Size:  0.41 MiB
 removing htop...
 :: Running post-transaction hooks...
 (1/1) Arming ConditionNeedsUpdate...
-→ exit 0 in 52ms
+→ exit 0 in 43ms
 
 ### [13] htop is gone (step)
 $ bash -c ! command -v htop && echo "htop removed"
 htop removed
-→ exit 0 in 6ms
+→ exit 0 in 5ms
 
 ### [14] Clean up packages nothing needs any more (try)
 $ bash -c pacman -Qdtq | pacman -Rns --noconfirm -
 error: failed to reopen stdin for reading: (No such device or address)
 error: argument '-' specified with empty stdin
-→ exit 1 in 21ms
+→ exit 1 in 17ms
 
 ### [15] Read the package history (try)
 $ bash -c tail -n 12 /var/log/pacman.log
-[2026-12-30T03:21:24+0000] [PACMAN] Running 'pacman -Syu --noconfirm'
-[2026-12-30T03:21:24+0000] [PACMAN] synchronizing package lists
-[2026-12-30T03:21:24+0000] [PACMAN] starting full system upgrade
-[2026-12-30T03:21:24+0000] [ALPM] transaction started
-[2026-12-30T03:21:24+0000] [ALPM] upgraded libngtcp2 (1.27.0-1 -> 1.27.1-1)
-[2026-12-30T03:21:24+0000] [ALPM] transaction completed
-[2026-12-30T03:21:24+0000] [ALPM] running '35-systemd-update.hook'...
-[2026-12-30T03:21:24+0000] [PACMAN] Running 'pacman -R --noconfirm htop'
-[2026-12-30T03:21:24+0000] [ALPM] transaction started
-[2026-12-30T03:21:24+0000] [ALPM] removed htop (3.5.3-1)
-[2026-12-30T03:21:24+0000] [ALPM] transaction completed
-[2026-12-30T03:21:24+0000] [ALPM] running '35-systemd-update.hook'...
-→ exit 0 in 8ms
+[2026-12-30T03:50:37+0000] [PACMAN] Running 'pacman -Syu --noconfirm'
+[2026-12-30T03:50:37+0000] [PACMAN] synchronizing package lists
+[2026-12-30T03:50:38+0000] [PACMAN] starting full system upgrade
+[2026-12-30T03:50:38+0000] [ALPM] transaction started
+[2026-12-30T03:50:38+0000] [ALPM] upgraded libngtcp2 (1.27.0-1 -> 1.27.1-1)
+[2026-12-30T03:50:38+0000] [ALPM] transaction completed
+[2026-12-30T03:50:38+0000] [ALPM] running '35-systemd-update.hook'...
+[2026-12-30T03:50:38+0000] [PACMAN] Running 'pacman -R --noconfirm htop'
+[2026-12-30T03:50:38+0000] [ALPM] transaction started
+[2026-12-30T03:50:38+0000] [ALPM] removed htop (3.5.3-1)
+[2026-12-30T03:50:38+0000] [ALPM] transaction completed
+[2026-12-30T03:50:38+0000] [ALPM] running '35-systemd-update.hook'...
+→ exit 0 in 7ms
 
 ### [16] Install Flatpak (try)
 $ bash -c case arch in ubuntu|debian) apt install -y flatpak;; fedora) dnf install -y flatpak;; arch) pacman -S --noconfirm flatpak;; esac
@@ -653,27 +653,27 @@ All rules containing unresolvable specifiers will be skipped.
   Skipped: Current root is not booted.
 (12/13) Updating fontconfig cache...
 (13/13) Updating GIO module cache...
-→ exit 0 in 9873ms
+→ exit 0 in 8218ms
 
 ### [17] Flatpak version (step)
 $ flatpak --version
 Flatpak 1.18.6
-→ exit 0 in 18ms
+→ exit 0 in 15ms
 
 ### [18] Add the Flathub repository (step)
 $ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-→ exit 0 in 220ms
+→ exit 0 in 294ms
 
 ### [19] Running it twice is harmless (step)
 $ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-→ exit 0 in 36ms
+→ exit 0 in 226ms
 
 ### [20] List remotes (step)
 $ flatpak remotes
 flathub	system
-→ exit 0 in 22ms
+→ exit 0 in 18ms
 
 ### [21] Look up an app on Flathub (try)
 $ flatpak remote-info flathub org.gnome.Calculator
@@ -691,9 +691,9 @@ Installed Size: 5.1 MB
         Parent: 0032886e3396c2e0cb107d453d600301c8090241d3fef31ca3f688510dba0e43
        Subject: Merge pull request #55 from flathub/update-master-db2c4e6 (6d83df014422)
           Date: 2026-10-12 11:33:26 +0000
-→ exit 0 in 179ms
+→ exit 0 in 456ms
 
 ### [22] Count apps on Flathub (try)
 $ bash -c flatpak remote-ls flathub --app --columns=application | wc -l
 3607
-→ exit 0 in 137ms
+→ exit 0 in 301ms

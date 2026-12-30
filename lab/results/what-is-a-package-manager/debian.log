@@ -15,12 +15,12 @@ Get:3 http://deb.debian.org/debian-security stable-security InRelease [43.4 kB]
 Get:4 http://deb.debian.org/debian stable/main amd64 Packages [9679 kB]
 Get:5 http://deb.debian.org/debian stable-updates/main amd64 Packages [1108 B]
 Get:6 http://deb.debian.org/debian-security stable-security/main amd64 Packages [328 kB]
-Fetched 10.1 MB in 1s (15.1 MB/s)
+Fetched 10.1 MB in 1s (17.5 MB/s)
 Reading package lists...
 Building dependency tree...
 Reading state information...
 All packages are up to date.
-→ exit 0 in 1188ms
+→ exit 0 in 1017ms
 
 ### [03] Search for htop (step)
 $ bash -c apt search --names-only ^htop$
@@ -31,7 +31,7 @@ Sorting...
 Full Text Search...
 htop/stable 3.4.1-5 amd64
   interactive processes viewer
-→ exit 0 in 583ms
+→ exit 0 in 460ms
 
 ### [04] Read about htop before installing (step)
 $ bash -c apt show htop
@@ -53,7 +53,7 @@ Tag: admin::monitoring, implemented-in::c, interface::text-mode,
 Download-Size: 171 kB
 APT-Sources: http://deb.debian.org/debian stable/main amd64 Packages
 Description: interactive processes viewer
-→ exit 0 in 485ms
+→ exit 0 in 397ms
 
 ### [05] Is htop already installed? (should not be) (try)
 $ bash -c command -v htop
@@ -80,12 +80,12 @@ Suggested packages:
 Summary:
   Upgrading: 0, Installing: 3, Removing: 0, Not Upgrading: 0
   Download size: 321 kB
-  Space needed: 909 kB / 95.6 GB available
+  Space needed: 909 kB / 92.0 GB available
 
 Get:1 http://deb.debian.org/debian stable/main amd64 libncursesw6 amd64 6.5+20250216-2 [135 kB]
 Get:2 http://deb.debian.org/debian stable/main amd64 htop amd64 3.4.1-5 [171 kB]
 Get:3 http://deb.debian.org/debian stable/main amd64 libgpm2 amd64 1.20.7-11+b2 [14.4 kB]
-Fetched 321 kB in 0s (19.4 MB/s)
+Fetched 321 kB in 0s (5541 kB/s)
 Selecting previously unselected package libncursesw6:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4950 files and directories currently installed.)
 Preparing to unpack .../libncursesw6_6.5+20250216-2_amd64.deb ...
@@ -100,22 +100,22 @@ Setting up libgpm2:amd64 (1.20.7-11+b2) ...
 Setting up libncursesw6:amd64 (6.5+20250216-2) ...
 Setting up htop (3.4.1-5) ...
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
-→ exit 0 in 1221ms
+→ exit 0 in 1080ms
 
 ### [07] htop runs (step)
 $ htop --version
 htop 3.4.1
-→ exit 0 in 1ms
+→ exit 0 in 2ms
 
 ### [08] Which package owns /usr/bin/htop? (step)
 $ bash -c dpkg -S /usr/bin/htop
 htop: /usr/bin/htop
-→ exit 0 in 6ms
+→ exit 0 in 7ms
 
 ### [09] Count installed packages (step)
 $ bash -c apt list --installed 2>/dev/null | grep -c installed
 81
-→ exit 0 in 523ms
+→ exit 0 in 426ms
 
 ### [10] Check what would be updated (try)
 $ bash -c apt list --upgradable | head -n 15
@@ -123,7 +123,7 @@ $ bash -c apt list --upgradable | head -n 15
 WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
 
 Listing...
-→ exit 0 in 502ms
+→ exit 0 in 409ms
 
 ### [11] Upgrade everything (step)
 $ bash -c apt upgrade -y
@@ -136,7 +136,7 @@ Reading state information...
 Calculating upgrade...
 Summary:
   Upgrading: 0, Installing: 0, Removing: 0, Not Upgrading: 0
-→ exit 0 in 686ms
+→ exit 0 in 544ms
 
 ### [12] Remove htop (step)
 $ bash -c apt remove -y htop
@@ -159,7 +159,7 @@ Summary:
 
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4981 files and directories currently installed.)
 Removing htop (3.4.1-5) ...
-→ exit 0 in 753ms
+→ exit 0 in 631ms
 
 ### [13] htop is gone (step)
 $ bash -c ! command -v htop && echo "htop removed"
@@ -185,22 +185,22 @@ Summary:
 Removing libgpm2:amd64 (1.20.7-11+b2) ...
 Removing libncursesw6:amd64 (6.5+20250216-2) ...
 Processing triggers for libc-bin (2.41-12+deb13u6) ...
-→ exit 0 in 773ms
+→ exit 0 in 652ms
 
 ### [15] Read the package history (try)
 $ bash -c tail -n 12 /var/log/apt/history.log
 Install: libgpm2:amd64 (1.20.7-11+b2, automatic), htop:amd64 (3.4.1-5), libncursesw6:amd64 (6.5+20250216-2, automatic)
-End-Date: 2026-12-30  03:21:32
+End-Date: 2026-12-30  03:50:31
 
-Start-Date: 2026-12-30  03:21:34
+Start-Date: 2026-12-30  03:50:33
 Commandline: apt remove -y htop
 Remove: htop:amd64 (3.4.1-5)
-End-Date: 2026-12-30  03:21:34
+End-Date: 2026-12-30  03:50:33
 
-Start-Date: 2026-12-30  03:21:35
+Start-Date: 2026-12-30  03:50:34
 Commandline: apt autoremove -y
 Remove: libgpm2:amd64 (1.20.7-11+b2), libncursesw6:amd64 (6.5+20250216-2)
-End-Date: 2026-12-30  03:21:35
+End-Date: 2026-12-30  03:50:34
 → exit 0 in 2ms
 
 ### [16] Install Flatpak (try)
@@ -385,7 +385,7 @@ Suggested packages:
 Summary:
   Upgrading: 0, Installing: 259, Removing: 0, Not Upgrading: 0
   Download size: 76.5 MB
-  Space needed: 303 MB / 95.6 GB available
+  Space needed: 303 MB / 92.0 GB available
 
 Get:1 http://deb.debian.org/debian stable/main amd64 libsystemd-shared amd64 257.13-1~deb13u1 [2155 kB]
 Get:2 http://deb.debian.org/debian stable/main amd64 libapparmor1 amd64 4.1.0-1 [43.7 kB]
@@ -647,7 +647,7 @@ Get:257 http://deb.debian.org/debian stable/main amd64 xdg-desktop-portal-gtk am
 Get:258 http://deb.debian.org/debian stable/main amd64 xdg-user-dirs amd64 0.18-2 [53.2 kB]
 Get:259 http://deb.debian.org/debian stable/main amd64 gnupg-utils amd64 2.4.7-21+deb13u1+b5 [194 kB]
 Preconfiguring packages ...
-Fetched 76.5 MB in 1s (88.8 MB/s)
+Fetched 76.5 MB in 1s (94.9 MB/s)
 Selecting previously unselected package libsystemd-shared:amd64.
 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4950 files and directories currently installed.)
 Preparing to unpack .../libsystemd-shared_257.13-1~deb13u1_amd64.deb ...
@@ -1741,7 +1741,7 @@ Updating certificates in /etc/ssl/certs...
 Running hooks in /etc/ca-certificates/update.d...
 done.
 Processing triggers for libgdk-pixbuf-2.0-0:amd64 (2.42.12+dfsg-4+deb13u1) ...
-→ exit 0 in 16223ms
+→ exit 0 in 16349ms
 
 ### [17] Flatpak version (step)
 $ flatpak --version
@@ -1751,12 +1751,12 @@ Flatpak 1.16.6
 ### [18] Add the Flathub repository (step)
 $ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-→ exit 0 in 256ms
+→ exit 0 in 417ms
 
 ### [19] Running it twice is harmless (step)
 $ flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-→ exit 0 in 84ms
+→ exit 0 in 126ms
 
 ### [20] List remotes (step)
 $ flatpak remotes
@@ -1779,9 +1779,9 @@ Collection: org.flathub.Stable
     Parent: 0032886e3396c2e0cb107d453d600301c8090241d3fef31ca3f688510dba0e43
    Subject: Merge pull request #55 from flathub/update-master-db2c4e6 (6d83df014422)
       Date: 2026-10-12 11:33:26 +0000
-→ exit 0 in 85ms
+→ exit 0 in 103ms
 
 ### [22] Count apps on Flathub (try)
 $ bash -c flatpak remote-ls flathub --app --columns=application | wc -l
 3607
-→ exit 0 in 99ms
+→ exit 0 in 457ms
