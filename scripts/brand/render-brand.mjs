@@ -23,6 +23,7 @@ fs.mkdirSync(kit, { recursive: true });
 const font = (pkg, file) => pathToFileURL(path.join(root, "node_modules/@fontsource-variable", pkg, "files", file)).href;
 const css = `
 @font-face { font-family: Inter; src: url(${font("inter", "inter-latin-wght-normal.woff2")}); font-weight: 100 900; }
+@font-face { font-family: "Inter Tight"; src: url(${font("inter-tight", "inter-tight-latin-wght-normal.woff2")}); font-weight: 100 900; }
 @font-face { font-family: Geist Mono; src: url(${font("geist-mono", "geist-mono-latin-wght-normal.woff2")}); font-weight: 100 900; }
 * { margin: 0; box-sizing: border-box; } html, body { overflow: hidden; } svg { display: block; }`;
 const page = (body, extra = "") => `<!doctype html><html><head><meta charset="utf-8"><style>${css}${extra}</style></head><body>${body}</body></html>`;
@@ -53,23 +54,25 @@ function iconSvg(px, { bg = COLORS.ink, head = COLORS.paper, beak = COLORS.orang
 }
 const PROFILES = {
   orange: { bg: COLORS.orange, head: COLORS.ink, beak: COLORS.paper, eye: COLORS.paper },
-  coffee: { bg: COLORS.ink, head: COLORS.paper, beak: COLORS.orange },
-  paper: { bg: COLORS.paper, head: COLORS.ink, beak: COLORS.orange },
+  black: { bg: COLORS.ink, head: COLORS.paper, beak: COLORS.orange },
+  white: { bg: COLORS.paper, head: COLORS.ink, beak: COLORS.orange },
 };
 
-/* ---------- Banners: solid coffee, logo + tagline. Nothing else. ---------- */
+/* ---------- Banners (Bold): solid black, logo, tagline in Inter Tight capitals-free display type, an orange block. ---------- */
 function bannerHtml({ w, h, logoH, headline, sub, textLeft, textTop, textW, align = "left", head }) {
   const logo = sized(logoSvg({ theme: "dark", title: false }), (LOGO.w / LOGO.h) * logoH, logoH);
   const big = head
-    ? `<div style="position:absolute;left:${head.x}px;top:${head.y}px;width:${head.size}px">${sized(markSvg({ head: "#2f1608", beak: "#5c2509", eye: COLORS.ink }), head.size, head.size * 0.8)}</div>`
+    ? `<div style="position:absolute;left:${head.x}px;top:${head.y}px;width:${head.size}px">${sized(markSvg({ head: "#1c1c1c", beak: "#2a2a2a", eye: COLORS.ink }), head.size, head.size * 0.8)}</div>`
     : "";
   return page(
     `<div class="wrap">${big}<div class="copy">${logo}${headline ? `<h1>${headline}</h1>` : ""}${sub ? `<p>${sub}</p>` : ""}</div></div>`,
     `.wrap { position: relative; width: ${w}px; height: ${h}px; background: ${COLORS.ink}; overflow: hidden; }
      .copy { position: absolute; left: ${textLeft}px; top: ${textTop}px; width: ${textW}px; display: flex; flex-direction: column; gap: ${logoH * 0.42}px; ${align === "center" ? "align-items: center; text-align: center;" : ""} }
-     h1 { font-family: Inter; font-weight: 700; color: ${COLORS.paper}; letter-spacing: -0.03em; line-height: 1.1; }
+     h1 { font-family: "Inter Tight"; font-weight: 800; color: ${COLORS.paper}; letter-spacing: -0.04em; line-height: 0.95; }
      h1 em { font-style: normal; color: ${COLORS.orange}; }
-     p { font-family: "Geist Mono"; color: rgba(241,239,235,0.62); letter-spacing: 0.02em; }`,
+     p { font-family: "Geist Mono"; color: rgba(255,255,255,0.7); letter-spacing: 0.06em; text-transform: uppercase; }
+     .wrap::after { content: ""; position: absolute; right: 0; bottom: 0; width: ${Math.round(w * 0.06)}px; height: ${Math.round(h * 0.36)}px; background: ${COLORS.orange}; }
+     .wrap::before { content: ""; position: absolute; right: ${Math.round(w * 0.06)}px; bottom: 0; width: ${Math.round(w * 0.04)}px; height: ${Math.round(h * 0.18)}px; background: ${COLORS.lime}; }`,
   );
 }
 
@@ -103,24 +106,25 @@ for (const [name, opts] of Object.entries(PROFILES))
 const logoW = 1920, logoH = Math.round((logoW / LOGO.w) * LOGO.h);
 await shot(svgPage(sized(logoSvg({ theme: "light" }), logoW, logoH)), path.join(kit, "logo-light-3840.png"), logoW, logoH, { scale: 2, transparent: true });
 await shot(svgPage(sized(logoSvg({ theme: "dark" }), logoW, logoH)), path.join(kit, "logo-dark-3840.png"), logoW, logoH, { scale: 2, transparent: true });
+await shot(svgPage(sized(logoSvg({ theme: "orange" }), logoW, logoH)), path.join(kit, "logo-orange-3840.png"), logoW, logoH, { scale: 2, transparent: true });
 await shot(svgPage(sized(markSvg(), 1280, 1024)), path.join(kit, "mark-2560.png"), 1280, 1024, { scale: 2, transparent: true });
 
-// Headers and the default social image: simple and minimal. Solid coffee, the logo, the tagline.
+// Headers and the default social image: solid black, the logo, the tagline, an orange and a lime block in the corner.
 const TAGLINE = "Everyone starts <em>as a noob.</em>";
 
 // X header (1500x500 spec, at 2x). Text sits left of centre; the avatar covers the bottom-left on profiles.
 await shot(bannerHtml({ w: 1500, h: 500, logoH: 66, textLeft: 120, textTop: 168, textW: 900, headline: TAGLINE })
-  .replace("h1 {", "h1 { font-size: 44px;"), path.join(kit, "x-header-3000x1000.png"), 1500, 500, { scale: 2 });
+  .replace("h1 {", "h1 { font-size: 60px;"), path.join(kit, "x-header-3000x1000.png"), 1500, 500, { scale: 2 });
 
 // YouTube banner: 2560x1440, everything inside the 1546x423 centre safe area. Plus a 3840x2160 master.
 const yt = bannerHtml({ w: 2560, h: 1440, logoH: 140, textLeft: 507, textTop: 590, textW: 1546, align: "center", headline: TAGLINE })
-  .replace("h1 {", "h1 { font-size: 88px; white-space: nowrap;");
+  .replace("h1 {", "h1 { font-size: 120px; white-space: nowrap;");
 await shot(yt, path.join(kit, "youtube-banner-2560x1440.png"), 2560, 1440);
 await shot(yt, path.join(kit, "youtube-banner-3840x2160.png"), 2560, 1440, { scale: 1.5 });
 
 // Default social image (Open Graph / X card), 1200x630 at 2x: centred logo and tagline.
 const og = bannerHtml({ w: 1200, h: 630, logoH: 84, textLeft: 0, textTop: 218, textW: 1200, align: "center", headline: TAGLINE })
-  .replace("h1 {", "h1 { font-size: 52px;");
+  .replace("h1 {", "h1 { font-size: 68px;");
 await shot(og, path.join(pub, "og-default.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
 await shot(og, path.join(kit, "og-default-2400x1260.jpg"), 1200, 630, { scale: 2, type: "jpeg" });
 }
