@@ -62,7 +62,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const allPosts = await getAllPosts();
-  const latest = allPosts[0];
+  // The announcement bar never promotes a sponsored post.
+  const latest = allPosts.find((p) => p.partnership?.type !== "sponsored");
   const activeSections = [...new Set(allPosts.map((p) => p.section))];
   return (
     <html lang="en-GB" suppressHydrationWarning>

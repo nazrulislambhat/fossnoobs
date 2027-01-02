@@ -13,7 +13,7 @@ export async function GET() {
       const url = `${site.url}/posts/${p.slug}/`;
       const img = p.image ? `${site.url}${p.image}` : undefined;
       return `    <item>
-      <title>${esc(p.title)}</title>
+      <title>${esc((p.partnership ? (p.partnership.type === "sponsored" ? "Sponsored: " : "Guest post: ") : "") + p.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${new Date(p.date + "T08:00:00Z").toUTCString()}</pubDate>

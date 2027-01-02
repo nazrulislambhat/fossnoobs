@@ -31,9 +31,22 @@ export type PostMeta = {
   imageSet?: string;
   portraitSet?: string;
   reviewerNote?: string;
+  /** Sponsored or guest post; absent for regular posts. */
+  partnership?: Partnership;
   draft: boolean;
   readingMinutes: number;
 };
+
+/** A sponsored post (paid for by `name`) or a guest post (written by `name`). */
+export type Partnership = {
+  type: "sponsored" | "guest";
+  name: string;
+  url?: string;
+  /** Sponsored: custom disclosure wording. Guest: a short bio. */
+  note?: string;
+};
+
+export const PARTNER_LABEL: Record<Partnership["type"], string> = { sponsored: "Sponsored", guest: "Guest post" };
 
 export function formatDate(iso: string) {
   return new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
