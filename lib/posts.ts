@@ -19,6 +19,15 @@ function readingMinutes(text: string) {
   return Math.max(1, Math.round(words / 230));
 }
 
+type PartnerInput = { name?: string; url?: string; disclosure?: string; bio?: string } | undefined;
+
+/** Sponsored/guest details from a post's fields (same shape in Sanity and MDX front matter). */
+function partnershipFrom(postType: string | undefined, sponsor: PartnerInput, guest: PartnerInput): Post["partnership"] {
+  if (postType === "sponsored" && sponsor?.name) return { type: "sponsored", name: sponsor.name, url: sponsor.url, note: sponsor.disclosure };
+  if (postType === "guest" && guest?.name) return { type: "guest", name: guest.name, url: guest.url, note: guest.bio };
+  return undefined;
+}
+
 /* ---------- MDX files (fallback and local drafts) ---------- */
 
 const DIRS = [path.join(process.cwd(), "content", "posts"), ...(SHOW_DRAFTS ? [path.join(process.cwd(), "content", "fixtures")] : [])];
@@ -39,6 +48,7 @@ function parseFile(full: string): Post {
     image: data.image,
     imageAlt: data.imageAlt,
     reviewerNote: data.reviewerNote,
+    partnership: partnershipFrom(data.postType, data.sponsor, data.guestAuthor),
     draft: Boolean(data.draft),
     readingMinutes: readingMinutes(content),
     body: { kind: "mdx", source: content },
@@ -69,6 +79,9 @@ type SanityPost = {
   coverAlt?: string;
   socialImage?: { asset?: { _ref?: string; url?: string } };
   reviewerNote?: string;
+  postType?: string;
+  sponsor?: PartnerInput;
+  guestAuthor?: PartnerInput;
   hidden?: boolean;
   body?: PortableTextBlock[];
   plainText?: string;
@@ -77,7 +90,7 @@ type SanityPost = {
 export const POSTS_QUERY = `*[_type == "post" && defined(slug.current)]{
   "slug": slug.current, title, deck, date, section, level, tags, verdict,
   testedOn[]{distro, version, verdict}, ciUrl, cover, coverSrc, coverAlt, socialImage,
-  reviewerNote, hidden, body, "plainText": pt::text(body)
+  reviewerNote, postType, sponsor{name, url, disclosure}, guestAuthor{name, url, bio}, hidden, body, "plainText": pt::text(body)
 }`;
 
 function fromSanity(d: SanityPost): Post {
@@ -96,6 +109,7 @@ function fromSanity(d: SanityPost): Post {
     imageAlt: d.coverAlt,
     socialImage: imageUrl(d.socialImage, 1080),
     reviewerNote: d.reviewerNote,
+    partnership: partnershipFrom(d.postType, d.sponsor, d.guestAuthor),
     draft: Boolean(d.hidden),
     readingMinutes: readingMinutes(d.plainText ?? ""),
     body: { kind: "pt", blocks: d.body ?? [] },

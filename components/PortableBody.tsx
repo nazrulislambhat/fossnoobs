@@ -60,6 +60,23 @@ const components: PortableTextComponents = {
   },
 };
 
-export function PortableBody({ blocks }: { blocks: PortableTextBlock[] }) {
-  return <PortableText value={blocks} components={components} />;
+/** `sponsored`: outside links get rel="sponsored", as Google asks for paid posts. */
+export function PortableBody({ blocks, sponsored = false }: { blocks: PortableTextBlock[]; sponsored?: boolean }) {
+  if (!sponsored) return <PortableText value={blocks} components={components} />;
+  const paid: PortableTextComponents = {
+    ...components,
+    marks: {
+      ...components.marks,
+      link: ({ value, children }) => {
+        const href: string = value?.href ?? "#";
+        const external = /^https?:\/\//.test(href) && !href.startsWith("https://fossnoobs.com");
+        return (
+          <a href={href} {...(external ? { target: "_blank", rel: "sponsored noopener" } : {})}>
+            {children}
+          </a>
+        );
+      },
+    },
+  };
+  return <PortableText value={blocks} components={paid} />;
 }

@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/ui/Navigation";
 import { Newsletter } from "@/components/ui/Newsletter";
 import { PicksList, pickPosts } from "@/components/ui/Picks";
 import { ArrowRight } from "@/components/Icons";
+import { PartnerLabel, PartnerTab } from "@/components/ui/PartnerTab";
 import { getAllPosts } from "@/lib/posts";
 import { withImages } from "@/lib/images";
 import { recentReleases } from "@/lib/releases";
@@ -74,7 +75,10 @@ function LeadGrid({ lead, side }: { lead: PostMeta; side: PostMeta[] }) {
     <section aria-label="Lead stories" className="grid grid-cols-1 p-px md:grid-cols-2 lg:grid-cols-4">
       <article className="cell flex min-h-[28rem] flex-col justify-between gap-10 bg-accent p-6 text-ink md:col-span-2 md:p-8 lg:row-span-2 lg:min-h-[40rem]">
         <div className="flex justify-between gap-4">
-          <Kicker post={lead} />
+          <div className="flex flex-wrap items-center gap-3">
+            <PartnerLabel post={lead} />
+            <Kicker post={lead} />
+          </div>
           <time dateTime={lead.date} className="label">{shortDate(lead.date)}</time>
         </div>
         <div className="grid gap-5">
@@ -90,8 +94,9 @@ function LeadGrid({ lead, side }: { lead: PostMeta; side: PostMeta[] }) {
         if (style === "cover") {
           return (
             <article key={p.slug} className="cell group flex flex-col bg-bg">
-              <div className="aspect-[16/10] overflow-hidden border-b-2 border-fg">
+              <div className="relative aspect-[16/10] overflow-hidden border-b-2 border-fg">
                 <Cover src={p.image} srcSet={p.imageSet} sizes="(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" />
+                <PartnerTab post={p} />
               </div>
               <div className="grid flex-1 content-between gap-4 p-5">
                 <Kicker post={p} className="text-fg-muted" />
@@ -102,7 +107,10 @@ function LeadGrid({ lead, side }: { lead: PostMeta; side: PostMeta[] }) {
         }
         return (
           <article key={p.slug} className={`cell flex min-h-64 flex-col justify-between gap-8 p-6 ${style === "dark" ? "bg-inverse text-inverse-fg" : "bg-bg"}`}>
-            <Kicker post={p} className={style === "dark" ? "text-white/70" : "text-fg-muted"} />
+            <div className="flex flex-wrap items-center gap-3">
+              <PartnerLabel post={p} className={style === "dark" ? "outline-2 outline-white" : ""} />
+              <Kicker post={p} className={style === "dark" ? "text-white/70" : "text-fg-muted"} />
+            </div>
             <div className="grid gap-3">
               <h3 className="heading text-balance text-h2"><CellLink post={p} /></h3>
               <p className="label opacity-70">{formatDate(p.date)}</p>
@@ -202,7 +210,10 @@ export default async function Home() {
               {tested.map((p) => (
                 <li key={p.slug} className="relative -m-px grid content-between gap-8 border-2 border-white p-6 transition-colors duration-150 hover:bg-white/5 md:p-8">
                   <div className="flex flex-wrap justify-between gap-3">
-                    <Kicker post={p} className="text-white/70" />
+                    <div className="flex flex-wrap items-center gap-3">
+                      <PartnerLabel post={p} className="outline-2 outline-white" />
+                      <Kicker post={p} className="text-white/70" />
+                    </div>
                     <time dateTime={p.date} className="label text-white/70">{shortDate(p.date)}</time>
                   </div>
                   <div className="grid gap-5">
@@ -233,6 +244,7 @@ export default async function Home() {
                 <ul className="grid border-t-2 border-current">
                   {c.posts.map((p) => (
                     <li key={p.slug} className="relative border-b-2 border-current py-3">
+                      <PartnerLabel post={p} size="sm" className="mb-1.5" />
                       <h4 className="heading-sans text-h4 text-balance"><CellLink post={p} /></h4>
                     </li>
                   ))}
@@ -258,8 +270,9 @@ export default async function Home() {
             <ul className="grid gap-px bg-ink p-px sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
               {starters.map((p) => (
                 <li key={p.slug} className="relative grid content-start gap-4 bg-white p-5">
-                  <div className="aspect-[16/10] overflow-hidden border-2 border-ink">
+                  <div className="relative aspect-[16/10] overflow-hidden border-2 border-ink">
                     <Cover src={p.image} srcSet={p.imageSet} sizes="(min-width: 1280px) 20vw, (min-width: 640px) 33vw, 100vw" />
+                    <PartnerTab post={p} />
                   </div>
                   <h3 className="heading text-balance text-h3"><CellLink post={p} /></h3>
                   <p className="label text-fg-muted">{p.readingMinutes} min read</p>
@@ -286,7 +299,8 @@ export default async function Home() {
               <ul className="grid border-t-2 border-fg">
                 {c.posts.slice(0, 4).map((p) => (
                   <li key={p.slug} className="relative border-b border-hairline py-3">
-                    <h4 className="heading-sans text-h4 text-balance"><CellLink post={p} /></h4>
+                    <PartnerLabel post={p} size="sm" className="mb-1.5" />
+                      <h4 className="heading-sans text-h4 text-balance"><CellLink post={p} /></h4>
                   </li>
                 ))}
               </ul>

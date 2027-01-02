@@ -46,6 +46,67 @@ export const post = defineType({
     defineField({ name: "body", type: "body", group: "story", validation: (r) => r.required() }),
     defineField({ name: "reviewerNote", title: "Note from the FossNoobs team", type: "text", rows: 3, group: "story" }),
     defineField({
+      name: "postType",
+      title: "Post type",
+      type: "string",
+      group: "story",
+      initialValue: "regular",
+      options: {
+        list: [
+          { title: "Regular", value: "regular" },
+          { title: "Sponsored", value: "sponsored" },
+          { title: "Guest post", value: "guest" },
+        ],
+        layout: "radio",
+        direction: "horizontal",
+      },
+      description: "Sponsored and guest posts get a corner tab on their thumbnail everywhere on the site.",
+    }),
+    defineField({
+      name: "sponsor",
+      title: "Sponsor",
+      type: "object",
+      group: "story",
+      hidden: ({ document }) => document?.postType !== "sponsored",
+      options: { collapsible: false },
+      fields: [
+        defineField({
+          name: "name",
+          title: "Sponsor name",
+          type: "string",
+          validation: (r) =>
+            r.custom((v, ctx) => ((ctx.document as { postType?: string })?.postType === "sponsored" && !v ? "A sponsored post needs the sponsor's name." : true)),
+        }),
+        defineField({ name: "url", title: "Sponsor link", type: "url", description: "Shown in the disclosure with rel=\"sponsored\"." }),
+        defineField({
+          name: "disclosure",
+          title: "Disclosure wording (optional)",
+          type: "text",
+          rows: 2,
+          description: "Leave blank for: \"<Sponsor> paid for this post. They did not see it before it was published, and our editorial policy applies as usual.\"",
+        }),
+      ],
+    }),
+    defineField({
+      name: "guestAuthor",
+      title: "Guest author",
+      type: "object",
+      group: "story",
+      hidden: ({ document }) => document?.postType !== "guest",
+      options: { collapsible: false },
+      fields: [
+        defineField({
+          name: "name",
+          title: "Name",
+          type: "string",
+          validation: (r) =>
+            r.custom((v, ctx) => ((ctx.document as { postType?: string })?.postType === "guest" && !v ? "A guest post needs the author's name." : true)),
+        }),
+        defineField({ name: "bio", title: "Short bio", type: "text", rows: 2, description: "One or two sentences, shown at the end of the post." }),
+        defineField({ name: "url", title: "Their website or profile", type: "url" }),
+      ],
+    }),
+    defineField({
       name: "hidden",
       title: "Hide from the site",
       type: "boolean",
@@ -82,10 +143,17 @@ export const post = defineType({
   ],
   orderings: [{ title: "Newest", name: "dateDesc", by: [{ field: "date", direction: "desc" }] }],
   preview: {
-    select: { title: "title", section: "section", date: "date", media: "cover", hidden: "hidden" },
-    prepare: ({ title, section, date, media, hidden }) => ({
+    select: { title: "title", section: "section", date: "date", media: "cover", hidden: "hidden", postType: "postType" },
+    prepare: ({ title, section, date, media, hidden, postType }) => ({
       title,
-      subtitle: [hidden ? "Hidden" : null, SECTIONS.find((s) => s.value === section)?.title, date].filter(Boolean).join(" · "),
+      subtitle: [
+        hidden ? "Hidden" : null,
+        postType === "sponsored" ? "Sponsored" : postType === "guest" ? "Guest post" : null,
+        SECTIONS.find((s) => s.value === section)?.title,
+        date,
+      ]
+        .filter(Boolean)
+        .join(" · "),
       media,
     }),
   },

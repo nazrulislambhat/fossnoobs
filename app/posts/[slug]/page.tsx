@@ -8,6 +8,7 @@ import { AuthorBox, Byline } from "@/components/ui/AuthorBox";
 import { CategoryBadge, LevelBadge, VerdictBadge } from "@/components/ui/Badge";
 import { Cover, Media } from "@/components/ui/Cover";
 import { Breadcrumbs, SectionHeader } from "@/components/ui/Navigation";
+import { PartnerLabel, PartnerTab } from "@/components/ui/PartnerTab";
 import { ShareButtons } from "@/components/ui/Share";
 import { TableOfContents } from "@/components/ui/TableOfContents";
 import { withImages } from "@/lib/images";
@@ -43,6 +44,7 @@ export default async function PostPage({ params }: Params) {
   const cat = categoryBySlug(post.section);
   const url = `${site.url}/posts/${post.slug}/`;
   const toc = tocFor(post.body);
+  const partner = post.partnership;
 
   // Related: same section first, then the newest others.
   const others = withImages((await getAllPosts()).filter((p) => p.slug !== post.slug).map(({ body: _b, ...p }) => p));
@@ -55,7 +57,12 @@ export default async function PostPage({ params }: Params) {
     description: post.deck,
     datePublished: post.date,
     image: (post.social ?? post.image) ? `${site.url}${post.social ?? post.image}` : undefined,
-    author: { "@type": "Person", name: site.author.name, url: site.author.url, sameAs: site.author.sameAs },
+    author:
+      partner?.type === "guest"
+        ? { "@type": "Person", name: partner.name, ...(partner.url ? { url: partner.url } : {}) }
+        : { "@type": "Person", name: site.author.name, url: site.author.url, sameAs: site.author.sameAs },
+    ...(partner?.type === "guest" ? { editor: { "@type": "Person", name: site.author.name, url: site.author.url } } : {}),
+    ...(partner?.type === "sponsored" ? { sponsor: { "@type": "Organization", name: partner.name, ...(partner.url ? { url: partner.url } : {}) } } : {}),
     publisher: { "@type": "Organization", name: site.nameInline, url: site.url },
   };
 
@@ -68,23 +75,38 @@ export default async function PostPage({ params }: Params) {
         <header className="col-span-full grid min-w-0 grid-cols-1 gap-6">
           <Breadcrumbs items={[...(cat ? [{ label: cat.label, href: `/category/${cat.slug}/` }] : []), { label: post.title }]} />
           <div className="flex flex-wrap gap-2">
+            <PartnerLabel post={post} />
             <CategoryBadge slug={post.section} linked />
             <LevelBadge level={post.level} />
           </div>
           <h1 className="heading max-w-[20ch] text-balance text-display lg:max-w-[24ch]">{post.title}</h1>
           {post.deck && <p className="max-w-3xl text-lead font-medium">{post.deck}</p>}
           <div className="flex flex-wrap items-center justify-between gap-4 border-y-2 border-fg py-4">
-            <Byline>
+            <Byline partnership={partner}>
               <ArticleMeta post={post} />
             </Byline>
             <ShareButtons url={url} title={post.title} />
           </div>
+          {partner?.type === "sponsored" && (
+            <p className="max-w-3xl border-l-[6px] border-accent bg-surface-2 px-4 py-3 text-small">
+              <span className="font-semibold">Sponsored by{" "}
+                {partner.url ? (
+                  <a href={partner.url} rel="sponsored noopener" target="_blank" className="underline decoration-2 underline-offset-4 hover:text-accent">{partner.name}</a>
+                ) : (
+                  partner.name
+                )}
+                .</span>{" "}
+              {partner.note ?? `${partner.name} paid for this post. They did not see it before it was published, and our editorial policy applies as usual.`}{" "}
+              <a href="/editorial-policy/" className="underline decoration-2 underline-offset-4 hover:text-accent">Editorial policy</a>
+            </p>
+          )}
         </header>
 
         {/* Cover: full width of the grid */}
         <div className="col-span-full mt-8 md:mt-10">
           <Media ratio="aspect-[16/9] md:aspect-[21/9]" className="border-2 border-fg">
             <Cover src={post.image} srcSet={post.imageSet} priority zoom={false} sizes="(min-width: 1440px) 1296px, 100vw" />
+            <PartnerTab post={post} size="lg" />
           </Media>
         </div>
 
@@ -120,7 +142,7 @@ export default async function PostPage({ params }: Params) {
           )}
 
           <div className="prose-fn">
-            <Body body={post.body} />
+            <Body body={post.body} sponsored={partner?.type === "sponsored"} />
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t-2 border-fg pt-6">
@@ -129,7 +151,7 @@ export default async function PostPage({ params }: Params) {
           </div>
 
           <div className="mt-10">
-            <AuthorBox note={post.reviewerNote} />
+            <AuthorBox note={post.reviewerNote} partnership={partner} />
           </div>
         </div>
 
